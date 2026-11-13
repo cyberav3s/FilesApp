@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="doc_back">Back</string>
+    <string name="doc_more">More options</string>
+    <string name="doc_read_only">Read only</string>
+    <string name="doc_loading">Opening…</string>
+
+    <string name="tool_search">Search</string>
+    <string name="tool_pages">Pages</string>
+    <string name="tool_night">Night mode</string>
+    <string name="tool_outline">Outline</string>
+    <string name="tool_display">Display</string>
+    <string name="tool_source">Source</string>
+    <string name="tool_notes">Notes</string>
+    <string name="tool_slides">Slides</string>
+    <string name="tool_contents">Contents</string>
+    <string name="tool_bookmark">Bookmark</string>
+
+    <string name="status_page">%1$d / %2$d</string>
+    <string name="status_section">Section %1$d of %2$d</string>
+    <string name="status_rows">%1$s rows · %2$d columns</string>
+    <string name="status_slide">Slide %1$d of %2$d</string>
+    <string name="status_chapter">Chapter %1$d of %2$d</string>
+    <string name="status_html">Rendered</string>
+    <string name="status_source">Source</string>
+    <string name="status_markdown">Markdown · rendered</string>
+    <string name="status_markdown_source">Markdown · source</string>
+    <string name="status_text">Plain text</string>
+
+    <string name="find_placeholder">Search in document</string>
+    <string name="find_count">%1$d / %2$d</string>
+    <string name="find_none">No matches</string>
+    <string name="find_next">Next</string>
+    <string name="find_prev">Previous</string>
+    <string name="find_close">Close search</string>
+
+    <string name="menu_share">Share</string>
+    <string name="menu_open_with">Open with…</string>
+    <string name="menu_bookmark_here">Add bookmark</string>
+    <string name="menu_bookmarks">Bookmarks</string>
+    <string name="menu_print">Print</string>
+    <string name="bookmarks_empty">No bookmarks yet</string>
+    <string name="bookmark_label_page">Page %d</string>
+    <string name="bookmark_label_section">Section %d</string>
+    <string name="bookmark_label_row">Row %d</string>
+    <string name="bookmark_label_slide">Slide %d</string>
+    <string name="bookmark_label_chapter">Chapter %d</string>
+    <string name="bookmark_added">Bookmark added</string>
+    <string name="bookmark_remove">Remove bookmark</string>
+
+    <string name="goto_page_title">Go to page</string>
+    <string name="goto_page_body">Enter a page number between 1 and %d.</string>
+    <string name="goto_go">Go</string>
+    <string name="goto_cancel">Cancel</string>
+
+    <string name="pages_title">Pages</string>
+
+    <string name="password_title">Password required</string>
+    <string name="docs_password_body">This document is protected. Enter the password to open it.</string>
+    <string name="password_wrong">Incorrect password. Try again.</string>
+    <plurals name="password_wrong_left">
+        <item quantity="one">Incorrect password. %1$d attempt left.</item>
+        <item quantity="other">Incorrect password. %1$d attempts left.</item>
+    </plurals>
+    <string name="password_no_attempts">Too many attempts. Close the file and open it again to retry.</string>
+    <string name="password_open">Open</string>
+    <string name="password_cancel">Cancel</string>
+    <string name="password_show">Show password</string>
+
+    <string name="display_title">Display</string>
+    <string name="display_font_size">Font size · %d</string>
+    <string name="display_theme">Theme</string>
+    <string name="display_font">Font</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_sepia">Sepia</string>
+    <string name="theme_light">Light</string>
+    <string name="font_sans">Sans</string>
+    <string name="font_serif">Serif</string>
+    <string name="font_mono">Mono</string>
+
+    <string name="notes_title">Speaker notes</string>
+    <string name="notes_none">No notes for this slide</string>
+    <string name="sheet_tab">Sheet</string>
+    <string name="truncated_banner">Showing the first %1$s rows and %2$d columns</string>
+    <string name="text_truncated">Large file · showing the first part</string>
+
+    <string name="unsupported_title">Can’t preview this format</string>
+    <string name="unsupported_body">Files like this need another app. You can still share or open it.</string>
+    <string name="docs_error_title">Can’t open this document</string>
+    <string name="docs_error_body">The file may be damaged or in an unexpected format.</string>
+    <string name="open_with_other">Open with another app</string>
+    <string name="msg_cant_open">No app can open this file</string>
+    <string name="msg_copied">Copied</string>
+    <string name="pdf_copy">Copy</string>
+    <string name="pdf_select_page">Select page</string>
+    <string name="pdf_done">Done</string>
+</resources>

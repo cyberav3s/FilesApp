@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_back">Back</string>
+    <string name="video_more">More options</string>
+    <string name="video_rotate">Rotate screen</string>
+    <string name="video_play">Play</string>
+    <string name="video_pause">Pause</string>
+    <string name="video_previous">Previous video</string>
+    <string name="video_next">Next video</string>
+    <string name="video_seek">Seek</string>
+    <string name="video_speed">Speed</string>
+    <string name="video_subtitles">Subtitles</string>
+    <string name="video_audio">Audio</string>
+    <string name="video_pip">PiP</string>
+    <string name="video_lock">Lock controls</string>
+    <string name="video_unlock">Unlock controls</string>
+    <string name="video_tap_to_unlock">Tap the lock to unlock</string>
+    <string name="video_aspect">Aspect ratio</string>
+    <string name="video_more_in_videos">More in Videos</string>
+    <string name="video_playing">Playing</string>
+    <string name="video_brightness">Brightness</string>
+    <string name="video_volume">Volume</string>
+
+    <string name="resume_title">Resume where you left off</string>
+    <string name="resume_body">You stopped at %s. Continue from there?</string>
+    <string name="resume_start_over">Start over</string>
+    <string name="resume_resume">Resume</string>
+
+    <string name="speed_title">Playback speed</string>
+    <string name="speed_normal">1.0x (Normal)</string>
+
+    <string name="subs_title">Subtitles</string>
+    <string name="subs_off">Off</string>
+    <string name="subs_external">Load external file…</string>
+    <string name="subs_embedded">%s (embedded)</string>
+    <string name="subs_external_loaded">%s (external)</string>
+    <string name="subs_track">Subtitle %d</string>
+
+    <string name="audio_title">Audio track</string>
+    <string name="audio_track">Track %1$d · %2$s</string>
+    <string name="audio_unknown_language">Unknown</string>
+    <string name="audio_stereo">Stereo</string>
+    <string name="audio_mono">Mono</string>
+
+    <string name="aspect_fit">Fit</string>
+    <string name="aspect_fill">Fill</string>
+    <string name="aspect_stretch">Stretch</string>
+    <string name="aspect_16_9">16:9</string>
+    <string name="aspect_4_3">4:3</string>
+    <string name="aspect_original">Original</string>
+
+    <string name="error_title">Can’t play this video</string>
+    <string name="error_body">The file may be corrupted or the codec isn’t supported. Try opening it with another app.</string>
+    <string name="error_open_with">Open with another app</string>
+
+    <string name="menu_open_with">Open with…</string>
+    <string name="menu_share">Share</string>
+    <string name="pip_unsupported">Picture-in-picture isn’t available on this device</string>
+    <string name="msg_cant_open">No app can open this file</string>
+    <string name="video_buffering">Buffering…</string>
+    <string name="video_audio_unsupported">%1$s audio isn’t supported on this phone · playing without sound</string>
+    <string name="pip_expand">Open full screen</string>
+    <string name="pip_close">Close</string>
+    <string name="video_mute">Mute</string>
+    <string name="video_unmute">Unmute</string>
+    <string name="video_fullscreen">Full screen</string>
+    <string name="video_exit_fullscreen">Exit full screen</string>
+</resources>

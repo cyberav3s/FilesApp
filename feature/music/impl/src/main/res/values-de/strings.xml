@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="np_collapse">Player minimieren</string>
+    <string name="np_label">WIRD ABGESPIELT</string>
+    <plurals name="np_folder_tracks">
+        <item quantity="one">%1$s · %2$d Titel</item>
+        <item quantity="other">%1$s · %2$d Titel</item>
+    </plurals>
+    <string name="np_more">Weitere Optionen</string>
+    <string name="np_stop">Wiedergabe beenden</string>
+    <string name="np_unknown_artist">Unbekannter Künstler</string>
+    <string name="np_star">Markieren</string>
+    <string name="np_unstar">Markierung entfernen</string>
+    <string name="np_shuffle">Zufallswiedergabe</string>
+    <string name="np_previous">Zurück</string>
+    <string name="np_next">Weiter</string>
+    <string name="np_play">Abspielen</string>
+    <string name="np_pause">Pausieren</string>
+    <string name="np_repeat_off">Wiederholen aus</string>
+    <string name="np_repeat_all">Alle wiederholen</string>
+    <string name="np_repeat_one">Einen wiederholen</string>
+    <string name="np_seek">Spulen</string>
+    <string name="np_sleep">Sleep</string>
+    <string name="np_speed_now">Wiedergabegeschwindigkeit, %1$sx</string>
+    <string name="np_eq">EQ</string>
+    <string name="np_lyrics">Songtext</string>
+    <string name="np_queue">Warteschlange</string>
+    <string name="queue_title">Als Nächstes · %s</string>
+    <string name="queue_drag">Zum Sortieren ziehen</string>
+    <string name="queue_playing">Läuft</string>
+    <string name="sleep_title">Sleep-Timer</string>
+    <string name="sleep_off">Aus</string>
+    <string name="sleep_15">15 Minuten</string>
+    <string name="sleep_30">30 Minuten</string>
+    <string name="sleep_45">45 Minuten</string>
+    <string name="sleep_60">1 Stunde</string>
+    <string name="sleep_end_of_track">Ende des Titels</string>
+    <string name="speed_title">Wiedergabegeschwindigkeit</string>
+    <string name="speed_normal">1.0x (normal)</string>
+    <string name="eq_title">Equalizer</string>
+    <string name="eq_flat">Neutral</string>
+    <string name="eq_bass">Bass</string>
+    <string name="eq_vocal">Gesang</string>
+    <string name="eq_rock">Rock</string>
+    <string name="eq_custom">Benutzerdefiniert</string>
+    <string name="eq_bass_boost">Bassverstärkung</string>
+    <string name="eq_unavailable">Der Equalizer ist auf diesem Gerät nicht verfügbar</string>
+    <string name="eq_band">%s-Hz-Band</string>
+    <string name="lyrics_missing_title">Kein Songtext in dieser Datei</string>
+    <string name="lyrics_missing_body">Lege eine .lrc-Datei mit demselben Namen in den Ordner, um synchronisierte Songtexte zu sehen</string>
+    <string name="lyrics_back">Zurück zum Player</string>
+    <string name="mini_open">Player öffnen</string>
+    <string name="mini_close">Wiedergabe beenden</string>
+    <string name="np_error_body">Diese Audiodatei ist beschädigt oder verwendet einen nicht unterstützten Codec.</string>
+    <string name="np_skip_in">Jetzt überspringen (%1$d)</string>
+    <string name="np_close_error">Schließen</string>
+</resources>

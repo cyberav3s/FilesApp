@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="safe_title">Safe folder</string>
+    <string name="safe_back">Back</string>
+    <string name="safe_more">More options</string>
+    <string name="safe_add_files">Add files</string>
+    <string name="safe_select_all">Select all</string>
+    <string name="safe_selected">%1$d selected</string>
+    <string name="safe_backspace">Delete digit</string>
+    <string name="safe_pin_progress">%1$d of %2$d digits entered</string>
+
+    <string name="safe_create_title">Create a 4-digit PIN</string>
+    <string name="safe_create_body">Files in the Safe folder are hidden from other apps.</string>
+    <string name="safe_confirm_title">Confirm your PIN</string>
+    <string name="safe_pins_dont_match">PINs didn\'t match. Try again.</string>
+    <string name="safe_enter_title">Enter your PIN</string>
+    <string name="safe_wrong_pin">Wrong PIN</string>
+    <plurals name="safe_attempts_left">
+        <item quantity="one">%d attempt left</item>
+        <item quantity="other">%d attempts left</item>
+    </plurals>
+    <string name="safe_too_many">Too many attempts</string>
+    <string name="safe_try_again_in">Try again in %1$d:%2$02d</string>
+    <string name="safe_forgot_pin">Forgot PIN?</string>
+    <string name="safe_key_lost_title">Safe folder can\'t be opened</string>
+    <string name="safe_key_lost_body">Its key is tied to the phone the files were hidden on, so it doesn\'t work after a restore or device transfer.</string>
+    <string name="safe_change_pin">Change PIN</string>
+    <string name="safe_change_current">Enter your current PIN</string>
+    <string name="safe_change_new">Enter a new PIN</string>
+    <string name="safe_pin_changed">PIN changed</string>
+
+    <string name="safe_banner">Encrypted on this phone. Locks when you leave Files.</string>
+    <string name="safe_empty_title">Nothing hidden yet</string>
+    <string name="safe_empty_body">Move private files here from any folder using “Add to Safe folder”.</string>
+    <string name="safe_open">Open</string>
+    <string name="safe_move_out">Move out</string>
+    <string name="safe_delete">Delete</string>
+    <string name="safe_cancel">Cancel</string>
+    <string name="safe_lock_now">Lock now</string>
+    <string name="safe_unknown_location">Added from another app</string>
+    <string name="safe_item_details">%1$s · originally in %2$s</string>
+    <string name="safe_open_failed">Couldn\'t open this file</string>
+    <plurals name="safe_delete_title">
+        <item quantity="one">Delete %d file permanently?</item>
+        <item quantity="other">Delete %d files permanently?</item>
+    </plurals>
+    <string name="safe_delete_body">Files deleted from the Safe folder don\'t go to Trash and can\'t be recovered.</string>
+
+    <string name="safe_reset">Reset Safe folder</string>
+    <string name="safe_reset_title">Reset Safe folder?</string>
+    <plurals name="safe_reset_body">
+        <item quantity="one">Your PIN can\'t be recovered. Resetting permanently deletes the %d file inside.</item>
+        <item quantity="other">Your PIN can\'t be recovered. Resetting permanently deletes the %d files inside.</item>
+    </plurals>
+    <string name="safe_reset_body_empty">You\'ll create a new PIN next time you open the Safe folder.</string>
+    <string name="safe_reset_confirm">Reset</string>
+
+    <string name="safe_progress_import">Moving to Safe folder</string>
+    <string name="safe_progress_restore">Moving out of Safe folder</string>
+    <string name="safe_progress_preparing">Preparing…</string>
+    <string name="safe_progress_count">%1$d of %2$d</string>
+    <plurals name="safe_imported">
+        <item quantity="one">%d file moved to Safe folder</item>
+        <item quantity="other">%d files moved to Safe folder</item>
+    </plurals>
+    <plurals name="safe_originals_kept">
+        <item quantity="one">%d original couldn\'t be removed – delete it yourself</item>
+        <item quantity="other">%d originals couldn\'t be removed – delete them yourself</item>
+    </plurals>
+    <plurals name="safe_import_failed">
+        <item quantity="one">%d file couldn\'t be added</item>
+        <item quantity="other">%d files couldn\'t be added</item>
+    </plurals>
+    <plurals name="safe_restored">
+        <item quantity="one">%d file moved back</item>
+        <item quantity="other">%d files moved back</item>
+    </plurals>
+    <plurals name="safe_restore_failed">
+        <item quantity="one">%d file couldn\'t be restored</item>
+        <item quantity="other">%d files couldn\'t be restored</item>
+    </plurals>
+
+    <string name="safe_bio_key">Unlock with fingerprint</string>
+    <string name="safe_bio_unlock_title">Unlock Safe folder</string>
+    <string name="safe_bio_unlock_subtitle">Touch the fingerprint sensor</string>
+    <string name="safe_bio_use_pin">Use PIN</string>
+    <string name="safe_bio_enroll_title">Turn on fingerprint unlock</string>
+    <string name="safe_bio_enroll_subtitle">Confirm your fingerprint to finish</string>
+    <string name="safe_bio_turn_on">Turn on fingerprint unlock</string>
+    <string name="safe_bio_turn_off">Turn off fingerprint unlock</string>
+    <string name="safe_bio_turn_on_short">Turn on</string>
+    <string name="safe_bio_not_now">Not now</string>
+    <string name="safe_bio_offer_title">Unlock with your fingerprint?</string>
+    <string name="safe_bio_offer_body">Open the Safe folder with a fingerprint instead of typing your PIN. Your PIN keeps working, and adding a new fingerprint to this phone turns this off.</string>
+    <string name="safe_bio_on">Fingerprint unlock is on</string>
+    <string name="safe_bio_off">Fingerprint unlock is off</string>
+    <string name="safe_bio_invalidated">Fingerprints on this phone changed, so fingerprint unlock was turned off. Use your PIN.</string>
+
+    <string name="safe_folder_empty_title">This folder is empty</string>
+    <string name="safe_folder_empty_body">Tap + to add files here.</string>
+    <string name="safe_new_folder">New folder</string>
+    <string name="safe_create">Create</string>
+</resources>

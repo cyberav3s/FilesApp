@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="net_back">Back</string>
+    <string name="net_more">More options</string>
+    <string name="net_cancel">Cancel</string>
+    <string name="net_retry">Try again</string>
+
+    <string name="net_add_title">Add a server</string>
+    <string name="net_edit_title">Edit server</string>
+    <string name="net_protocol">Protocol</string>
+    <string name="net_use_https">Use HTTPS</string>
+    <string name="net_insecure_warning">Not encrypted: your password and files travel in plain text. Use only on a network you trust.</string>
+    <string name="net_host">Server address</string>
+    <string name="net_host_hint">For example nas.local, 192.168.1.20 or cloud.example.com</string>
+    <string name="net_host_invalid">Enter a host name or IP address, without spaces</string>
+    <string name="net_port">Port</string>
+    <string name="net_path">Start folder</string>
+    <string name="net_display_name">Name</string>
+    <string name="net_display_name_hint">Optional – shown in Other storage</string>
+    <string name="net_username">Username</string>
+    <string name="net_username_anon_hint">Leave empty for anonymous FTP</string>
+    <string name="net_password">Password</string>
+    <string name="net_password_keep_hint">Leave empty to keep the saved password or key</string>
+    <string name="net_private_key">Private key</string>
+    <string name="net_private_key_none">Optional – sign in with an SSH key file</string>
+    <string name="net_remove_key">Remove key</string>
+    <string name="net_passphrase">Key passphrase</string>
+    <string name="net_key_unreadable">That file isn\'t a private key</string>
+    <string name="net_pinned_key">Trusted host key %1$s</string>
+    <string name="net_field_required">Required</string>
+    <string name="net_test">Test connection</string>
+    <string name="net_save">Save</string>
+    <string name="net_testing">Connecting…</string>
+    <string name="net_test_ok">Connected · %1$d items in the start folder</string>
+    <string name="net_delete_server">Remove server</string>
+    <string name="net_delete_title">Remove this server?</string>
+    <string name="net_delete_body">Files on the server aren\'t touched. The saved password or key is deleted from this phone.</string>
+
+    <string name="net_hostkey_new_title">Trust this server?</string>
+    <string name="net_hostkey_new_body">First connection to %1$s. Check that this fingerprint matches the server\'s before trusting it.</string>
+    <string name="net_hostkey_changed_title">Server identity changed</string>
+    <string name="net_hostkey_changed_body">The key of %1$s is different from last time. This happens after a reinstall, but it can also mean someone is intercepting the connection.</string>
+    <string name="net_hostkey_was">Previously trusted</string>
+    <string name="net_hostkey_now">Now presented</string>
+    <string name="net_trust">Trust</string>
+    <string name="net_trust_anyway">Trust new key</string>
+
+    <string name="net_selected">%1$d selected</string>
+    <string name="net_select_all">Select all</string>
+    <string name="net_upload">Upload</string>
+    <string name="net_download">Download</string>
+    <string name="net_rename">Rename</string>
+    <string name="net_delete">Delete</string>
+    <string name="net_open">Open</string>
+    <string name="net_new_folder">New folder</string>
+    <string name="net_create">Create</string>
+    <string name="net_refresh">Refresh</string>
+    <string name="net_edit_server">Edit server</string>
+    <string name="net_disconnect">Disconnect</string>
+    <string name="net_empty_title">This folder is empty</string>
+    <string name="net_empty_body">Upload files here, or paste items you copied in Files.</string>
+    <string name="net_offline_title">You\'re offline</string>
+    <string name="net_offline_body">Connect to Wi‑Fi or mobile data to reach this server. Files will retry automatically.</string>
+    <string name="net_error_title">Couldn\'t open the server</string>
+    <string name="net_paste_here">Paste here</string>
+    <string name="net_clear_clip">Clear clipboard</string>
+    <plurals name="net_ready_copy">
+        <item quantity="one">%d item ready to upload</item>
+        <item quantity="other">%d items ready to upload</item>
+    </plurals>
+    <plurals name="net_ready_move">
+        <item quantity="one">%d item ready to move here</item>
+        <item quantity="other">%d items ready to move here</item>
+    </plurals>
+    <plurals name="net_delete_title">
+        <item quantity="one">Delete %d item from the server?</item>
+        <item quantity="other">Delete %d items from the server?</item>
+    </plurals>
+    <string name="net_delete_items_body">Server files don\'t go to Trash – this can\'t be undone.</string>
+    <string name="net_connecting">Connecting…</string>
+    <string name="net_job_opening">Opening</string>
+    <string name="net_job_downloading">Downloading</string>
+    <string name="net_job_uploading">Uploading</string>
+    <string name="net_job_count">%1$d of %2$d</string>
+    <plurals name="net_downloaded">
+        <item quantity="one">%d file saved to Download</item>
+        <item quantity="other">%d files saved to Download</item>
+    </plurals>
+    <plurals name="net_uploaded">
+        <item quantity="one">%d file uploaded</item>
+        <item quantity="other">%d files uploaded</item>
+    </plurals>
+    <plurals name="net_some_failed">
+        <item quantity="one">%d item couldn\'t be transferred</item>
+        <item quantity="other">%d items couldn\'t be transferred</item>
+    </plurals>
+
+    <string name="net_err_auth">The username, password or key was rejected.</string>
+    <string name="net_err_unreachable">Can\'t reach the server. Check the address and port, and that you\'re on the right network.</string>
+    <string name="net_err_timeout">The server took too long to answer.</string>
+    <string name="net_err_tls">The server\'s certificate isn\'t trusted by this phone (self-signed or expired).</string>
+    <string name="net_err_not_found">That folder or file doesn\'t exist on the server.</string>
+    <string name="net_err_permission">The server doesn\'t allow this.</string>
+    <string name="net_err_exists">Something with that name already exists.</string>
+    <string name="net_err_hostkey">The server\'s identity hasn\'t been confirmed.</string>
+    <string name="net_err_generic">The server reported an error: %1$s</string>
+    <string name="net_err_failed_short">Something went wrong on the server.</string>
+    <string name="net_use_ftps">Use TLS (FTPS)</string>
+    <string name="net_anonymous">Anonymous login</string>
+    <string name="net_test_and_save">Test &amp; save</string>
+    <string name="net_save_anyway">Save anyway</string>
+</resources>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="svg_back">Atrás</string>
+    <string name="svg_details">Detalles</string>
+    <string name="svg_preview">Vista previa</string>
+    <string name="svg_code">Código</string>
+    <string name="svg_background">Fondo</string>
+    <string name="svg_export_png">Exportar PNG</string>
+    <string name="svg_wallpaper">Fondo de pantalla</string>
+    <string name="svg_share">Compartir</string>
+    <string name="svg_play">Reproducir animación</string>
+    <string name="svg_pause">Pausar animación</string>
+    <string name="svg_bg_transparent">Transparente</string>
+    <string name="svg_bg_dark">Oscuro</string>
+    <string name="svg_bg_light">Claro</string>
+    <string name="svg_bg_custom">Color personalizado</string>
+    <string name="svg_export_title">Exportar como imagen</string>
+    <string name="svg_format">Formato</string>
+    <string name="svg_size">Tamaño</string>
+    <string name="svg_custom">Personalizado</string>
+    <string name="svg_keep_transparent">Mantener fondo transparente</string>
+    <string name="svg_export_button">Exportar %1$d × %2$d</string>
+    <string name="svg_d_size">Tamaño</string>
+    <string name="svg_d_dimensions">Dimensiones</string>
+    <string name="svg_d_elements">Elementos</string>
+    <string name="svg_d_elements_value">%1$d formas · %2$d degradados</string>
+    <string name="svg_d_scripts">Contiene scripts</string>
+    <string name="svg_d_animated">Animado</string>
+    <string name="svg_d_location">Ubicación</string>
+    <string name="svg_yes">Sí</string>
+    <string name="svg_no">No</string>
+    <string name="svg_yes_blocked">Sí · bloqueados</string>
+    <string name="svg_wp_home">Pantalla de inicio</string>
+    <string name="svg_wp_lock">Pantalla de bloqueo</string>
+    <string name="svg_wp_both">Ambas</string>
+    <string name="svg_scripts_title">Este SVG contiene scripts</string>
+    <string name="svg_scripts_body">Los scripts y controladores de eventos pueden ejecutar código. Files muestra la imagen sin ellos, así que algunas partes interactivas podrían no funcionar.</string>
+    <string name="svg_open_source">Abrir código fuente</string>
+    <string name="svg_continue">Continuar</string>
+    <string name="svg_invalid_title">No se puede mostrar este SVG</string>
+    <string name="svg_invalid_body">El código está dañado o no es una imagen SVG. Aun así, puedes ver el código fuente.</string>
+    <string name="svg_view_source">Ver código fuente</string>
+    <string name="svg_saved">Se ha guardado %1$s</string>
+    <string name="svg_wallpaper_set">Fondo de pantalla establecido</string>
+    <string name="svg_failed">Se ha producido un error</string>
+</resources>

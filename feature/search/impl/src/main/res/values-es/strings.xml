@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_back">Atrás</string>
+    <string name="search_placeholder">Buscar archivos</string>
+    <string name="search_clear">Borrar</string>
+    <string name="search_recent">Búsquedas recientes</string>
+    <string name="search_remove_recent">Quitar del historial</string>
+    <string name="search_clear_history">Borrar todo</string>
+    <string name="search_filter_image">Imagen</string>
+    <string name="search_filter_video">Vídeo</string>
+    <string name="search_filter_music">Música</string>
+    <string name="search_filter_documents">Documentos</string>
+    <string name="search_no_results_title">No hay resultados</string>
+    <string name="search_no_results_body">Revisa la ortografía o prueba con otro filtro.</string>
+    <string name="search_cannot_open">Ninguna aplicación puede abrir este archivo</string>
+    <string name="search_filter_code">Código</string>
+    <string name="search_filter_svg">SVG</string>
+    <string name="search_filter_contacts">Contactos</string>
+</resources>

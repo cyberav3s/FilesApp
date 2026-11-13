@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scan_close">Close scanner</string>
+    <string name="scan_back">Back</string>
+    <string name="scan_settings">Scanner settings</string>
+    <string name="scan_flash">Flash</string>
+    <string name="scan_auto_capture">Auto-capture when the page is steady</string>
+    <string name="scan_auto">Auto</string>
+    <string name="scan_manual">Manual</string>
+    <string name="scan_shutter">Take photo</string>
+    <string name="scan_page_n">Page %1$d</string>
+    <string name="scan_looking">Point at a document</string>
+    <string name="scan_detected">Document detected</string>
+    <string name="scan_hold_steady">Document detected — hold steady</string>
+    <string name="scan_processing">Processing…</string>
+    <string name="scan_pick_photo">Pick a photo</string>
+    <string name="scan_camera_title">Camera access needed</string>
+    <string name="scan_camera_body">Files uses the camera to scan documents. You can also straighten a photo you already have.</string>
+    <string name="scan_allow_camera">Allow camera</string>
+    <string name="scan_capture_failed">Couldn’t take the photo</string>
+    <string name="scan_adjust">Adjust</string>
+    <string name="scan_page_preview">Scanned page</string>
+    <string name="scan_f_original">Original</string>
+    <string name="scan_f_auto">Auto</string>
+    <string name="scan_f_bw">B&amp;W</string>
+    <string name="scan_f_gray">Grayscale</string>
+    <string name="scan_rotate">Rotate</string>
+    <string name="scan_crop">Detected edges / whole photo</string>
+    <string name="scan_tune">Brightness &amp; contrast</string>
+    <string name="scan_brightness">Brightness</string>
+    <string name="scan_contrast">Contrast</string>
+    <string name="scan_next">Next</string>
+    <string name="scan_save_title">Save scan</string>
+    <string name="scan_remove_page">Remove page</string>
+    <string name="scan_file_name">File name</string>
+    <string name="scan_add_page">Add another page</string>
+    <string name="scan_save_pdf">Save PDF</string>
+    <string name="scan_save_jpg">Save JPG</string>
+    <string name="scan_save_png">Save PNG</string>
+    <string name="scan_saved">Saved %1$s</string>
+    <string name="scan_save_failed">Couldn’t save the scan</string>
+</resources>

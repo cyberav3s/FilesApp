@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drive_title">Google Drive</string>
+    <string name="drive_back">Atrás</string>
+    <string name="drive_more">Más opciones</string>
+    <string name="drive_cancel">Cancelar</string>
+    <string name="drive_retry">Volver a intentarlo</string>
+    <string name="drive_connect_title">Conectar Google Drive</string>
+    <string name="drive_connect_body">Explora, abre, sube y descarga tus archivos de Drive desde aquí. Files nunca guarda tu contraseña.</string>
+    <string name="drive_connect">Conectar</string>
+    <string name="drive_connecting">Conectando…</string>
+    <string name="drive_not_configured">El inicio de sesión con Google aún no está configurado en esta versión (falta el ID de cliente de OAuth).</string>
+    <string name="drive_no_account">Primero añade una cuenta de Google a este teléfono (Ajustes → Contraseñas y cuentas).</string>
+    <string name="drive_signin_failed">No se ha podido iniciar sesión en Google. Inténtalo de nuevo.</string>
+    <string name="drive_consent_declined">Files necesita permiso para acceder a tu Drive y mostrarlo aquí.</string>
+    <string name="drive_disconnect">Desconectar</string>
+    <string name="drive_disconnect_title">¿Desconectar Google Drive?</string>
+    <string name="drive_disconnect_body">Files perderá el acceso a tu Drive y quitará sus copias en caché. Tus archivos de Drive no se modificarán.</string>
+    <string name="drive_disconnected">Google Drive desconectado</string>
+    <string name="drive_quota">%1$s de %2$s usados</string>
+    <string name="drive_quota_unlimited">%1$s usados</string>
+    <string name="drive_my_drive">Mi unidad</string>
+    <string name="drive_my_drive_sub">Tus archivos y carpetas</string>
+    <string name="drive_shared">Compartido conmigo</string>
+    <string name="drive_shared_sub">Archivos que otras personas han compartido contigo</string>
+    <string name="drive_selected">%1$d seleccionados</string>
+    <string name="drive_select_all">Seleccionar todo</string>
+    <string name="drive_upload">Subir</string>
+    <string name="drive_download">Descargar</string>
+    <string name="drive_rename">Cambiar nombre</string>
+    <string name="drive_delete">Eliminar</string>
+    <string name="drive_open">Abrir</string>
+    <string name="drive_new_folder">Nueva carpeta</string>
+    <string name="drive_create">Crear</string>
+    <string name="drive_refresh">Actualizar</string>
+    <string name="drive_empty_title">Esta carpeta está vacía</string>
+    <string name="drive_empty_body">Sube archivos aquí o pega los elementos que hayas copiado en Files.</string>
+    <string name="drive_shared_empty">Aún no se ha compartido nada contigo.</string>
+    <string name="drive_unsupported_google">Este tipo de archivo de Google solo se puede abrir en Google Drive.</string>
+    <string name="drive_export_note">Archivo de Google: se abre y descarga como %1$s</string>
+    <string name="drive_offline_title">No tienes conexión</string>
+    <string name="drive_offline_body">Conéctate a una red Wi‑Fi o de datos móviles para acceder a Google Drive.</string>
+    <string name="drive_error_title">No se ha podido cargar Google Drive</string>
+    <string name="drive_paste_here">Pegar aquí</string>
+    <string name="drive_clear_clip">Borrar portapapeles</string>
+    <plurals name="drive_ready_copy">
+        <item quantity="one">%d elemento listo para subir</item>
+        <item quantity="other">%d elementos listos para subir</item>
+        <item quantity="many">%d elementos listos para subir</item>
+    </plurals>
+    <plurals name="drive_ready_move">
+        <item quantity="one">%d elemento listo para mover aquí</item>
+        <item quantity="other">%d elementos listos para mover aquí</item>
+        <item quantity="many">%d elementos listos para mover aquí</item>
+    </plurals>
+    <plurals name="drive_delete_title">
+        <item quantity="one">¿Mover %d elemento a la papelera de Drive?</item>
+        <item quantity="other">¿Mover %d elementos a la papelera de Drive?</item>
+        <item quantity="many">¿Mover %d elementos a la papelera de Drive?</item>
+    </plurals>
+    <string name="drive_delete_body">Puedes restaurarlos desde la papelera de Google Drive durante 30 días.</string>
+    <string name="drive_job_opening">Abriendo</string>
+    <string name="drive_job_downloading">Descargando</string>
+    <string name="drive_job_uploading">Subiendo</string>
+    <string name="drive_job_count">%1$d de %2$d</string>
+    <plurals name="drive_downloaded">
+        <item quantity="one">%d archivo guardado en Download/Google Drive</item>
+        <item quantity="other">%d archivos guardados en Download/Google Drive</item>
+        <item quantity="many">%d archivos guardados en Download/Google Drive</item>
+    </plurals>
+    <plurals name="drive_uploaded">
+        <item quantity="one">%d archivo subido a Drive</item>
+        <item quantity="other">%d archivos subidos a Drive</item>
+        <item quantity="many">%d archivos subidos a Drive</item>
+    </plurals>
+    <plurals name="drive_some_failed">
+        <item quantity="one">No se ha podido transferir %d elemento</item>
+        <item quantity="other">No se han podido transferir %d elementos</item>
+        <item quantity="many">No se han podido transferir %d elementos</item>
+    </plurals>
+    <string name="drive_err_not_connected">Se ha retirado el acceso a Drive. Abre la página de Google Drive y vuelve a conectarte.</string>
+    <string name="drive_err_quota">Tu almacenamiento de Google Drive está lleno.</string>
+    <string name="drive_err_permission">No tienes permiso para hacer eso en esta carpeta.</string>
+    <string name="drive_err_not_found">Ese archivo o carpeta ya no existe en Drive.</string>
+    <string name="drive_err_rate">Google Drive está ocupado. Espera un momento y vuelve a intentarlo.</string>
+    <string name="drive_err_generic">Se ha producido un error al comunicarse con Google Drive.</string>
+</resources>

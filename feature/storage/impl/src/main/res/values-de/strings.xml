@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="storage_title">Telefonspeicher</string>
+    <string name="storage_back">Zurück</string>
+    <string name="storage_more">Weitere Optionen</string>
+    <string name="storage_browse_all">Alle Dateien durchsuchen</string>
+    <string name="storage_trash">Papierkorb</string>
+    <string name="storage_used">%1$s belegt</string>
+    <string name="storage_of_total">von %1$s · %2$s frei</string>
+    <string name="storage_free_up">Speicherplatz freigeben</string>
+    <string name="storage_images">Bilder</string>
+    <string name="storage_videos">Videos</string>
+    <string name="storage_audio">Audio</string>
+    <string name="storage_documents">Dokumente</string>
+    <string name="storage_archives">Archive</string>
+    <string name="storage_apps_other">Apps und Sonstiges</string>
+    <string name="storage_error">Speichernutzung konnte nicht gelesen werden</string>
+    <string name="other_title">Weiterer Speicher</string>
+    <string name="other_used_of">%1$s von %2$s belegt</string>
+    <string name="other_empty_title">Kein externer Speicher</string>
+    <string name="other_empty_body">Lege eine SD-Karte ein oder schließe ein USB-Laufwerk an, dann erscheint es hier.</string>
+    <string name="other_usb">USB-Laufwerk</string>
+    <string name="other_usb_none">Nicht verbunden – Laufwerk anschließen</string>
+    <string name="other_network">Netzwerk (SFTP / FTP / WebDAV)</string>
+    <string name="other_add_server">Server hinzufügen</string>
+    <string name="other_drive">Google Drive</string>
+    <string name="other_drive_connect">Konto verbinden</string>
+    <string name="storage_low_banner">Nur noch %1$s frei. Gib Speicherplatz frei, um weiter Dateien zu speichern.</string>
+    <string name="storage_checking">Speicher wird geprüft…</string>
+    <string name="storage_clean_title">Aufräumen</string>
+    <string name="storage_clean_body">Junk, Duplikate und große Dateien finden</string>
+    <string name="storage_trash_body">Gelöschte Dateien wiederherstellen oder endgültig löschen</string>
+    <string name="storage_breakdown">Aufteilung</string>
+</resources>

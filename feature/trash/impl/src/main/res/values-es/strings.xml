@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="trash_title">Papelera</string>
+    <string name="trash_back">Atrás</string>
+    <string name="trash_banner">Los elementos de la papelera se eliminan definitivamente después de %d días.</string>
+    <string name="trash_empty_title">La papelera está vacía</string>
+    <string name="trash_empty_body">Los elementos eliminados se quedan aquí hasta que caducan para que puedas restaurarlos.</string>
+    <string name="trash_restore">Restaurar</string>
+    <string name="trash_delete_all">Eliminar todo</string>
+    <string name="trash_delete_selected">Eliminar</string>
+    <string name="trash_cancel">Cancelar</string>
+    <string name="trash_confirm_title_all">¿Eliminar todo el contenido de la papelera?</string>
+    <plurals name="trash_confirm_title">
+        <item quantity="one">¿Eliminar %d elemento definitivamente?</item>
+        <item quantity="other">¿Eliminar %d elementos definitivamente?</item>
+        <item quantity="many">¿Eliminar %d elementos definitivamente?</item>
+    </plurals>
+    <string name="trash_confirm_body">Esta acción no se puede deshacer.</string>
+    <plurals name="trash_restored">
+        <item quantity="one">%d elemento restaurado</item>
+        <item quantity="other">%d elementos restaurados</item>
+        <item quantity="many">%d elementos restaurados</item>
+    </plurals>
+    <string name="trash_select_all">Seleccionar todo</string>
+</resources>

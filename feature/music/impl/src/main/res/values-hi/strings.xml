@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="np_collapse">प्लेयर छोटा करें</string>
+    <string name="np_label">अभी चल रहा है</string>
+    <plurals name="np_folder_tracks">
+        <item quantity="one">%1$s · %2$d ट्रैक</item>
+        <item quantity="other">%1$s · %2$d ट्रैक</item>
+    </plurals>
+    <string name="np_more">और विकल्प</string>
+    <string name="np_stop">प्लेबैक रोकें</string>
+    <string name="np_unknown_artist">अज्ञात कलाकार</string>
+    <string name="np_star">तारांकित में जोड़ें</string>
+    <string name="np_unstar">तारांकित से हटाएं</string>
+    <string name="np_shuffle">शफ़ल</string>
+    <string name="np_previous">पिछला</string>
+    <string name="np_next">अगला</string>
+    <string name="np_play">चलाएं</string>
+    <string name="np_pause">रोकें</string>
+    <string name="np_repeat_off">दोहराना बंद</string>
+    <string name="np_repeat_all">सभी दोहराएं</string>
+    <string name="np_repeat_one">एक दोहराएं</string>
+    <string name="np_seek">आगे-पीछे करें</string>
+    <string name="np_sleep">स्लीप</string>
+    <string name="np_speed_now">प्लेबैक स्पीड, %1$sx</string>
+    <string name="np_eq">EQ</string>
+    <string name="np_lyrics">बोल</string>
+    <string name="np_queue">कतार</string>
+    <string name="queue_title">आगे · %s</string>
+    <string name="queue_drag">क्रम बदलने के लिए खींचें</string>
+    <string name="queue_playing">चल रहा है</string>
+    <string name="sleep_title">स्लीप टाइमर</string>
+    <string name="sleep_off">बंद</string>
+    <string name="sleep_15">15 मिनट</string>
+    <string name="sleep_30">30 मिनट</string>
+    <string name="sleep_45">45 मिनट</string>
+    <string name="sleep_60">1 घंटा</string>
+    <string name="sleep_end_of_track">ट्रैक के अंत में</string>
+    <string name="speed_title">प्लेबैक स्पीड</string>
+    <string name="speed_normal">1.0x (सामान्य)</string>
+    <string name="eq_title">इक्वलाइज़र</string>
+    <string name="eq_flat">सपाट</string>
+    <string name="eq_bass">बास</string>
+    <string name="eq_vocal">वोकल</string>
+    <string name="eq_rock">रॉक</string>
+    <string name="eq_custom">कस्टम</string>
+    <string name="eq_bass_boost">बास बूस्ट</string>
+    <string name="eq_unavailable">इस डिवाइस पर इक्वलाइज़र उपलब्ध नहीं है</string>
+    <string name="eq_band">%s Hz बैंड</string>
+    <string name="lyrics_missing_title">इस फ़ाइल में बोल नहीं हैं</string>
+    <string name="lyrics_missing_body">सिंक किए गए बोल देखने के लिए फ़ोल्डर में इसी नाम की .lrc फ़ाइल जोड़ें</string>
+    <string name="lyrics_back">प्लेयर पर वापस जाएं</string>
+    <string name="mini_open">प्लेयर खोलें</string>
+    <string name="mini_close">प्लेबैक रोकें</string>
+    <string name="np_error_body">यह ऑडियो फ़ाइल खराब है या असमर्थित कोडेक इस्तेमाल करती है।</string>
+    <string name="np_skip_in">अभी छोड़ें (%1$d)</string>
+    <string name="np_close_error">बंद करें</string>
+</resources>

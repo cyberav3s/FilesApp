@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Files</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_storage_clean">Clean</string>
+    <string name="tab_nearby">Nearby</string>
+    <string name="toast_nothing_playing">Nothing is playing</string>
+    <string name="toast_no_other_storage">No SD card or USB storage found</string>
+    <string name="op_run_background">Run in background</string>
+    <string name="op_cancel">Cancel</string>
+    <plurals name="op_title_copy">
+        <item quantity="one">Copying %d item</item>
+        <item quantity="other">Copying %d items</item>
+    </plurals>
+    <plurals name="op_title_move">
+        <item quantity="one">Moving %d item</item>
+        <item quantity="other">Moving %d items</item>
+    </plurals>
+    <plurals name="op_title_compress">
+        <item quantity="one">Compressing %d item</item>
+        <item quantity="other">Compressing %d items</item>
+    </plurals>
+    <string name="op_item_of">%1$d of %2$d</string>
+    <string name="op_percent_speed">%1$d%% · %2$s/s</string>
+    <string name="op_done_copy">Copied</string>
+    <string name="op_done_move">Moved</string>
+    <string name="op_done_compress">Archive created</string>
+    <string name="op_cancelled">Cancelled</string>
+    <string name="op_failed">Failed: %s</string>
+    <string name="op_failed_generic">The operation failed</string>
+    <string name="toast_cannot_open">No app can open this file</string>
+    <plurals name="op_title_extract">
+        <item quantity="one">Extracting %d item</item>
+        <item quantity="other">Extracting %d items</item>
+    </plurals>
+    <plurals name="op_done_extract">
+        <item quantity="one">Extracted %d item</item>
+        <item quantity="other">Extracted %d items</item>
+    </plurals>
+    <string name="op_open">Open</string>
+    <string name="op_conflict_title">File already exists</string>
+    <string name="op_conflict_body">“%s” already exists in the destination. What should we do?</string>
+    <string name="op_conflict_skip">Skip</string>
+    <string name="op_conflict_replace">Replace</string>
+    <string name="op_conflict_keep_both">Keep both</string>
+    <string name="op_conflict_apply_all">Apply to all</string>
+    <plurals name="op_conflict_apply_remaining">
+        <item quantity="one">Apply to remaining %1$d conflict</item>
+        <item quantity="other">Apply to remaining %1$d conflicts</item>
+    </plurals>
+    <string name="op_conflict_named">“%1$s” already exists</string>
+    <string name="op_conflict_body_simple">A file with this name is in the destination.</string>
+    <string name="op_conflict_details_newer">A file with this name is in the destination. Newer: %1$s, %2$s. Existing: %3$s, %4$s.</string>
+    <string name="op_conflict_details_older">A file with this name is in the destination. Incoming (older): %1$s, %2$s. Existing: %3$s, %4$s.</string>
+    <string name="op_compressing">Compressing…</string>
+    <string name="op_bytes_of">%1$s of %2$s</string>
+    <string name="op_archive_exists_title">“%1$s” already exists</string>
+    <string name="op_archive_exists_body">An archive with this name is already in this folder.</string>
+    <string name="op_keep_both_named">Keep both (%1$s)</string>
+    <string name="op_readonly_title">Can’t write here</string>
+    <string name="op_readonly_body">“%1$s” is read-only. Choose another folder.</string>
+    <string name="op_choose_folder">Choose folder</string>
+    <string name="op_nospace_title">Not enough space</string>
+    <string name="op_nospace_body">%1$s needs %2$s but only %3$s is free on %4$s.</string>
+    <string name="op_verb_copying">Copying</string>
+    <string name="op_verb_moving">Moving</string>
+    <string name="op_verb_compressing">Compressing</string>
+    <string name="op_verb_extracting">Extracting</string>
+    <string name="op_volume_phone">Phone storage</string>
+    <string name="op_volume_sd">the SD card</string>
+    <string name="op_volume_usb">the USB drive</string>
+    <string name="op_change_folder">Change folder</string>
+    <string name="op_free_up_space">Free up space</string>
+    <string name="op_same_folder_title">Already in this folder</string>
+    <plurals name="op_same_folder_body">
+        <item quantity="one">Paste a copy here? It will get a new name, like “name (1)”.</item>
+        <item quantity="other">Paste copies of these %1$d items here? They will get new names, like “name (1)”.</item>
+    </plurals>
+    <string name="op_create_copy">Create copy</string>
+    <string name="op_failed_password">Incorrect password</string>
+    <string name="op_failed_space">Not enough storage space</string>
+    <string name="op_failed_corrupt">The archive is damaged or unsupported</string>
+    <string name="missing_title">File not found</string>
+    <string name="missing_body">“%1$s” was moved or deleted. Remove it from this list?</string>
+    <string name="missing_keep">Keep</string>
+    <string name="missing_remove">Remove</string>
+    <string name="openwith_title">Open “%1$s” with</string>
+    <string name="openwith_text">Files text viewer</string>
+    <string name="openwith_text_sub">View as plain text</string>
+    <string name="openwith_apps">Other apps…</string>
+    <string name="openwith_apps_sub">Choose from installed apps</string>
+    <string name="openwith_share">Share</string>
+    <string name="openwith_share_sub">Send to another app</string>
+    <string name="openwith_once">Just once</string>
+    <string name="openwith_always">Always</string>
+    <plurals name="op_unsafe_title">
+        <item quantity="one">%1$d unsafe entry blocked</item>
+        <item quantity="other">%1$d unsafe entries blocked</item>
+    </plurals>
+    <string name="op_unsafe_body">Their paths pointed outside the destination folder (like ../ or /system), so they weren’t extracted. Everything else was.</string>
+    <string name="op_unsafe_list_title">Blocked paths</string>
+    <string name="op_close">Close</string>
+    <string name="op_view_list">View list</string>
+    <plurals name="op_skipped_damaged">
+        <item quantity="one">%1$d damaged file skipped</item>
+        <item quantity="other">%1$d damaged files skipped</item>
+    </plurals>
+    <string name="op_eta_minute">About a minute left · you can keep using Files</string>
+    <string name="op_eta_minutes">About %1$d min left · you can keep using Files</string>
+    <string name="picker_drive_title">My Drive</string>
+    <string name="torrent_no_app_title">No torrent app installed</string>
+    <string name="torrent_no_app_body">Torrent files open in a torrent client. Install one to download what this file points to.</string>
+    <string name="torrent_find_app">Find an app</string>
+</resources>

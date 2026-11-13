@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="svg_back">वापस</string>
+    <string name="svg_details">विवरण</string>
+    <string name="svg_preview">प्रीव्यू</string>
+    <string name="svg_code">कोड</string>
+    <string name="svg_background">बैकग्राउंड</string>
+    <string name="svg_export_png">PNG एक्सपोर्ट करें</string>
+    <string name="svg_wallpaper">वॉलपेपर</string>
+    <string name="svg_share">शेयर करें</string>
+    <string name="svg_play">एनिमेशन चलाएं</string>
+    <string name="svg_pause">एनिमेशन रोकें</string>
+    <string name="svg_bg_transparent">पारदर्शी</string>
+    <string name="svg_bg_dark">गहरा</string>
+    <string name="svg_bg_light">हल्का</string>
+    <string name="svg_bg_custom">कस्टम रंग</string>
+    <string name="svg_export_title">इमेज के रूप में एक्सपोर्ट करें</string>
+    <string name="svg_format">फ़ॉर्मैट</string>
+    <string name="svg_size">आकार</string>
+    <string name="svg_custom">कस्टम</string>
+    <string name="svg_keep_transparent">पारदर्शी बैकग्राउंड रखें</string>
+    <string name="svg_export_button">%1$d × %2$d एक्सपोर्ट करें</string>
+    <string name="svg_d_size">आकार</string>
+    <string name="svg_d_dimensions">माप</string>
+    <string name="svg_d_elements">एलिमेंट</string>
+    <string name="svg_d_elements_value">%1$d आकृतियां · %2$d ग्रेडिएंट</string>
+    <string name="svg_d_scripts">स्क्रिप्ट हैं</string>
+    <string name="svg_d_animated">एनिमेटेड</string>
+    <string name="svg_d_location">स्थान</string>
+    <string name="svg_yes">हां</string>
+    <string name="svg_no">नहीं</string>
+    <string name="svg_yes_blocked">हां · ब्लॉक किया गया</string>
+    <string name="svg_wp_home">होम स्क्रीन</string>
+    <string name="svg_wp_lock">लॉक स्क्रीन</string>
+    <string name="svg_wp_both">दोनों</string>
+    <string name="svg_scripts_title">इस SVG में स्क्रिप्ट हैं</string>
+    <string name="svg_scripts_body">स्क्रिप्ट और इवेंट हैंडलर कोड चला सकते हैं। Files इन्हें हटाकर इमेज दिखाता है, इसलिए कुछ इंटरैक्टिव हिस्से काम नहीं कर सकते।</string>
+    <string name="svg_open_source">सोर्स खोलें</string>
+    <string name="svg_continue">जारी रखें</string>
+    <string name="svg_invalid_title">यह SVG दिखाया नहीं जा सकता</string>
+    <string name="svg_invalid_body">मार्कअप टूटा हुआ है या यह SVG इमेज नहीं है। आप फिर भी सोर्स देख सकते हैं।</string>
+    <string name="svg_view_source">सोर्स देखें</string>
+    <string name="svg_saved">%1$s सहेजा गया</string>
+    <string name="svg_wallpaper_set">वॉलपेपर सेट हो गया</string>
+    <string name="svg_failed">कुछ गड़बड़ हो गई</string>
+</resources>

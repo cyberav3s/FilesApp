@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_welcome_title">Willkommen bei Files</string>
+    <string name="onboarding_welcome_body">Alles auf deinem Telefon durchsuchen, abspielen, lesen und entpacken – an einem ruhigen Ort.</string>
+    <string name="onboarding_get_started">Los geht’s</string>
+    <string name="onboarding_access_title">Zugriff auf Dateien erlauben</string>
+    <string name="onboarding_access_body">Files benötigt Zugriff auf deinen Speicher, um deine Fotos, Videos, Musik und Dokumente anzuzeigen.</string>
+    <string name="onboarding_allow_access">Zugriff erlauben</string>
+    <string name="onboarding_not_now">Nicht jetzt</string>
+    <string name="onboarding_denied_title">Zugriff ist deaktiviert</string>
+    <string name="onboarding_denied_body">Ohne Speicherzugriff kann Files deine Dateien nicht anzeigen. Aktiviere ihn in den Systemeinstellungen.</string>
+    <string name="onboarding_open_settings">Einstellungen öffnen</string>
+    <string name="onboarding_maybe_later">Vielleicht später</string>
+    <string name="onboarding_notifications_title">Schnelle Benachrichtigungen erhalten</string>
+    <string name="onboarding_notifications_body">Aktiviere Benachrichtigungen, um Kopiervorgänge, Entpacken und Musikwiedergabe zu verfolgen, während Files im Hintergrund läuft.</string>
+    <string name="onboarding_turn_on_notifications">Benachrichtigungen aktivieren</string>
+    <string name="onboarding_skip">Überspringen</string>
+    <string name="onboarding_notifications_denied_title">Benachrichtigungen sind deaktiviert</string>
+    <string name="onboarding_notifications_denied_body">Du siehst dann weder den Fortschritt von Kopier- und Entpackvorgängen noch die Musiksteuerung auf dem Sperrbildschirm. Du kannst sie in den Einstellungen aktivieren.</string>
+    <string name="onboarding_continue_without">Ohne fortfahren</string>
+</resources>

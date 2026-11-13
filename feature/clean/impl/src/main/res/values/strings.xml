@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="clean_title">Clean</string>
+    <string name="clean_can_free">%1$s can be freed</string>
+    <string name="clean_scanning">Scanning your storage…</string>
+    <string name="clean_summary_body">Review what we found. Nothing is deleted until you confirm.</string>
+    <string name="clean_review">Review</string>
+    <string name="clean_nothing">Nothing to clean</string>
+    <plurals name="clean_files_size">
+        <item quantity="one">%1$d file · %2$s</item>
+        <item quantity="other">%1$d files · %2$s</item>
+    </plurals>
+    <string name="clean_junk">Junk files</string>
+    <string name="clean_duplicates">Duplicate files</string>
+    <string name="clean_large">Large files</string>
+    <string name="clean_installers">Unused installers</string>
+    <string name="clean_back">Back</string>
+    <string name="clean_select_all">Select all</string>
+    <string name="clean_banner_duplicates">We keep the oldest copy of every duplicate and list only the extras.</string>
+    <string name="clean_banner_large">Files over 100 MB, largest first.</string>
+    <string name="clean_banner_junk">Temporary, log, backup and thumbnail-cache files.</string>
+    <string name="clean_banner_installers">APK installers lying around in your storage.</string>
+    <string name="clean_delete_size">Delete %1$s</string>
+    <plurals name="clean_confirm_title">
+        <item quantity="one">Delete %d file permanently?</item>
+        <item quantity="other">Delete %d files permanently?</item>
+    </plurals>
+    <string name="clean_confirm_body">These files skip Trash and can’t be restored.</string>
+    <string name="clean_cancel">Cancel</string>
+    <string name="clean_delete">Delete</string>
+    <string name="clean_freed">Freed %1$s</string>
+    <string name="clean_scanning_body">Checking junk, duplicates and large files. %1$s items so far.</string>
+    <string name="clean_all_clean_title">You’re all clean</string>
+    <string name="clean_all_clean_body">No junk, duplicates or large files found. %1$s.</string>
+    <string name="clean_checked_now">Checked just now</string>
+    <plurals name="clean_checked_minutes">
+        <item quantity="one">Checked %1$d minute ago</item>
+        <item quantity="other">Checked %1$d minutes ago</item>
+    </plurals>
+    <string name="clean_free_now">Phone storage now has %1$s free.</string>
+    <string name="clean_done">Done</string>
+    <string name="clean_review_duplicates">Review duplicates</string>
+    <string name="clean_group_thumbnails">Thumbnails</string>
+    <string name="clean_group_temporary">Temporary files</string>
+    <string name="clean_group_empty_folders">Empty folders</string>
+    <string name="clean_group_logs">Old logs</string>
+    <string name="clean_group_none">Nothing found</string>
+    <plurals name="clean_group_items">
+        <item quantity="one">%1$s · %2$d item</item>
+        <item quantity="other">%1$s · %2$d items</item>
+    </plurals>
+    <plurals name="clean_group_folders">
+        <item quantity="one">%1$s · %2$d folder</item>
+        <item quantity="other">%1$s · %2$d folders</item>
+    </plurals>
+</resources>

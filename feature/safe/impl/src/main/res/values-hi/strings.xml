@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="safe_title">सुरक्षित फ़ोल्डर</string>
+    <string name="safe_back">वापस</string>
+    <string name="safe_more">और विकल्प</string>
+    <string name="safe_add_files">फ़ाइलें जोड़ें</string>
+    <string name="safe_select_all">सभी चुनें</string>
+    <string name="safe_selected">%1$d चुने गए</string>
+    <string name="safe_backspace">अंक मिटाएं</string>
+    <string name="safe_pin_progress">%2$d में से %1$d अंक डाले गए</string>
+    <string name="safe_create_title">4 अंकों का PIN बनाएं</string>
+    <string name="safe_create_body">सुरक्षित फ़ोल्डर की फ़ाइलें दूसरे ऐप्स से छिपी रहती हैं।</string>
+    <string name="safe_confirm_title">अपने PIN की पुष्टि करें</string>
+    <string name="safe_pins_dont_match">PIN मेल नहीं खाए। फिर कोशिश करें।</string>
+    <string name="safe_enter_title">अपना PIN डालें</string>
+    <string name="safe_wrong_pin">गलत PIN</string>
+    <plurals name="safe_attempts_left">
+        <item quantity="one">%d कोशिश बाकी</item>
+        <item quantity="other">%d कोशिशें बाकी</item>
+    </plurals>
+    <string name="safe_too_many">बहुत ज़्यादा कोशिशें</string>
+    <string name="safe_try_again_in">%1$d:%2$02d में फिर कोशिश करें</string>
+    <string name="safe_forgot_pin">PIN भूल गए?</string>
+    <string name="safe_key_lost_title">सुरक्षित फ़ोल्डर नहीं खुल सकता</string>
+    <string name="safe_key_lost_body">इसकी चाबी उसी फ़ोन से जुड़ी है जिस पर फ़ाइलें छिपाई गई थीं, इसलिए रीस्टोर या डिवाइस ट्रांसफ़र के बाद यह काम नहीं करता।</string>
+    <string name="safe_change_pin">PIN बदलें</string>
+    <string name="safe_change_current">अपना मौजूदा PIN डालें</string>
+    <string name="safe_change_new">नया PIN डालें</string>
+    <string name="safe_pin_changed">PIN बदल गया</string>
+    <string name="safe_banner">इस फ़ोन पर एन्क्रिप्टेड। Files छोड़ते ही लॉक हो जाता है।</string>
+    <string name="safe_empty_title">अभी कुछ छिपाया नहीं गया</string>
+    <string name="safe_empty_body">“सुरक्षित फ़ोल्डर में जोड़ें” से किसी भी फ़ोल्डर की निजी फ़ाइलें यहां ले आएं।</string>
+    <string name="safe_open">खोलें</string>
+    <string name="safe_move_out">बाहर ले जाएं</string>
+    <string name="safe_delete">मिटाएं</string>
+    <string name="safe_cancel">रद्द करें</string>
+    <string name="safe_lock_now">अभी लॉक करें</string>
+    <string name="safe_unknown_location">किसी दूसरे ऐप से जोड़ा गया</string>
+    <string name="safe_item_details">%1$s · मूल रूप से %2$s में</string>
+    <string name="safe_open_failed">यह फ़ाइल नहीं खुल सकी</string>
+    <plurals name="safe_delete_title">
+        <item quantity="one">%d फ़ाइल हमेशा के लिए मिटाएं?</item>
+        <item quantity="other">%d फ़ाइलें हमेशा के लिए मिटाएं?</item>
+    </plurals>
+    <string name="safe_delete_body">सुरक्षित फ़ोल्डर से मिटाई गई फ़ाइलें ट्रैश में नहीं जातीं और वापस नहीं लाई जा सकतीं।</string>
+    <string name="safe_reset">सुरक्षित फ़ोल्डर रीसेट करें</string>
+    <string name="safe_reset_title">सुरक्षित फ़ोल्डर रीसेट करें?</string>
+    <plurals name="safe_reset_body">
+        <item quantity="one">आपका PIN वापस नहीं पाया जा सकता। रीसेट करने पर अंदर की %d फ़ाइल हमेशा के लिए मिट जाएगी।</item>
+        <item quantity="other">आपका PIN वापस नहीं पाया जा सकता। रीसेट करने पर अंदर की %d फ़ाइलें हमेशा के लिए मिट जाएंगी।</item>
+    </plurals>
+    <string name="safe_reset_body_empty">अगली बार सुरक्षित फ़ोल्डर खोलने पर आप नया PIN बनाएंगे।</string>
+    <string name="safe_reset_confirm">रीसेट करें</string>
+    <string name="safe_progress_import">सुरक्षित फ़ोल्डर में ले जाया जा रहा है</string>
+    <string name="safe_progress_restore">सुरक्षित फ़ोल्डर से बाहर ले जाया जा रहा है</string>
+    <string name="safe_progress_preparing">तैयारी हो रही है…</string>
+    <string name="safe_progress_count">%2$d में से %1$d</string>
+    <plurals name="safe_imported">
+        <item quantity="one">%d फ़ाइल सुरक्षित फ़ोल्डर में ले जाई गई</item>
+        <item quantity="other">%d फ़ाइलें सुरक्षित फ़ोल्डर में ले जाई गईं</item>
+    </plurals>
+    <plurals name="safe_originals_kept">
+        <item quantity="one">%d मूल फ़ाइल हटाई नहीं जा सकी – उसे खुद मिटाएं</item>
+        <item quantity="other">%d मूल फ़ाइलें हटाई नहीं जा सकीं – उन्हें खुद मिटाएं</item>
+    </plurals>
+    <plurals name="safe_import_failed">
+        <item quantity="one">%d फ़ाइल जोड़ी नहीं जा सकी</item>
+        <item quantity="other">%d फ़ाइलें जोड़ी नहीं जा सकीं</item>
+    </plurals>
+    <plurals name="safe_restored">
+        <item quantity="one">%d फ़ाइल वापस ले जाई गई</item>
+        <item quantity="other">%d फ़ाइलें वापस ले जाई गईं</item>
+    </plurals>
+    <plurals name="safe_restore_failed">
+        <item quantity="one">%d फ़ाइल वापस नहीं लाई जा सकी</item>
+        <item quantity="other">%d फ़ाइलें वापस नहीं लाई जा सकीं</item>
+    </plurals>
+    <string name="safe_bio_key">फ़िंगरप्रिंट से अनलॉक करें</string>
+    <string name="safe_bio_unlock_title">सुरक्षित फ़ोल्डर अनलॉक करें</string>
+    <string name="safe_bio_unlock_subtitle">फ़िंगरप्रिंट सेंसर छुएं</string>
+    <string name="safe_bio_use_pin">PIN इस्तेमाल करें</string>
+    <string name="safe_bio_enroll_title">फ़िंगरप्रिंट अनलॉक चालू करें</string>
+    <string name="safe_bio_enroll_subtitle">पूरा करने के लिए अपने फ़िंगरप्रिंट की पुष्टि करें</string>
+    <string name="safe_bio_turn_on">फ़िंगरप्रिंट अनलॉक चालू करें</string>
+    <string name="safe_bio_turn_off">फ़िंगरप्रिंट अनलॉक बंद करें</string>
+    <string name="safe_bio_turn_on_short">चालू करें</string>
+    <string name="safe_bio_not_now">अभी नहीं</string>
+    <string name="safe_bio_offer_title">फ़िंगरप्रिंट से अनलॉक करें?</string>
+    <string name="safe_bio_offer_body">PIN टाइप करने की जगह फ़िंगरप्रिंट से सुरक्षित फ़ोल्डर खोलें। आपका PIN काम करता रहेगा, और इस फ़ोन में नया फ़िंगरप्रिंट जोड़ने पर यह बंद हो जाएगा।</string>
+    <string name="safe_bio_on">फ़िंगरप्रिंट अनलॉक चालू है</string>
+    <string name="safe_bio_off">फ़िंगरप्रिंट अनलॉक बंद है</string>
+    <string name="safe_bio_invalidated">इस फ़ोन के फ़िंगरप्रिंट बदल गए, इसलिए फ़िंगरप्रिंट अनलॉक बंद कर दिया गया। अपना PIN इस्तेमाल करें।</string>
+    <string name="safe_folder_empty_title">यह फ़ोल्डर खाली है</string>
+    <string name="safe_folder_empty_body">यहां फ़ाइलें जोड़ने के लिए + पर टैप करें।</string>
+</resources>

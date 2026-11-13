@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="trash_title">Corbeille</string>
+    <string name="trash_back">Retour</string>
+    <string name="trash_banner">Les éléments de la corbeille sont définitivement supprimés après %d jours.</string>
+    <string name="trash_empty_title">La corbeille est vide</string>
+    <string name="trash_empty_body">Les éléments supprimés restent ici jusqu’à leur expiration, pour que vous puissiez les restaurer.</string>
+    <string name="trash_restore">Restaurer</string>
+    <string name="trash_delete_all">Tout supprimer</string>
+    <string name="trash_delete_selected">Supprimer</string>
+    <string name="trash_cancel">Annuler</string>
+    <string name="trash_confirm_title_all">Supprimer tout le contenu de la corbeille ?</string>
+    <plurals name="trash_confirm_title">
+        <item quantity="one">Supprimer définitivement %d élément ?</item>
+        <item quantity="other">Supprimer définitivement %d éléments ?</item>
+        <item quantity="many">Supprimer définitivement %d éléments ?</item>
+    </plurals>
+    <string name="trash_confirm_body">Cette action est irréversible.</string>
+    <plurals name="trash_restored">
+        <item quantity="one">%d élément restauré</item>
+        <item quantity="other">%d éléments restaurés</item>
+        <item quantity="many">%d éléments restaurés</item>
+    </plurals>
+    <string name="trash_select_all">Tout sélectionner</string>
+</resources>

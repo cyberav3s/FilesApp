@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drive_title">Google Drive</string>
+    <string name="drive_back">Zurück</string>
+    <string name="drive_more">Weitere Optionen</string>
+    <string name="drive_cancel">Abbrechen</string>
+    <string name="drive_retry">Erneut versuchen</string>
+    <string name="drive_connect_title">Google Drive verbinden</string>
+    <string name="drive_connect_body">Durchsuche, öffne, lade hoch und herunter – direkt hier. Files speichert niemals dein Passwort.</string>
+    <string name="drive_connect">Verbinden</string>
+    <string name="drive_connecting">Verbindung wird hergestellt…</string>
+    <string name="drive_not_configured">Die Google-Anmeldung ist in diesem Build noch nicht eingerichtet (OAuth-Client-ID fehlt).</string>
+    <string name="drive_no_account">Füge diesem Telefon zuerst ein Google-Konto hinzu (Einstellungen → Passwörter und Konten).</string>
+    <string name="drive_signin_failed">Anmeldung bei Google fehlgeschlagen. Versuche es erneut.</string>
+    <string name="drive_consent_declined">Files benötigt die Berechtigung, auf dein Drive zuzugreifen, um es hier anzuzeigen.</string>
+    <string name="drive_disconnect">Trennen</string>
+    <string name="drive_disconnect_title">Google Drive trennen?</string>
+    <string name="drive_disconnect_body">Files verliert den Zugriff auf dein Drive und entfernt die zwischengespeicherten Kopien. Deine Dateien in Drive bleiben unverändert.</string>
+    <string name="drive_disconnected">Google Drive getrennt</string>
+    <string name="drive_quota">%1$s von %2$s belegt</string>
+    <string name="drive_quota_unlimited">%1$s belegt</string>
+    <string name="drive_my_drive">Meine Ablage</string>
+    <string name="drive_my_drive_sub">Deine Dateien und Ordner</string>
+    <string name="drive_shared">Für mich freigegeben</string>
+    <string name="drive_shared_sub">Dateien, die andere mit dir geteilt haben</string>
+    <string name="drive_selected">%1$d ausgewählt</string>
+    <string name="drive_select_all">Alle auswählen</string>
+    <string name="drive_upload">Hochladen</string>
+    <string name="drive_download">Herunterladen</string>
+    <string name="drive_rename">Umbenennen</string>
+    <string name="drive_delete">Löschen</string>
+    <string name="drive_open">Öffnen</string>
+    <string name="drive_new_folder">Neuer Ordner</string>
+    <string name="drive_create">Erstellen</string>
+    <string name="drive_refresh">Aktualisieren</string>
+    <string name="drive_empty_title">Dieser Ordner ist leer</string>
+    <string name="drive_empty_body">Lade hier Dateien hoch oder füge in Files kopierte Elemente ein.</string>
+    <string name="drive_shared_empty">Bisher wurde nichts mit dir geteilt.</string>
+    <string name="drive_unsupported_google">Diese Art von Google-Datei kann nur in Google Drive geöffnet werden.</string>
+    <string name="drive_export_note">Google-Datei – wird als %1$s geöffnet und heruntergeladen</string>
+    <string name="drive_offline_title">Du bist offline</string>
+    <string name="drive_offline_body">Verbinde dich mit WLAN oder mobilen Daten, um Google Drive zu erreichen.</string>
+    <string name="drive_error_title">Google Drive konnte nicht geladen werden</string>
+    <string name="drive_paste_here">Hier einfügen</string>
+    <string name="drive_clear_clip">Zwischenablage leeren</string>
+    <plurals name="drive_ready_copy">
+        <item quantity="one">%d Element zum Hochladen bereit</item>
+        <item quantity="other">%d Elemente zum Hochladen bereit</item>
+    </plurals>
+    <plurals name="drive_ready_move">
+        <item quantity="one">%d Element bereit zum Verschieben hierher</item>
+        <item quantity="other">%d Elemente bereit zum Verschieben hierher</item>
+    </plurals>
+    <plurals name="drive_delete_title">
+        <item quantity="one">%d Element in den Drive-Papierkorb verschieben?</item>
+        <item quantity="other">%d Elemente in den Drive-Papierkorb verschieben?</item>
+    </plurals>
+    <string name="drive_delete_body">Du kannst sie 30 Tage lang aus dem Papierkorb von Google Drive wiederherstellen.</string>
+    <string name="drive_job_opening">Wird geöffnet</string>
+    <string name="drive_job_downloading">Wird heruntergeladen</string>
+    <string name="drive_job_uploading">Wird hochgeladen</string>
+    <string name="drive_job_count">%1$d von %2$d</string>
+    <plurals name="drive_downloaded">
+        <item quantity="one">%d Datei in Download/Google Drive gespeichert</item>
+        <item quantity="other">%d Dateien in Download/Google Drive gespeichert</item>
+    </plurals>
+    <plurals name="drive_uploaded">
+        <item quantity="one">%d Datei in Drive hochgeladen</item>
+        <item quantity="other">%d Dateien in Drive hochgeladen</item>
+    </plurals>
+    <plurals name="drive_some_failed">
+        <item quantity="one">%d Element konnte nicht übertragen werden</item>
+        <item quantity="other">%d Elemente konnten nicht übertragen werden</item>
+    </plurals>
+    <string name="drive_err_not_connected">Der Drive-Zugriff wurde entfernt. Öffne die Google-Drive-Seite und verbinde dich erneut.</string>
+    <string name="drive_err_quota">Dein Google-Drive-Speicher ist voll.</string>
+    <string name="drive_err_permission">Du bist nicht berechtigt, das in diesem Ordner zu tun.</string>
+    <string name="drive_err_not_found">Diese Datei bzw. dieser Ordner existiert in Drive nicht mehr.</string>
+    <string name="drive_err_rate">Google Drive ist ausgelastet. Warte kurz und versuche es erneut.</string>
+    <string name="drive_err_generic">Bei der Kommunikation mit Google Drive ist ein Fehler aufgetreten.</string>
+</resources>

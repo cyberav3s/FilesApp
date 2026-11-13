@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_images">इमेज</string>
+    <string name="category_videos">वीडियो</string>
+    <string name="category_audio">ऑडियो</string>
+    <string name="category_documents">दस्तावेज़</string>
+    <string name="category_apps">APK फ़ाइलें</string>
+    <string name="category_archives">आर्काइव</string>
+    <string name="category_code">कोड</string>
+    <string name="category_contacts">संपर्क</string>
+    <string name="category_android">Android</string>
+    <string name="more_options">और विकल्प</string>
+    <string name="time_just_now">अभी-अभी</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">%d मिनट पहले</item>
+        <item quantity="other">%d मिनट पहले</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">%d घंटा पहले</item>
+        <item quantity="other">%d घंटे पहले</item>
+    </plurals>
+    <plurals name="file_items_count">
+        <item quantity="one">%d आइटम</item>
+        <item quantity="other">%d आइटम</item>
+    </plurals>
+    <string name="share_chooser_title">शेयर करें</string>
+    <string name="open_with_chooser_title">इससे खोलें</string>
+</resources>

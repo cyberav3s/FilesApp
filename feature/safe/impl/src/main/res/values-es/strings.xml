@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="safe_title">Carpeta segura</string>
+    <string name="safe_back">Atrás</string>
+    <string name="safe_more">Más opciones</string>
+    <string name="safe_add_files">Añadir archivos</string>
+    <string name="safe_select_all">Seleccionar todo</string>
+    <string name="safe_selected">%1$d seleccionados</string>
+    <string name="safe_backspace">Borrar dígito</string>
+    <string name="safe_pin_progress">%1$d de %2$d dígitos introducidos</string>
+    <string name="safe_create_title">Crea un PIN de 4 dígitos</string>
+    <string name="safe_create_body">Los archivos de la carpeta segura están ocultos para otras aplicaciones.</string>
+    <string name="safe_confirm_title">Confirma tu PIN</string>
+    <string name="safe_pins_dont_match">Los PIN no coinciden. Inténtalo de nuevo.</string>
+    <string name="safe_enter_title">Introduce tu PIN</string>
+    <string name="safe_wrong_pin">PIN incorrecto</string>
+    <plurals name="safe_attempts_left">
+        <item quantity="one">Queda %d intento</item>
+        <item quantity="other">Quedan %d intentos</item>
+        <item quantity="many">Quedan %d intentos</item>
+    </plurals>
+    <string name="safe_too_many">Demasiados intentos</string>
+    <string name="safe_try_again_in">Vuelve a intentarlo en %1$d:%2$02d</string>
+    <string name="safe_forgot_pin">¿Has olvidado el PIN?</string>
+    <string name="safe_key_lost_title">No se puede abrir la carpeta segura</string>
+    <string name="safe_key_lost_body">Su clave está vinculada al teléfono en el que se ocultaron los archivos, así que no funciona tras una restauración o un cambio de dispositivo.</string>
+    <string name="safe_change_pin">Cambiar PIN</string>
+    <string name="safe_change_current">Introduce tu PIN actual</string>
+    <string name="safe_change_new">Introduce un PIN nuevo</string>
+    <string name="safe_pin_changed">PIN cambiado</string>
+    <string name="safe_banner">Cifrada en este teléfono. Se bloquea al salir de Files.</string>
+    <string name="safe_empty_title">Aún no hay nada oculto</string>
+    <string name="safe_empty_body">Mueve aquí archivos privados de cualquier carpeta con “Añadir a la carpeta segura”.</string>
+    <string name="safe_open">Abrir</string>
+    <string name="safe_move_out">Sacar</string>
+    <string name="safe_delete">Eliminar</string>
+    <string name="safe_cancel">Cancelar</string>
+    <string name="safe_lock_now">Bloquear ahora</string>
+    <string name="safe_unknown_location">Añadido desde otra aplicación</string>
+    <string name="safe_item_details">%1$s · originalmente en %2$s</string>
+    <string name="safe_open_failed">No se ha podido abrir este archivo</string>
+    <plurals name="safe_delete_title">
+        <item quantity="one">¿Eliminar %d archivo definitivamente?</item>
+        <item quantity="other">¿Eliminar %d archivos definitivamente?</item>
+        <item quantity="many">¿Eliminar %d archivos definitivamente?</item>
+    </plurals>
+    <string name="safe_delete_body">Los archivos eliminados de la carpeta segura no pasan por la papelera y no se pueden recuperar.</string>
+    <string name="safe_reset">Restablecer carpeta segura</string>
+    <string name="safe_reset_title">¿Restablecer la carpeta segura?</string>
+    <plurals name="safe_reset_body">
+        <item quantity="one">Tu PIN no se puede recuperar. Al restablecerla, se eliminará definitivamente el %d archivo que contiene.</item>
+        <item quantity="other">Tu PIN no se puede recuperar. Al restablecerla, se eliminarán definitivamente los %d archivos que contiene.</item>
+        <item quantity="many">Tu PIN no se puede recuperar. Al restablecerla, se eliminarán definitivamente los %d archivos que contiene.</item>
+    </plurals>
+    <string name="safe_reset_body_empty">Crearás un PIN nuevo la próxima vez que abras la carpeta segura.</string>
+    <string name="safe_reset_confirm">Restablecer</string>
+    <string name="safe_progress_import">Moviendo a la carpeta segura</string>
+    <string name="safe_progress_restore">Sacando de la carpeta segura</string>
+    <string name="safe_progress_preparing">Preparando…</string>
+    <string name="safe_progress_count">%1$d de %2$d</string>
+    <plurals name="safe_imported">
+        <item quantity="one">%d archivo movido a la carpeta segura</item>
+        <item quantity="other">%d archivos movidos a la carpeta segura</item>
+        <item quantity="many">%d archivos movidos a la carpeta segura</item>
+    </plurals>
+    <plurals name="safe_originals_kept">
+        <item quantity="one">No se ha podido quitar %d original; elimínalo tú</item>
+        <item quantity="other">No se han podido quitar %d originales; elimínalos tú</item>
+        <item quantity="many">No se han podido quitar %d originales; elimínalos tú</item>
+    </plurals>
+    <plurals name="safe_import_failed">
+        <item quantity="one">No se ha podido añadir %d archivo</item>
+        <item quantity="other">No se han podido añadir %d archivos</item>
+        <item quantity="many">No se han podido añadir %d archivos</item>
+    </plurals>
+    <plurals name="safe_restored">
+        <item quantity="one">%d archivo devuelto</item>
+        <item quantity="other">%d archivos devueltos</item>
+        <item quantity="many">%d archivos devueltos</item>
+    </plurals>
+    <plurals name="safe_restore_failed">
+        <item quantity="one">No se ha podido restaurar %d archivo</item>
+        <item quantity="other">No se han podido restaurar %d archivos</item>
+        <item quantity="many">No se han podido restaurar %d archivos</item>
+    </plurals>
+    <string name="safe_bio_key">Desbloquear con huella digital</string>
+    <string name="safe_bio_unlock_title">Desbloquear carpeta segura</string>
+    <string name="safe_bio_unlock_subtitle">Toca el sensor de huellas digitales</string>
+    <string name="safe_bio_use_pin">Usar PIN</string>
+    <string name="safe_bio_enroll_title">Activar desbloqueo con huella digital</string>
+    <string name="safe_bio_enroll_subtitle">Confirma tu huella digital para terminar</string>
+    <string name="safe_bio_turn_on">Activar desbloqueo con huella digital</string>
+    <string name="safe_bio_turn_off">Desactivar desbloqueo con huella digital</string>
+    <string name="safe_bio_turn_on_short">Activar</string>
+    <string name="safe_bio_not_now">Ahora no</string>
+    <string name="safe_bio_offer_title">¿Desbloquear con tu huella digital?</string>
+    <string name="safe_bio_offer_body">Abre la carpeta segura con tu huella digital en lugar de escribir el PIN. El PIN seguirá funcionando y, si añades una huella nueva a este teléfono, esta opción se desactivará.</string>
+    <string name="safe_bio_on">El desbloqueo con huella digital está activado</string>
+    <string name="safe_bio_off">El desbloqueo con huella digital está desactivado</string>
+    <string name="safe_bio_invalidated">Las huellas digitales de este teléfono han cambiado, por lo que se ha desactivado el desbloqueo con huella. Usa tu PIN.</string>
+    <string name="safe_folder_empty_title">Esta carpeta está vacía</string>
+    <string name="safe_folder_empty_body">Toca + para añadir archivos aquí.</string>
+</resources>

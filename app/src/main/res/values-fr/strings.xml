@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Files</string>
+    <string name="tab_home">Accueil</string>
+    <string name="tab_storage_clean">Nettoyer</string>
+    <string name="tab_nearby">À proximité</string>
+    <string name="toast_nothing_playing">Aucune lecture en cours</string>
+    <string name="toast_no_other_storage">Aucune carte SD ni stockage USB détecté</string>
+    <string name="op_run_background">Exécuter en arrière-plan</string>
+    <string name="op_cancel">Annuler</string>
+    <plurals name="op_title_copy">
+        <item quantity="one">Copie de %d élément</item>
+        <item quantity="other">Copie de %d éléments</item>
+        <item quantity="many">Copie de %d éléments</item>
+    </plurals>
+    <plurals name="op_title_move">
+        <item quantity="one">Déplacement de %d élément</item>
+        <item quantity="other">Déplacement de %d éléments</item>
+        <item quantity="many">Déplacement de %d éléments</item>
+    </plurals>
+    <plurals name="op_title_compress">
+        <item quantity="one">Compression de %d élément</item>
+        <item quantity="other">Compression de %d éléments</item>
+        <item quantity="many">Compression de %d éléments</item>
+    </plurals>
+    <string name="op_item_of">%1$d sur %2$d</string>
+    <string name="op_percent_speed">%1$d %% · %2$s/s</string>
+    <string name="op_done_copy">Copié</string>
+    <string name="op_done_move">Déplacé</string>
+    <string name="op_done_compress">Archive créée</string>
+    <string name="op_cancelled">Annulé</string>
+    <string name="op_failed">Échec : %s</string>
+    <string name="op_failed_generic">L’opération a échoué</string>
+    <string name="toast_cannot_open">Aucune application ne peut ouvrir ce fichier</string>
+    <plurals name="op_title_extract">
+        <item quantity="one">Extraction de %d élément</item>
+        <item quantity="other">Extraction de %d éléments</item>
+        <item quantity="many">Extraction de %d éléments</item>
+    </plurals>
+    <plurals name="op_done_extract">
+        <item quantity="one">%d élément extrait</item>
+        <item quantity="other">%d éléments extraits</item>
+        <item quantity="many">%d éléments extraits</item>
+    </plurals>
+    <string name="op_open">Ouvrir</string>
+    <string name="op_conflict_title">Le fichier existe déjà</string>
+    <string name="op_conflict_body">« %s » existe déjà dans la destination. Que faire ?</string>
+    <string name="op_conflict_skip">Ignorer</string>
+    <string name="op_conflict_replace">Remplacer</string>
+    <string name="op_conflict_keep_both">Conserver les deux</string>
+    <string name="op_conflict_apply_all">Appliquer à tous</string>
+    <plurals name="op_conflict_apply_remaining">
+        <item quantity="one">Appliquer au %1$d conflit restant</item>
+        <item quantity="other">Appliquer aux %1$d conflits restants</item>
+        <item quantity="many">Appliquer aux %1$d conflits restants</item>
+    </plurals>
+    <string name="op_conflict_named">« %1$s » existe déjà</string>
+    <string name="op_conflict_body_simple">Un fichier portant ce nom se trouve déjà dans la destination.</string>
+    <string name="op_conflict_details_newer">Un fichier portant ce nom se trouve déjà dans la destination. Plus récent : %1$s, %2$s. Existant : %3$s, %4$s.</string>
+    <string name="op_conflict_details_older">Un fichier portant ce nom se trouve déjà dans la destination. Entrant (plus ancien) : %1$s, %2$s. Existant : %3$s, %4$s.</string>
+    <string name="op_compressing">Compression…</string>
+    <string name="op_bytes_of">%1$s sur %2$s</string>
+    <string name="op_archive_exists_title">« %1$s » existe déjà</string>
+    <string name="op_archive_exists_body">Une archive portant ce nom existe déjà dans ce dossier.</string>
+    <string name="op_keep_both_named">Conserver les deux (%1$s)</string>
+    <string name="op_readonly_title">Écriture impossible ici</string>
+    <string name="op_readonly_body">« %1$s » est en lecture seule. Choisissez un autre dossier.</string>
+    <string name="op_choose_folder">Choisir un dossier</string>
+    <string name="op_nospace_title">Espace insuffisant</string>
+    <string name="op_nospace_body">%1$s nécessite %2$s, mais seuls %3$s sont libres sur %4$s.</string>
+    <string name="op_verb_copying">La copie</string>
+    <string name="op_verb_moving">Le déplacement</string>
+    <string name="op_verb_compressing">La compression</string>
+    <string name="op_verb_extracting">L’extraction</string>
+    <string name="op_volume_phone">le stockage du téléphone</string>
+    <string name="op_volume_sd">la carte SD</string>
+    <string name="op_volume_usb">la clé USB</string>
+    <string name="op_change_folder">Changer de dossier</string>
+    <string name="op_free_up_space">Libérer de l’espace</string>
+    <string name="op_same_folder_title">Déjà dans ce dossier</string>
+    <plurals name="op_same_folder_body">
+        <item quantity="one">Coller une copie ici ? Elle portera un nouveau nom, comme « nom (1) ».</item>
+        <item quantity="other">Coller ici des copies de ces %1$d éléments ? Ils porteront de nouveaux noms, comme « nom (1) ».</item>
+        <item quantity="many">Coller ici des copies de ces %1$d éléments ? Ils porteront de nouveaux noms, comme « nom (1) ».</item>
+    </plurals>
+    <string name="op_create_copy">Créer une copie</string>
+    <string name="op_failed_password">Mot de passe incorrect</string>
+    <string name="op_failed_space">Espace de stockage insuffisant</string>
+    <string name="op_failed_corrupt">L’archive est endommagée ou non prise en charge</string>
+    <string name="missing_title">Fichier introuvable</string>
+    <string name="missing_body">« %1$s » a été déplacé ou supprimé. Le retirer de cette liste ?</string>
+    <string name="missing_keep">Conserver</string>
+    <string name="missing_remove">Retirer</string>
+    <string name="openwith_title">Ouvrir « %1$s » avec</string>
+    <string name="openwith_text">Lecteur de texte Files</string>
+    <string name="openwith_text_sub">Afficher en texte brut</string>
+    <string name="openwith_apps">Autres applications…</string>
+    <string name="openwith_apps_sub">Choisir parmi les applications installées</string>
+    <string name="openwith_share">Partager</string>
+    <string name="openwith_share_sub">Envoyer vers une autre application</string>
+    <string name="openwith_once">Une seule fois</string>
+    <string name="openwith_always">Toujours</string>
+    <plurals name="op_unsafe_title">
+        <item quantity="one">%1$d entrée dangereuse bloquée</item>
+        <item quantity="other">%1$d entrées dangereuses bloquées</item>
+        <item quantity="many">%1$d entrées dangereuses bloquées</item>
+    </plurals>
+    <string name="op_unsafe_body">Leurs chemins pointaient hors du dossier de destination (comme ../ ou /system) : ils n’ont pas été extraits. Tout le reste l’a été.</string>
+    <string name="op_unsafe_list_title">Chemins bloqués</string>
+    <string name="op_close">Fermer</string>
+    <string name="op_view_list">Voir la liste</string>
+    <plurals name="op_skipped_damaged">
+        <item quantity="one">%1$d fichier endommagé ignoré</item>
+        <item quantity="other">%1$d fichiers endommagés ignorés</item>
+        <item quantity="many">%1$d fichiers endommagés ignorés</item>
+    </plurals>
+    <string name="op_eta_minute">Environ une minute restante · vous pouvez continuer à utiliser Files</string>
+    <string name="op_eta_minutes">Environ %1$d min restantes · vous pouvez continuer à utiliser Files</string>
+</resources>

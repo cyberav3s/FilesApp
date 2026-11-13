@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="op_channel_name">Opérations sur les fichiers</string>
+    <string name="op_copying">Copie de %1$d sur %2$d</string>
+    <string name="op_moving">Déplacement de %1$d sur %2$d</string>
+    <string name="op_notif_compressing">Compression de %1$d sur %2$d</string>
+    <string name="op_extracting">Extraction de %1$d sur %2$d</string>
+    <string name="op_cancel">Annuler</string>
+    <string name="op_background">Traitement de vos fichiers…</string>
+    <string name="storage_channel_name">Alertes de stockage</string>
+    <string name="storage_low_title">Stockage presque plein</string>
+    <string name="storage_low_body">Seulement %1$d %% d’espace libre. Ouvrez Files pour faire le ménage.</string>
+</resources>

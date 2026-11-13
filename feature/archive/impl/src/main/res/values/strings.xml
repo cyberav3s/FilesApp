@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arc_back">Back</string>
+    <string name="arc_more">More options</string>
+    <string name="arc_root">Archive</string>
+    <plurals name="arc_selected">
+        <item quantity="one">%d selected</item>
+        <item quantity="other">%d selected</item>
+    </plurals>
+    <string name="arc_clear_selection">Clear selection</string>
+    <string name="arc_read_only_info">Read-only view · %1$s · %2$s</string>
+    <plurals name="arc_items">
+        <item quantity="one">%d item</item>
+        <item quantity="other">%d items</item>
+    </plurals>
+    <string name="arc_extract_all">Extract all</string>
+    <string name="arc_extract">Extract</string>
+    <string name="arc_share">Share</string>
+    <string name="arc_info">Info</string>
+    <string name="arc_empty_title">This folder is empty</string>
+    <string name="arc_empty_body">There’s nothing inside this folder of the archive.</string>
+    <string name="arc_opening">Opening file…</string>
+
+    <string name="extract_title">Extract</string>
+    <string name="extract_what_all">Extract all (%1$s)</string>
+    <plurals name="extract_what_selected">
+        <item quantity="one">Extract %1$d selected item (%2$s)</item>
+        <item quantity="other">Extract %1$d selected items (%2$s)</item>
+    </plurals>
+    <string name="extract_destination">Destination</string>
+    <string name="extract_confirm">Extract</string>
+    <string name="extract_cancel">Cancel</string>
+
+    <string name="password_title">Password required</string>
+    <string name="password_body">This archive is protected. Enter the password to open it.</string>
+    <string name="password_wrong">Incorrect password. Try again.</string>
+    <string name="password_unlock">Unlock</string>
+    <string name="password_cancel">Cancel</string>
+
+    <string name="corrupt_title">Can’t open this archive</string>
+    <string name="corrupt_body">The file may be damaged, incomplete, or use a format we can’t read yet.</string>
+    <string name="corrupt_retry">Try again</string>
+
+    <string name="space_title">Not enough storage</string>
+    <string name="space_body">This extraction needs %1$s but only %2$s is free in the destination.</string>
+    <string name="space_change">Change folder</string>
+    <string name="space_free_up">Free up space</string>
+
+    <string name="info_title">Details</string>
+    <string name="info_name">Name</string>
+    <string name="info_size">Size</string>
+    <string name="info_packed">Compressed size</string>
+    <string name="info_modified">Modified</string>
+    <string name="arc_info_path">Path in archive</string>
+    <string name="msg_busy">Another operation is still running</string>
+    <string name="msg_cant_open">No app can open this file</string>
+    <string name="msg_open_failed">Couldn’t open this file</string>
+    <string name="arc_saved">saved %1$d%%</string>
+    <string name="arc_recovery_record">recovery record</string>
+    <string name="arc_extract_only">Extract only</string>
+    <string name="arc_read_only_view">Read-only view</string>
+    <string name="arc_single_file">Single file</string>
+    <string name="arc_extract_available">Extract what’s available</string>
+    <string name="single_contains">Contains</string>
+    <string name="single_uncompressed">Uncompressed</string>
+    <string name="single_unknown_size">Not recorded · tap to measure</string>
+    <string name="single_block_size">Block size</string>
+    <string name="single_kb">%1$d KB</string>
+    <string name="single_checksum_crc">Checksum (CRC32)</string>
+    <string name="single_checksum">Integrity check</string>
+    <string name="single_checking">Checking…</string>
+    <string name="single_ok">OK</string>
+    <string name="single_bad">Damaged</string>
+    <string name="single_check_now">Tap to check</string>
+    <string name="single_preview">Preview first 200 lines</string>
+    <string name="single_extract">Extract %1$s</string>
+    <string name="parts_zip_title">A part is missing</string>
+    <plurals name="parts_zip_body">
+        <item quantity="one">This is a split ZIP (%1$d part). Put every part in the same folder to open it.</item>
+        <item quantity="other">This is a split ZIP (%1$d parts). Put every part in the same folder to open it.</item>
+    </plurals>
+    <string name="parts_rar_title">Next volume not found</string>
+    <string name="parts_rar_body">“%1$s” is needed to continue. Keep all parts in the same folder.</string>
+    <string name="parts_found">Found</string>
+    <string name="parts_not_found">Not found</string>
+    <string name="parts_choose">Choose missing file</string>
+    <string name="parts_choose_rar">Choose missing part</string>
+    <string name="extract_space_ok">Enough space: %1$s free</string>
+    <string name="extract_space_low">Not enough space: only %1$s free</string>
+    <string name="iso_details">Image details</string>
+    <string name="iso_label">Volume label</string>
+    <string name="iso_fs">File system</string>
+    <string name="iso_bootable">Bootable</string>
+    <string name="iso_yes_detail">Yes (%1$s)</string>
+    <string name="iso_no">No</string>
+    <string name="iso_created">Created</string>
+    <string name="iso_publisher">Publisher</string>
+    <string name="formats_title">Archive formats</string>
+    <string name="formats_format">Format</string>
+    <string name="formats_browse">Browse</string>
+    <string name="formats_extract">Extract</string>
+    <string name="formats_create">Create</string>
+    <string name="formats_password">Password</string>
+    <string name="formats_note">Also supported: .tar.gz / .tgz, .tar.bz2, .tar.xz (opened as two layers). RAR and ISO can’t be created because the formats are read-only or proprietary. 7z encryption needs the native 7-Zip library, included for ARM and x86 phones.</string>
+    <string name="single_preview_unavailable">Can\'t preview this file\'s contents. You can still extract it.</string>
+</resources>

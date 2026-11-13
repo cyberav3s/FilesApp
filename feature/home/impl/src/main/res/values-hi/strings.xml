@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_categories">श्रेणियां</string>
+    <string name="home_all_storage">सभी स्टोरेज</string>
+    <string name="home_collection">संग्रह</string>
+    <string name="home_recents">हाल की फ़ाइलें</string>
+    <string name="home_view_all">सभी देखें</string>
+    <string name="home_phone_storage">फ़ोन स्टोरेज</string>
+    <string name="home_other_storage">अन्य स्टोरेज</string>
+    <string name="home_starred">तारांकित</string>
+    <string name="home_safe_folder">सुरक्षित फ़ोल्डर</string>
+    <string name="home_now_playing">अभी चल रहा है</string>
+    <string name="home_search">खोजें</string>
+    <string name="home_settings">सेटिंग</string>
+    <string name="home_no_other_storage">कोई SD कार्ड या USB स्टोरेज नहीं मिला</string>
+    <string name="home_error">आपकी फ़ाइलें लोड नहीं हो सकीं</string>
+    <string name="coach_title">त्वरित कार्य</string>
+    <string name="coach_body">यहां से फ़ाइलें खोजें, दस्तावेज़ स्कैन करें और सेटिंग खोलें। संगीत चलने पर प्लेयर नीचे दिखता है।</string>
+    <string name="coach_got_it">ठीक है</string>
+    <string name="home_scan">दस्तावेज़ स्कैन करें</string>
+    <string name="home_storage_low">स्टोरेज लगभग भर गया · जगह खाली करने के लिए टैप करें</string>
+    <string name="home_storage_low_dismiss">खारिज करें</string>
+    <string name="home_trash">ट्रैश</string>
+    <string name="home_apps">ऐप्स</string>
+</resources>

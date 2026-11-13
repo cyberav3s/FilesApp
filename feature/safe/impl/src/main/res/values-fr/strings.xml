@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="safe_title">Dossier sécurisé</string>
+    <string name="safe_back">Retour</string>
+    <string name="safe_more">Plus d’options</string>
+    <string name="safe_add_files">Ajouter des fichiers</string>
+    <string name="safe_select_all">Tout sélectionner</string>
+    <string name="safe_selected">%1$d sélectionnés</string>
+    <string name="safe_backspace">Effacer le chiffre</string>
+    <string name="safe_pin_progress">%1$d chiffres saisis sur %2$d</string>
+    <string name="safe_create_title">Créez un code de 4 chiffres</string>
+    <string name="safe_create_body">Les fichiers du dossier sécurisé sont masqués aux autres applications.</string>
+    <string name="safe_confirm_title">Confirmez votre code</string>
+    <string name="safe_pins_dont_match">Les codes ne correspondent pas. Réessayez.</string>
+    <string name="safe_enter_title">Saisissez votre code</string>
+    <string name="safe_wrong_pin">Code incorrect</string>
+    <plurals name="safe_attempts_left">
+        <item quantity="one">%d tentative restante</item>
+        <item quantity="other">%d tentatives restantes</item>
+        <item quantity="many">%d tentatives restantes</item>
+    </plurals>
+    <string name="safe_too_many">Trop de tentatives</string>
+    <string name="safe_try_again_in">Réessayez dans %1$d:%2$02d</string>
+    <string name="safe_forgot_pin">Code oublié ?</string>
+    <string name="safe_key_lost_title">Impossible d’ouvrir le dossier sécurisé</string>
+    <string name="safe_key_lost_body">Sa clé est liée au téléphone sur lequel les fichiers ont été masqués : elle ne fonctionne plus après une restauration ou un transfert d’appareil.</string>
+    <string name="safe_change_pin">Modifier le code</string>
+    <string name="safe_change_current">Saisissez votre code actuel</string>
+    <string name="safe_change_new">Saisissez un nouveau code</string>
+    <string name="safe_pin_changed">Code modifié</string>
+    <string name="safe_banner">Chiffré sur ce téléphone. Se verrouille lorsque vous quittez Files.</string>
+    <string name="safe_empty_title">Rien n’est masqué pour l’instant</string>
+    <string name="safe_empty_body">Déplacez ici des fichiers privés depuis n’importe quel dossier avec « Ajouter au dossier sécurisé ».</string>
+    <string name="safe_open">Ouvrir</string>
+    <string name="safe_move_out">Sortir</string>
+    <string name="safe_delete">Supprimer</string>
+    <string name="safe_cancel">Annuler</string>
+    <string name="safe_lock_now">Verrouiller maintenant</string>
+    <string name="safe_unknown_location">Ajouté depuis une autre application</string>
+    <string name="safe_item_details">%1$s · à l’origine dans %2$s</string>
+    <string name="safe_open_failed">Impossible d’ouvrir ce fichier</string>
+    <plurals name="safe_delete_title">
+        <item quantity="one">Supprimer définitivement %d fichier ?</item>
+        <item quantity="other">Supprimer définitivement %d fichiers ?</item>
+        <item quantity="many">Supprimer définitivement %d fichiers ?</item>
+    </plurals>
+    <string name="safe_delete_body">Les fichiers supprimés du dossier sécurisé ne passent pas par la corbeille et ne peuvent pas être récupérés.</string>
+    <string name="safe_reset">Réinitialiser le dossier sécurisé</string>
+    <string name="safe_reset_title">Réinitialiser le dossier sécurisé ?</string>
+    <plurals name="safe_reset_body">
+        <item quantity="one">Votre code ne peut pas être récupéré. La réinitialisation supprime définitivement le %d fichier qu’il contient.</item>
+        <item quantity="other">Votre code ne peut pas être récupéré. La réinitialisation supprime définitivement les %d fichiers qu’il contient.</item>
+        <item quantity="many">Votre code ne peut pas être récupéré. La réinitialisation supprime définitivement les %d fichiers qu’il contient.</item>
+    </plurals>
+    <string name="safe_reset_body_empty">Vous créerez un nouveau code la prochaine fois que vous ouvrirez le dossier sécurisé.</string>
+    <string name="safe_reset_confirm">Réinitialiser</string>
+    <string name="safe_progress_import">Déplacement vers le dossier sécurisé</string>
+    <string name="safe_progress_restore">Sortie du dossier sécurisé</string>
+    <string name="safe_progress_preparing">Préparation…</string>
+    <string name="safe_progress_count">%1$d sur %2$d</string>
+    <plurals name="safe_imported">
+        <item quantity="one">%d fichier déplacé dans le dossier sécurisé</item>
+        <item quantity="other">%d fichiers déplacés dans le dossier sécurisé</item>
+        <item quantity="many">%d fichiers déplacés dans le dossier sécurisé</item>
+    </plurals>
+    <plurals name="safe_originals_kept">
+        <item quantity="one">%d original n’a pas pu être supprimé : supprimez-le vous-même</item>
+        <item quantity="other">%d originaux n’ont pas pu être supprimés : supprimez-les vous-même</item>
+        <item quantity="many">%d originaux n’ont pas pu être supprimés : supprimez-les vous-même</item>
+    </plurals>
+    <plurals name="safe_import_failed">
+        <item quantity="one">%d fichier n’a pas pu être ajouté</item>
+        <item quantity="other">%d fichiers n’ont pas pu être ajoutés</item>
+        <item quantity="many">%d fichiers n’ont pas pu être ajoutés</item>
+    </plurals>
+    <plurals name="safe_restored">
+        <item quantity="one">%d fichier remis en place</item>
+        <item quantity="other">%d fichiers remis en place</item>
+        <item quantity="many">%d fichiers remis en place</item>
+    </plurals>
+    <plurals name="safe_restore_failed">
+        <item quantity="one">%d fichier n’a pas pu être restauré</item>
+        <item quantity="other">%d fichiers n’ont pas pu être restaurés</item>
+        <item quantity="many">%d fichiers n’ont pas pu être restaurés</item>
+    </plurals>
+    <string name="safe_bio_key">Déverrouiller avec l’empreinte</string>
+    <string name="safe_bio_unlock_title">Déverrouiller le dossier sécurisé</string>
+    <string name="safe_bio_unlock_subtitle">Touchez le lecteur d’empreinte</string>
+    <string name="safe_bio_use_pin">Utiliser le code</string>
+    <string name="safe_bio_enroll_title">Activer le déverrouillage par empreinte</string>
+    <string name="safe_bio_enroll_subtitle">Confirmez votre empreinte pour terminer</string>
+    <string name="safe_bio_turn_on">Activer le déverrouillage par empreinte</string>
+    <string name="safe_bio_turn_off">Désactiver le déverrouillage par empreinte</string>
+    <string name="safe_bio_turn_on_short">Activer</string>
+    <string name="safe_bio_not_now">Pas maintenant</string>
+    <string name="safe_bio_offer_title">Déverrouiller avec votre empreinte ?</string>
+    <string name="safe_bio_offer_body">Ouvrez le dossier sécurisé avec votre empreinte au lieu de saisir votre code. Votre code reste valable, et l’ajout d’une nouvelle empreinte sur ce téléphone désactive cette option.</string>
+    <string name="safe_bio_on">Le déverrouillage par empreinte est activé</string>
+    <string name="safe_bio_off">Le déverrouillage par empreinte est désactivé</string>
+    <string name="safe_bio_invalidated">Les empreintes de ce téléphone ont changé : le déverrouillage par empreinte a été désactivé. Utilisez votre code.</string>
+    <string name="safe_folder_empty_title">Ce dossier est vide</string>
+    <string name="safe_folder_empty_body">Appuyez sur + pour ajouter des fichiers ici.</string>
+</resources>

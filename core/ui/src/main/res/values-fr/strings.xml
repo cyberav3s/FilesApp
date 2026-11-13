@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_images">Images</string>
+    <string name="category_videos">Vidéos</string>
+    <string name="category_audio">Audio</string>
+    <string name="category_documents">Documents</string>
+    <string name="category_apps">Fichiers APK</string>
+    <string name="category_archives">Archives</string>
+    <string name="category_code">Code</string>
+    <string name="category_contacts">Contacts</string>
+    <string name="category_android">Android</string>
+    <string name="more_options">Plus d’options</string>
+    <string name="time_just_now">À l’instant</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="one">Il y a %d minute</item>
+        <item quantity="other">Il y a %d minutes</item>
+        <item quantity="many">Il y a %d minutes</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">Il y a %d heure</item>
+        <item quantity="other">Il y a %d heures</item>
+        <item quantity="many">Il y a %d heures</item>
+    </plurals>
+    <plurals name="file_items_count">
+        <item quantity="one">%d élément</item>
+        <item quantity="other">%d éléments</item>
+        <item quantity="many">%d éléments</item>
+    </plurals>
+    <string name="share_chooser_title">Partager</string>
+    <string name="open_with_chooser_title">Ouvrir avec</string>
+</resources>

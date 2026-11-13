@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_welcome_title">Bienvenue dans Files</string>
+    <string name="onboarding_welcome_body">Parcourez, lisez, écoutez et décompressez tout ce qui se trouve sur votre téléphone, en un seul endroit apaisant.</string>
+    <string name="onboarding_get_started">Commencer</string>
+    <string name="onboarding_access_title">Autoriser l’accès aux fichiers</string>
+    <string name="onboarding_access_body">Files a besoin d’accéder à votre stockage pour afficher vos photos, vidéos, musiques et documents.</string>
+    <string name="onboarding_allow_access">Autoriser l’accès</string>
+    <string name="onboarding_not_now">Pas maintenant</string>
+    <string name="onboarding_denied_title">L’accès est désactivé</string>
+    <string name="onboarding_denied_body">Sans accès au stockage, Files ne peut pas afficher vos fichiers. Activez-le dans les paramètres système.</string>
+    <string name="onboarding_open_settings">Ouvrir les paramètres</string>
+    <string name="onboarding_maybe_later">Plus tard</string>
+    <string name="onboarding_notifications_title">Recevez des notifications</string>
+    <string name="onboarding_notifications_body">Activez les notifications pour suivre les copies, les extractions et la lecture de musique lorsque Files est en arrière-plan.</string>
+    <string name="onboarding_turn_on_notifications">Activer les notifications</string>
+    <string name="onboarding_skip">Ignorer</string>
+    <string name="onboarding_notifications_denied_title">Les notifications sont désactivées</string>
+    <string name="onboarding_notifications_denied_body">Vous ne verrez ni la progression des copies et extractions, ni les commandes de musique sur l’écran de verrouillage. Vous pouvez les activer dans les paramètres.</string>
+    <string name="onboarding_continue_without">Continuer sans</string>
+</resources>

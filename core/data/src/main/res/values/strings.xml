@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="op_channel_name">File operations</string>
+    <string name="op_copying">Copying %1$d of %2$d</string>
+    <string name="op_moving">Moving %1$d of %2$d</string>
+    <string name="op_notif_compressing">Compressing %1$d of %2$d</string>
+    <string name="op_extracting">Extracting %1$d of %2$d</string>
+    <string name="op_cancel">Cancel</string>
+    <string name="op_background">Working on your files…</string>
+    <string name="storage_channel_name">Storage warnings</string>
+    <string name="storage_low_title">Storage almost full</string>
+    <string name="storage_low_body">Only %1$d%% free. Open Files to clean up.</string>
+</resources>

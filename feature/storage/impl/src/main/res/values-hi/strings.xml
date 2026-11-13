@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="storage_title">फ़ोन स्टोरेज</string>
+    <string name="storage_back">वापस</string>
+    <string name="storage_more">और विकल्प</string>
+    <string name="storage_browse_all">सभी फ़ाइलें ब्राउज़ करें</string>
+    <string name="storage_trash">ट्रैश</string>
+    <string name="storage_used">%1$s इस्तेमाल हुआ</string>
+    <string name="storage_of_total">%1$s में से · %2$s खाली</string>
+    <string name="storage_free_up">जगह खाली करें</string>
+    <string name="storage_images">इमेज</string>
+    <string name="storage_videos">वीडियो</string>
+    <string name="storage_audio">ऑडियो</string>
+    <string name="storage_documents">दस्तावेज़</string>
+    <string name="storage_archives">आर्काइव</string>
+    <string name="storage_apps_other">ऐप्स और अन्य</string>
+    <string name="storage_error">स्टोरेज का इस्तेमाल पढ़ा नहीं जा सका</string>
+    <string name="other_title">अन्य स्टोरेज</string>
+    <string name="other_used_of">%2$s में से %1$s इस्तेमाल हुआ</string>
+    <string name="other_empty_title">कोई बाहरी स्टोरेज नहीं</string>
+    <string name="other_empty_body">SD कार्ड डालें या USB ड्राइव लगाएं, वह यहां दिखेगा।</string>
+    <string name="other_usb">USB ड्राइव</string>
+    <string name="other_usb_none">कनेक्ट नहीं है — कोई ड्राइव लगाएं</string>
+    <string name="other_network">नेटवर्क (SFTP / FTP / WebDAV)</string>
+    <string name="other_add_server">सर्वर जोड़ें</string>
+    <string name="other_drive">Google Drive</string>
+    <string name="other_drive_connect">अपना खाता कनेक्ट करें</string>
+    <string name="storage_low_banner">केवल %1$s बचा है। फ़ाइलें सहेजते रहने के लिए जगह खाली करें।</string>
+    <string name="storage_checking">स्टोरेज जांचा जा रहा है…</string>
+    <string name="storage_clean_title">साफ़ करें</string>
+    <string name="storage_clean_body">जंक, डुप्लिकेट और बड़ी फ़ाइलें खोजें</string>
+    <string name="storage_trash_body">हटाई गई फ़ाइलें वापस लाएं या स्थायी रूप से हटाएं</string>
+    <string name="storage_breakdown">विवरण</string>
+</resources>

@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browser_back">Back</string>
+    <string name="browser_search">Search</string>
+    <string name="browser_more">More options</string>
+    <string name="browser_close_selection">Clear selection</string>
+    <string name="browser_select_all">Select all</string>
+    <string name="browser_title_recents">Recents</string>
+    <string name="browser_title_starred">Starred</string>
+    <string name="browser_storage_root">Phone storage</string>
+    <string name="browser_new_folder">New folder</string>
+    <plurals name="browser_selected_count">
+        <item quantity="one">%d selected</item>
+        <item quantity="other">%d selected</item>
+    </plurals>
+
+    <string name="browser_empty_folder_title">This folder is empty</string>
+    <string name="browser_empty_folder_body">Files you add here will show up right away.</string>
+    <string name="browser_empty_list_title">Nothing here yet</string>
+    <string name="browser_empty_list_body">Files that match will show up here.</string>
+    <string name="browser_empty_starred_title">No starred files yet</string>
+    <string name="browser_empty_starred_body">Open a file’s ⋮ menu and choose “Add to Starred” to pin it here.</string>
+    <string name="browser_empty_recents_title">No recent files</string>
+    <string name="browser_empty_recents_body">Files you open or save will show up here.</string>
+    <string name="browser_error_title">Can’t open this folder</string>
+    <string name="browser_error_body">It may have been moved or you may not have access to it.</string>
+
+    <string name="browser_sort_view">Sort &amp; view</string>
+    <string name="browser_sort_name">Name</string>
+    <string name="browser_sort_size">Size</string>
+    <string name="browser_sort_date">Date modified</string>
+    <string name="browser_sort_type">Type</string>
+    <string name="browser_view_list">List</string>
+    <string name="browser_view_grid">Grid</string>
+    <string name="browser_folders_first">Show folders first</string>
+    <string name="browser_show_hidden">Show hidden files</string>
+
+    <string name="action_share">Share</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_move">Move</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_compress">Compress</string>
+    <string name="action_cancel">Cancel</string>
+
+    <string name="options_open_with">Open with…</string>
+    <string name="options_add_star">Add to Starred</string>
+    <string name="options_remove_star">Remove from Starred</string>
+    <string name="options_copy_to">Copy to…</string>
+    <string name="options_move_to">Move to…</string>
+    <string name="options_rename">Rename</string>
+    <string name="options_add_safe">Add to Safe folder</string>
+    <string name="options_details">Details</string>
+
+    <string name="rename_title">Rename</string>
+    <string name="rename_body">Enter a new name.</string>
+    <string name="rename_confirm">Rename</string>
+    <string name="rename_conflict">A file with this name already exists</string>
+
+    <string name="new_folder_title">New folder</string>
+    <string name="new_folder_body">Give your folder a name.</string>
+    <string name="new_folder_confirm">Create</string>
+    <string name="new_folder_conflict">A folder with this name already exists</string>
+
+    <string name="compress_title">Compress</string>
+    <string name="compress_body">Create a .zip archive from the selection.</string>
+    <string name="compress_default_name">Archive</string>
+
+    <plurals name="delete_title">
+        <item quantity="one">Delete %d item?</item>
+        <item quantity="other">Delete %d items?</item>
+    </plurals>
+    <plurals name="delete_body">
+        <item quantity="one">It’ll move to Trash and be permanently deleted after %d days.</item>
+        <item quantity="other">They’ll move to Trash and be permanently deleted after %d days.</item>
+    </plurals>
+
+    <string name="details_title">Details</string>
+    <string name="details_name">Name</string>
+    <string name="details_type">Type</string>
+    <string name="details_size">Size</string>
+    <string name="details_modified">Modified</string>
+    <string name="details_location">Location</string>
+    <string name="type_folder">Folder</string>
+    <string name="type_apk">Android package (APK)</string>
+    <string name="type_generic">%1$s file</string>
+    <string name="type_unknown">File</string>
+
+    <plurals name="msg_moved_to_trash">
+        <item quantity="one">%d item moved to Trash</item>
+        <item quantity="other">%d items moved to Trash</item>
+    </plurals>
+    <string name="msg_folder_created">Folder created</string>
+    <string name="msg_renamed">Renamed</string>
+    <string name="msg_busy">Another operation is still running</string>
+    <string name="options_send_nearby">Send nearby</string>
+    <string name="msg_cannot_open">No app can open this file</string>
+    <string name="msg_failed">Something went wrong</string>
+
+    <plurals name="picker_title_copy">
+        <item quantity="one">Copy %d item to</item>
+        <item quantity="other">Copy %d items to</item>
+    </plurals>
+    <plurals name="picker_title_move">
+        <item quantity="one">Move %d item to</item>
+        <item quantity="other">Move %d items to</item>
+    </plurals>
+    <string name="picker_copy_here">Copy here</string>
+    <string name="picker_move_here">Move here</string>
+    <string name="picker_no_folders">No folders here</string>
+    <string name="picker_no_folders_body">Choose this folder, or create a new one.</string>
+    <string name="chip_all">All</string>
+    <string name="compress_name">Archive name</string>
+    <string name="compress_format">Format</string>
+    <string name="compress_level">Compression level · %s</string>
+    <string name="level_fast">Fast</string>
+    <string name="level_normal">Normal</string>
+    <string name="level_maximum">Maximum</string>
+    <string name="compress_password">Password protect</string>
+    <string name="compress_password_zip_only">ZIP only (AES-256)</string>
+    <string name="compress_split">Split into volumes (50 MB)</string>
+    <string name="compress_confirm">Compress</string>
+    <string name="picker_title_choose">Choose destination</string>
+    <string name="picker_choose_here">Choose this folder</string>
+    <plurals name="paste_ready_move">
+        <item quantity="one">%d item ready to move</item>
+        <item quantity="other">%d items ready to move</item>
+    </plurals>
+    <plurals name="paste_ready_copy">
+        <item quantity="one">%d item ready to copy</item>
+        <item quantity="other">%d items ready to copy</item>
+    </plurals>
+    <string name="paste_here">Paste here</string>
+    <string name="paste_clear">Clear clipboard</string>
+    <string name="browser_use_default_sort">Use default sort &amp; view for this folder</string>
+    <string name="msg_undo">Undo</string>
+    <plurals name="safe_confirm_title">
+        <item quantity="one">Move %1$d file to Safe folder?</item>
+        <item quantity="other">Move %1$d files to Safe folder?</item>
+    </plurals>
+    <string name="safe_confirm_body_one">“%1$s” will be hidden from other apps and removed from %2$s.</string>
+    <plurals name="safe_confirm_body_many">
+        <item quantity="one">%1$d file will be hidden from other apps and removed from %2$s.</item>
+        <item quantity="other">%1$d files will be hidden from other apps and removed from %2$s.</item>
+    </plurals>
+    <string name="safe_confirm_move">Move</string>
+    <string name="zip_method">Method</string>
+    <string name="zip_deflate">Deflate</string>
+    <string name="zip_store">Store (no compression)</string>
+    <string name="zip_encryption">Encryption</string>
+    <string name="zip_enc_none">None</string>
+    <string name="zip_enc_hint">AES‑256 is strong. Windows Explorer can’t open it; use 7‑Zip or Files. ZipCrypto opens everywhere but is weak.</string>
+    <string name="sz_method">Method</string>
+    <string name="sz_lzma2_only">Solid archives and passwords use 7‑Zip’s own engine, which writes LZMA2. PPMd isn’t available on Android.</string>
+    <string name="sz_solid">Solid archive</string>
+    <string name="sz_solid_sub">Smaller size, slower to extract single files</string>
+    <string name="sz_password">Password (AES‑256)</string>
+    <string name="sz_encrypt_names">Encrypt file names</string>
+    <string name="sz_encrypt_names_sub">Hides the contents until the password is entered</string>
+    <string name="tar_layer">Compression layer</string>
+    <string name="tar_layer_hint">TAR only bundles files. Add GZ, BZ2 or XZ to make .tar.gz, .tar.bz2 or .tar.xz.</string>
+    <string name="tar_preserve">Preserve permissions &amp; owners</string>
+    <string name="tar_preserve_sub">Keeps rwx bits and user:group</string>
+    <string name="tar_follow">Follow symlinks</string>
+    <string name="tar_follow_sub">Store the target file instead of the link</string>
+    <string name="gz_one_file">GZ compresses one file. To compress several files, create a TAR or ZIP instead.</string>
+    <string name="gz_level">Compression level · %1$d</string>
+    <string name="bz2_level">Level (block size)</string>
+    <string name="bz2_estimate">About %1$s for %2$s on this device. Higher levels are smaller but slower.</string>
+    <string name="xz_preset">Preset · %1$d</string>
+    <string name="xz_preset_default">Preset · %1$d (default)</string>
+    <string name="xz_memory">Needs about %1$s of memory to compress and %2$s to open. Level 9 needs %3$s.</string>
+    <string name="xz_extreme">Extreme mode</string>
+    <string name="xz_extreme_sub">Squeezes a little more, much slower</string>
+    <string name="xz_mem_title">Not enough memory for preset %1$d</string>
+    <string name="xz_mem_body">This preset needs about %1$s, but Files can use at most %2$s on this phone. Preset 6 works everywhere.</string>
+    <string name="xz_use_6">Use preset 6</string>
+    <string name="keep_original">Keep original file</string>
+    <string name="keep_original_off">Otherwise %1$s is removed after compressing</string>
+    <string name="rar_blocked">RAR can be opened but not created because the format is proprietary. ZIP and 7z work on every device.</string>
+    <string name="compress_create_zip">Create ZIP</string>
+    <string name="compress_create_format">Create %1$s</string>
+    <string name="compress_create_named">Create %1$s</string>
+    <string name="duration_seconds">%1$d s</string>
+    <string name="duration_minutes">%1$d min</string>
+    <string name="browser_restricted_title">This folder is protected</string>
+    <string name="browser_restricted_body">Android keeps app data in Android/data and Android/obb behind an extra permission. Choose the folder on the next screen and tap “Use this folder” to give Files access.</string>
+    <string name="browser_restricted_allow">Allow access</string>
+    <string name="browser_restricted_system">Open in system Files</string>
+    <string name="browser_restricted_denied">Access wasn’t granted. On Android 13 and later, some phones only allow this folder in the system Files app.</string>
+    <string name="picker_locations">Storage</string>
+    <string name="picker_location_free">%1$s free</string>
+    <string name="picker_location_drive">Google Drive</string>
+    <string name="browser_images_all">All</string>
+    <string name="browser_images_folders">Folders</string>
+    <plurals name="browser_folder_images">
+        <item quantity="one">%d image</item>
+        <item quantity="other">%d images</item>
+    </plurals>
+</resources>

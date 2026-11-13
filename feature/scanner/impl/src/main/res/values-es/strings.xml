@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scan_close">Cerrar escáner</string>
+    <string name="scan_back">Atrás</string>
+    <string name="scan_settings">Ajustes del escáner</string>
+    <string name="scan_flash">Flash</string>
+    <string name="scan_auto_capture">Capturar automáticamente cuando la página esté quieta</string>
+    <string name="scan_auto">Automático</string>
+    <string name="scan_manual">Manual</string>
+    <string name="scan_shutter">Hacer foto</string>
+    <string name="scan_page_n">Página %1$d</string>
+    <string name="scan_looking">Apunta a un documento</string>
+    <string name="scan_detected">Documento detectado</string>
+    <string name="scan_hold_steady">Documento detectado: no te muevas</string>
+    <string name="scan_processing">Procesando…</string>
+    <string name="scan_pick_photo">Elegir una foto</string>
+    <string name="scan_camera_title">Se necesita acceso a la cámara</string>
+    <string name="scan_camera_body">Files usa la cámara para escanear documentos. También puedes enderezar una foto que ya tengas.</string>
+    <string name="scan_allow_camera">Permitir cámara</string>
+    <string name="scan_capture_failed">No se ha podido hacer la foto</string>
+    <string name="scan_adjust">Ajustar</string>
+    <string name="scan_page_preview">Página escaneada</string>
+    <string name="scan_f_original">Original</string>
+    <string name="scan_f_auto">Automático</string>
+    <string name="scan_f_bw">B/N</string>
+    <string name="scan_f_gray">Escala de grises</string>
+    <string name="scan_rotate">Girar</string>
+    <string name="scan_crop">Bordes detectados / foto completa</string>
+    <string name="scan_tune">Brillo y contraste</string>
+    <string name="scan_brightness">Brillo</string>
+    <string name="scan_contrast">Contraste</string>
+    <string name="scan_next">Siguiente</string>
+    <string name="scan_save_title">Guardar escaneo</string>
+    <string name="scan_remove_page">Quitar página</string>
+    <string name="scan_file_name">Nombre del archivo</string>
+    <string name="scan_add_page">Añadir otra página</string>
+    <string name="scan_save_pdf">Guardar PDF</string>
+    <string name="scan_save_jpg">Guardar JPG</string>
+    <string name="scan_save_png">Guardar PNG</string>
+    <string name="scan_saved">Se ha guardado %1$s</string>
+    <string name="scan_save_failed">No se ha podido guardar el escaneo</string>
+</resources>

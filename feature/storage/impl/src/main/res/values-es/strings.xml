@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="storage_title">Almacenamiento del teléfono</string>
+    <string name="storage_back">Atrás</string>
+    <string name="storage_more">Más opciones</string>
+    <string name="storage_browse_all">Explorar todos los archivos</string>
+    <string name="storage_trash">Papelera</string>
+    <string name="storage_used">%1$s usados</string>
+    <string name="storage_of_total">de %1$s · %2$s libres</string>
+    <string name="storage_free_up">Liberar espacio</string>
+    <string name="storage_images">Imágenes</string>
+    <string name="storage_videos">Vídeos</string>
+    <string name="storage_audio">Audio</string>
+    <string name="storage_documents">Documentos</string>
+    <string name="storage_archives">Archivos comprimidos</string>
+    <string name="storage_apps_other">Aplicaciones y otros</string>
+    <string name="storage_error">No se ha podido leer el uso del almacenamiento</string>
+    <string name="other_title">Otro almacenamiento</string>
+    <string name="other_used_of">%1$s de %2$s usados</string>
+    <string name="other_empty_title">No hay almacenamiento externo</string>
+    <string name="other_empty_body">Inserta una tarjeta SD o conecta una unidad USB y aparecerá aquí.</string>
+    <string name="other_usb">Unidad USB</string>
+    <string name="other_usb_none">No conectada: conecta una unidad</string>
+    <string name="other_network">Red (SFTP / FTP / WebDAV)</string>
+    <string name="other_add_server">Añadir un servidor</string>
+    <string name="other_drive">Google Drive</string>
+    <string name="other_drive_connect">Conecta tu cuenta</string>
+    <string name="storage_low_banner">Solo quedan %1$s. Libera espacio para seguir guardando archivos.</string>
+    <string name="storage_checking">Comprobando el almacenamiento…</string>
+    <string name="storage_clean_title">Limpiar</string>
+    <string name="storage_clean_body">Busca basura, duplicados y archivos grandes</string>
+    <string name="storage_trash_body">Restaura o elimina definitivamente los archivos borrados</string>
+    <string name="storage_breakdown">Desglose</string>
+</resources>

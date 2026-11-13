@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_back">वापस</string>
+    <string name="search_placeholder">फ़ाइलें खोजें</string>
+    <string name="search_clear">साफ़ करें</string>
+    <string name="search_recent">हाल की खोजें</string>
+    <string name="search_remove_recent">इतिहास से हटाएं</string>
+    <string name="search_clear_history">सभी साफ़ करें</string>
+    <string name="search_filter_image">इमेज</string>
+    <string name="search_filter_video">वीडियो</string>
+    <string name="search_filter_music">संगीत</string>
+    <string name="search_filter_documents">दस्तावेज़</string>
+    <string name="search_no_results_title">कोई परिणाम नहीं</string>
+    <string name="search_no_results_body">वर्तनी जांचें या कोई दूसरा फ़िल्टर आज़माएं।</string>
+    <string name="search_cannot_open">कोई भी ऐप यह फ़ाइल नहीं खोल सकता</string>
+    <string name="search_filter_code">कोड</string>
+    <string name="search_filter_svg">SVG</string>
+    <string name="search_filter_contacts">संपर्क</string>
+</resources>

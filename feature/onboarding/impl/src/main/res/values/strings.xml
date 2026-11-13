@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_welcome_title">Welcome to Files</string>
+    <string name="onboarding_welcome_body">Browse, play, read and unpack everything on your phone — in one calm place.</string>
+    <string name="onboarding_get_started">Get started</string>
+
+    <string name="onboarding_access_title">Allow access to files</string>
+    <string name="onboarding_access_body">Files needs access to your storage to show your photos, videos, music and documents.</string>
+    <string name="onboarding_allow_access">Allow access</string>
+    <string name="onboarding_not_now">Not now</string>
+
+    <string name="onboarding_denied_title">Access is turned off</string>
+    <string name="onboarding_denied_body">Without storage access Files can’t show your files. Turn it on in system settings.</string>
+    <string name="onboarding_open_settings">Open settings</string>
+    <string name="onboarding_maybe_later">Maybe later</string>
+
+    <string name="onboarding_notifications_title">Get quick notifications</string>
+    <string name="onboarding_notifications_body">Enable notifications to follow copies, extractions and music playback while Files is in the background.</string>
+    <string name="onboarding_turn_on_notifications">Turn on notifications</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_notifications_denied_title">Notifications are off</string>
+    <string name="onboarding_notifications_denied_body">You won’t see progress for copies and extractions, or music controls on the lock screen. You can turn them on in settings.</string>
+    <string name="onboarding_continue_without">Continue without</string>
+</resources>

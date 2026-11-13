@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_categories">Catégories</string>
+    <string name="home_all_storage">Tous les stockages</string>
+    <string name="home_collection">Collection</string>
+    <string name="home_recents">Récents</string>
+    <string name="home_view_all">Tout afficher</string>
+    <string name="home_phone_storage">Stockage du téléphone</string>
+    <string name="home_other_storage">Autre stockage</string>
+    <string name="home_starred">Favoris</string>
+    <string name="home_safe_folder">Dossier sécurisé</string>
+    <string name="home_now_playing">En cours de lecture</string>
+    <string name="home_search">Rechercher</string>
+    <string name="home_settings">Paramètres</string>
+    <string name="home_no_other_storage">Aucune carte SD ni stockage USB détecté</string>
+    <string name="home_error">Impossible de charger vos fichiers</string>
+    <string name="coach_title">Actions rapides</string>
+    <string name="coach_body">Recherchez des fichiers, numérisez des documents et ouvrez les paramètres ici. Le lecteur de musique apparaît en bas pendant la lecture.</string>
+    <string name="coach_got_it">OK</string>
+    <string name="home_scan">Numériser un document</string>
+    <string name="home_storage_low">Stockage presque plein · Appuyez pour libérer de l’espace</string>
+    <string name="home_storage_low_dismiss">Ignorer</string>
+    <string name="home_trash">Corbeille</string>
+    <string name="home_apps">Applications</string>
+</resources>

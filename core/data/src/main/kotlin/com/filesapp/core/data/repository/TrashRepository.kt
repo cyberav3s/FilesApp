@@ -1,0 +1,108 @@
+package com.filesapp.core.data.repository
+
+import com.filesapp.core.common.Dispatcher
+import com.filesapp.core.common.FilesDispatchers
+import com.filesapp.core.data.operation.deleteTree
+import com.filesapp.core.data.operation.treeSize
+import com.filesapp.core.data.operation.uniqueChild
+import com.filesapp.core.database.dao.StarredDao
+import com.filesapp.core.database.dao.TrashDao
+import com.filesapp.core.database.model.TrashEntity
+import com.filesapp.core.model.TrashEntry
+import java.io.IOException
+import java.nio.file.Files
+import java.nio.file.LinkOption
+import java.nio.file.Paths
+import javax.inject.Inject
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
+
+interface TrashRepository {
+    fun observe(): Flow<List<TrashEntry>>
+    suspend fun trash(paths: List<String>): Int = trashWithIds(paths).size
+    suspend fun trashWithIds(paths: List<String>): List<Long>
+    suspend fun restore(ids: List<Long>): Int
+    suspend fun deleteForever(ids: List<Long>): Long
+    suspend fun emptyTrash(): Long
+    suspend fun purgeExpired(retentionDays: Int): Int
+}
+
+internal class DefaultTrashRepository @Inject constructor(
+    private val dao: TrashDao,
+    private val starred: StarredDao,
+    private val volumes: VolumeResolver,
+    @Dispatcher(FilesDispatchers.IO) private val io: CoroutineDispatcher,
+) : TrashRepository {
+
+    override fun observe(): Flow<List<TrashEntry>> = dao.observeAll().map { rows ->
+        rows.map { TrashEntry(it.id, it.name, it.originalPath, it.sizeBytes, it.deletedAtMillis, it.isDirectory) }
+    }
+
+    override suspend fun trashWithIds(paths: List<String>): List<Long> = withContext(io) {
+        val ids = ArrayList<Long>()
+        paths.forEach { p ->
+            if (com.filesapp.core.data.storage.RestrictedStorage.isRestricted(p)) {
+                runCatching { com.filesapp.core.data.storage.RestrictedStorage.delete(p) }
+                return@forEach
+            }
+            val src = Paths.get(p)
+            if (!Files.exists(src, LinkOption.NOFOLLOW_LINKS)) return@forEach
+            val dir = volumes.trashDirFor(p)
+            Files.createDirectories(dir)
+            runCatching { Files.createFile(dir.resolve(".nomedia")) }
+            val name = src.fileName.toString()
+            val target = uniqueChild(dir, "${System.currentTimeMillis().toString(36)}_$name")
+            val size = src.treeSize()
+            val isDir = Files.isDirectory(src, LinkOption.NOFOLLOW_LINKS)
+            try {
+                Files.move(src, target)
+            } catch (_: IOException) {
+                return@forEach
+            }
+            ids += dao.insert(TrashEntity(originalPath = p, trashPath = target.toString(), name = name, sizeBytes = size, deletedAtMillis = System.currentTimeMillis(), isDirectory = isDir))
+            starred.delete(p)
+        }
+        com.filesapp.core.data.operation.LocalChanges.parentsOf(paths)
+        ids
+    }
+
+    override suspend fun restore(ids: List<Long>): Int = withContext(io) {
+        var restored = 0
+        val rows = dao.getByIds(ids)
+        rows.forEach { row ->
+            val from = Paths.get(row.trashPath)
+            if (Files.exists(from, LinkOption.NOFOLLOW_LINKS)) {
+                val original = Paths.get(row.originalPath)
+                val parent = original.parent
+                if (parent != null) Files.createDirectories(parent)
+                val target = if (parent != null) uniqueChild(parent, original.fileName.toString()) else original
+                try { Files.move(from, target); restored++ } catch (_: IOException) { return@forEach }
+            }
+            dao.deleteByIds(listOf(row.id))
+        }
+        com.filesapp.core.data.operation.LocalChanges.parentsOf(rows.map { it.originalPath })
+        restored
+    }
+
+    override suspend fun deleteForever(ids: List<Long>): Long = withContext(io) {
+        var freed = 0L
+        dao.getByIds(ids).forEach { row ->
+            val p = Paths.get(row.trashPath)
+            freed += runCatching { p.treeSize() }.getOrDefault(0L)
+            p.deleteTree()
+        }
+        dao.deleteByIds(ids)
+        freed
+    }
+
+    override suspend fun emptyTrash(): Long = deleteForever(withContext(io) { dao.getAll() }.map { it.id })
+
+    override suspend fun purgeExpired(retentionDays: Int): Int {
+        val cutoff = System.currentTimeMillis() - retentionDays * 86_400_000L
+        val expired = withContext(io) { dao.getOlderThan(cutoff) }
+        if (expired.isNotEmpty()) deleteForever(expired.map { it.id })
+        return expired.size
+    }
+}

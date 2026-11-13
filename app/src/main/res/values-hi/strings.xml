@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Files</string>
+    <string name="tab_home">होम</string>
+    <string name="tab_storage_clean">साफ़ करें</string>
+    <string name="tab_nearby">आस-पास</string>
+    <string name="toast_nothing_playing">कुछ नहीं चल रहा</string>
+    <string name="toast_no_other_storage">कोई SD कार्ड या USB स्टोरेज नहीं मिला</string>
+    <string name="op_run_background">बैकग्राउंड में चलाएं</string>
+    <string name="op_cancel">रद्द करें</string>
+    <plurals name="op_title_copy">
+        <item quantity="one">%d आइटम कॉपी हो रहा है</item>
+        <item quantity="other">%d आइटम कॉपी हो रहे हैं</item>
+    </plurals>
+    <plurals name="op_title_move">
+        <item quantity="one">%d आइटम ले जाया जा रहा है</item>
+        <item quantity="other">%d आइटम ले जाए जा रहे हैं</item>
+    </plurals>
+    <plurals name="op_title_compress">
+        <item quantity="one">%d आइटम कंप्रेस हो रहा है</item>
+        <item quantity="other">%d आइटम कंप्रेस हो रहे हैं</item>
+    </plurals>
+    <string name="op_item_of">%2$d में से %1$d</string>
+    <string name="op_percent_speed">%1$d%% · %2$s/से</string>
+    <string name="op_done_copy">कॉपी हो गया</string>
+    <string name="op_done_move">ले जाया गया</string>
+    <string name="op_done_compress">आर्काइव बन गया</string>
+    <string name="op_cancelled">रद्द किया गया</string>
+    <string name="op_failed">विफल: %s</string>
+    <string name="op_failed_generic">कार्रवाई विफल रही</string>
+    <string name="toast_cannot_open">कोई भी ऐप यह फ़ाइल नहीं खोल सकता</string>
+    <plurals name="op_title_extract">
+        <item quantity="one">%d आइटम निकाला जा रहा है</item>
+        <item quantity="other">%d आइटम निकाले जा रहे हैं</item>
+    </plurals>
+    <plurals name="op_done_extract">
+        <item quantity="one">%d आइटम निकाला गया</item>
+        <item quantity="other">%d आइटम निकाले गए</item>
+    </plurals>
+    <string name="op_open">खोलें</string>
+    <string name="op_conflict_title">फ़ाइल पहले से मौजूद है</string>
+    <string name="op_conflict_body">“%s” गंतव्य में पहले से मौजूद है। क्या करें?</string>
+    <string name="op_conflict_skip">छोड़ें</string>
+    <string name="op_conflict_replace">बदलें</string>
+    <string name="op_conflict_keep_both">दोनों रखें</string>
+    <string name="op_conflict_apply_all">सभी पर लागू करें</string>
+    <plurals name="op_conflict_apply_remaining">
+        <item quantity="one">बाकी %1$d टकराव पर लागू करें</item>
+        <item quantity="other">बाकी %1$d टकरावों पर लागू करें</item>
+    </plurals>
+    <string name="op_conflict_named">“%1$s” पहले से मौजूद है</string>
+    <string name="op_conflict_body_simple">इस नाम की फ़ाइल गंतव्य में मौजूद है।</string>
+    <string name="op_conflict_details_newer">इस नाम की फ़ाइल गंतव्य में मौजूद है। नई: %1$s, %2$s. मौजूदा: %3$s, %4$s.</string>
+    <string name="op_conflict_details_older">इस नाम की फ़ाइल गंतव्य में मौजूद है। आने वाली (पुरानी): %1$s, %2$s. मौजूदा: %3$s, %4$s.</string>
+    <string name="op_compressing">कंप्रेस हो रहा है…</string>
+    <string name="op_bytes_of">%2$s में से %1$s</string>
+    <string name="op_archive_exists_title">“%1$s” पहले से मौजूद है</string>
+    <string name="op_archive_exists_body">इस नाम का आर्काइव इस फ़ोल्डर में पहले से है।</string>
+    <string name="op_keep_both_named">दोनों रखें (%1$s)</string>
+    <string name="op_readonly_title">यहां लिखा नहीं जा सकता</string>
+    <string name="op_readonly_body">“%1$s” केवल पढ़ने योग्य है। कोई दूसरा फ़ोल्डर चुनें।</string>
+    <string name="op_choose_folder">फ़ोल्डर चुनें</string>
+    <string name="op_nospace_title">पर्याप्त जगह नहीं है</string>
+    <string name="op_nospace_body">%1$s को %2$s चाहिए, लेकिन %4$s पर केवल %3$s खाली है।</string>
+    <string name="op_verb_copying">कॉपी करने</string>
+    <string name="op_verb_moving">ले जाने</string>
+    <string name="op_verb_compressing">कंप्रेस करने</string>
+    <string name="op_verb_extracting">निकालने</string>
+    <string name="op_volume_phone">फ़ोन स्टोरेज</string>
+    <string name="op_volume_sd">SD कार्ड</string>
+    <string name="op_volume_usb">USB ड्राइव</string>
+    <string name="op_change_folder">फ़ोल्डर बदलें</string>
+    <string name="op_free_up_space">जगह खाली करें</string>
+    <string name="op_same_folder_title">पहले से इसी फ़ोल्डर में है</string>
+    <plurals name="op_same_folder_body">
+        <item quantity="one">यहां एक कॉपी पेस्ट करें? उसे “name (1)” जैसा नया नाम मिलेगा।</item>
+        <item quantity="other">इन %1$d आइटम की कॉपी यहां पेस्ट करें? उन्हें “name (1)” जैसे नए नाम मिलेंगे।</item>
+    </plurals>
+    <string name="op_create_copy">कॉपी बनाएं</string>
+    <string name="op_failed_password">गलत पासवर्ड</string>
+    <string name="op_failed_space">पर्याप्त स्टोरेज नहीं है</string>
+    <string name="op_failed_corrupt">आर्काइव खराब है या समर्थित नहीं है</string>
+    <string name="missing_title">फ़ाइल नहीं मिली</string>
+    <string name="missing_body">“%1$s” को हटा दिया गया या कहीं और ले जाया गया। इसे इस सूची से हटाएं?</string>
+    <string name="missing_keep">रखें</string>
+    <string name="missing_remove">हटाएं</string>
+    <string name="openwith_title">“%1$s” इससे खोलें</string>
+    <string name="openwith_text">Files टेक्स्ट व्यूअर</string>
+    <string name="openwith_text_sub">सादे टेक्स्ट के रूप में देखें</string>
+    <string name="openwith_apps">अन्य ऐप्स…</string>
+    <string name="openwith_apps_sub">इंस्टॉल किए गए ऐप्स में से चुनें</string>
+    <string name="openwith_share">शेयर करें</string>
+    <string name="openwith_share_sub">किसी दूसरे ऐप पर भेजें</string>
+    <string name="openwith_once">सिर्फ़ एक बार</string>
+    <string name="openwith_always">हमेशा</string>
+    <plurals name="op_unsafe_title">
+        <item quantity="one">%1$d असुरक्षित एंट्री रोकी गई</item>
+        <item quantity="other">%1$d असुरक्षित एंट्री रोकी गईं</item>
+    </plurals>
+    <string name="op_unsafe_body">इनके पाथ गंतव्य फ़ोल्डर से बाहर जाते थे (जैसे ../ या /system), इसलिए इन्हें नहीं निकाला गया। बाकी सब निकाल दिया गया।</string>
+    <string name="op_unsafe_list_title">रोके गए पाथ</string>
+    <string name="op_close">बंद करें</string>
+    <string name="op_view_list">सूची देखें</string>
+    <plurals name="op_skipped_damaged">
+        <item quantity="one">%1$d खराब फ़ाइल छोड़ी गई</item>
+        <item quantity="other">%1$d खराब फ़ाइलें छोड़ी गईं</item>
+    </plurals>
+    <string name="op_eta_minute">लगभग एक मिनट बाकी · आप Files इस्तेमाल करते रह सकते हैं</string>
+    <string name="op_eta_minutes">लगभग %1$d मिनट बाकी · आप Files इस्तेमाल करते रह सकते हैं</string>
+</resources>

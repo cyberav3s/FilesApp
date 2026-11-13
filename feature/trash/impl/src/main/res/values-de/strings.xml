@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="trash_title">Papierkorb</string>
+    <string name="trash_back">Zurück</string>
+    <string name="trash_banner">Elemente im Papierkorb werden nach %d Tagen endgültig gelöscht.</string>
+    <string name="trash_empty_title">Der Papierkorb ist leer</string>
+    <string name="trash_empty_body">Gelöschte Elemente bleiben hier, bis sie ablaufen, damit du sie wiederherstellen kannst.</string>
+    <string name="trash_restore">Wiederherstellen</string>
+    <string name="trash_delete_all">Alle löschen</string>
+    <string name="trash_delete_selected">Löschen</string>
+    <string name="trash_cancel">Abbrechen</string>
+    <string name="trash_confirm_title_all">Alles im Papierkorb löschen?</string>
+    <plurals name="trash_confirm_title">
+        <item quantity="one">%d Element endgültig löschen?</item>
+        <item quantity="other">%d Elemente endgültig löschen?</item>
+    </plurals>
+    <string name="trash_confirm_body">Dies kann nicht rückgängig gemacht werden.</string>
+    <plurals name="trash_restored">
+        <item quantity="one">%d Element wiederhergestellt</item>
+        <item quantity="other">%d Elemente wiederhergestellt</item>
+    </plurals>
+    <string name="trash_select_all">Alle auswählen</string>
+</resources>

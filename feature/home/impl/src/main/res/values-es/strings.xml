@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_categories">Categorías</string>
+    <string name="home_all_storage">Todo el almacenamiento</string>
+    <string name="home_collection">Colección</string>
+    <string name="home_recents">Recientes</string>
+    <string name="home_view_all">Ver todo</string>
+    <string name="home_phone_storage">Almacenamiento del teléfono</string>
+    <string name="home_other_storage">Otro almacenamiento</string>
+    <string name="home_starred">Destacados</string>
+    <string name="home_safe_folder">Carpeta segura</string>
+    <string name="home_now_playing">Reproduciendo ahora</string>
+    <string name="home_search">Buscar</string>
+    <string name="home_settings">Ajustes</string>
+    <string name="home_no_other_storage">No se ha encontrado ninguna tarjeta SD ni almacenamiento USB</string>
+    <string name="home_error">No se han podido cargar tus archivos</string>
+    <string name="coach_title">Acciones rápidas</string>
+    <string name="coach_body">Busca archivos, escanea documentos y abre los ajustes desde aquí. El reproductor aparece abajo mientras suena música.</string>
+    <string name="coach_got_it">Entendido</string>
+    <string name="home_scan">Escanear documento</string>
+    <string name="home_storage_low">Almacenamiento casi lleno · Toca para liberar espacio</string>
+    <string name="home_storage_low_dismiss">Cerrar</string>
+    <string name="home_trash">Papelera</string>
+    <string name="home_apps">Aplicaciones</string>
+</resources>

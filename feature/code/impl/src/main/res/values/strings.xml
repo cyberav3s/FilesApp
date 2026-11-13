@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="code_back">Back</string>
+    <string name="code_more">More options</string>
+    <string name="code_read_only">Read only</string>
+    <string name="code_status">Ln %1$d, Col %2$d · %3$s</string>
+    <string name="code_status_partial">Ln %1$d, Col %2$d · %3$s · %4$s lines loaded</string>
+    <string name="code_find">Find</string>
+    <string name="code_find_placeholder">Find in file</string>
+    <string name="code_find_count">%1$d / %2$d</string>
+    <string name="code_find_none">No matches</string>
+    <string name="code_find_prev">Previous match</string>
+    <string name="code_find_next">Next match</string>
+    <string name="code_find_close">Close find</string>
+    <string name="code_wrap">Word wrap</string>
+    <string name="code_copy">Copy</string>
+    <string name="code_display">Display</string>
+
+    <string name="menu_copy_all">Copy all</string>
+    <string name="menu_go_to_line">Go to line</string>
+    <string name="menu_share">Share</string>
+    <string name="menu_open_with">Open with…</string>
+
+    <string name="goto_title">Go to line</string>
+    <string name="goto_body">Enter a line number between 1 and %d.</string>
+    <string name="goto_go">Go</string>
+    <string name="goto_cancel">Cancel</string>
+
+    <string name="mode_raw">Raw</string>
+    <string name="mode_tree">Tree</string>
+    <string name="tree_expand_all">Expand all</string>
+    <string name="tree_collapse_all">Collapse all</string>
+    <string name="tree_copy_path">Copy path</string>
+    <string name="tree_copy_value">Copy value</string>
+    <string name="json_invalid">Invalid JSON · line %1$d, column %2$d — %3$s</string>
+
+    <string name="large_banner">Large file · showing the first %s lines</string>
+    <string name="large_load_more">Load next %s lines</string>
+
+    <string name="binary_title">Not a text file</string>
+    <string name="binary_body">This file looks like binary data, so it can’t be shown as code.</string>
+    <string name="binary_open_with">Open with another app</string>
+
+    <string name="display_title">Display</string>
+    <string name="display_font_size">Font size · %d</string>
+    <string name="display_theme">Theme</string>
+    <string name="theme_files_dark">Files Dark</string>
+    <string name="theme_high_contrast">High contrast</string>
+    <string name="theme_mono">Mono</string>
+    <string name="display_line_numbers">Line numbers</string>
+    <string name="display_indent_guides">Indent guides</string>
+
+    <string name="msg_copied">Copied</string>
+    <string name="msg_cant_open">No app can open this file</string>
+    <string name="msg_load_failed">Couldn’t read this file</string>
+    <string name="encoding_title">Text encoding</string>
+    <string name="encoding_detected">Detected: %1$s · looks garbled? Try another.</string>
+    <string name="encoding_utf8">Universal (default)</string>
+    <string name="encoding_western">Western European</string>
+    <string name="encoding_latin1">Latin-1</string>
+    <string name="encoding_japanese">Japanese</string>
+    <string name="encoding_chinese">Simplified Chinese</string>
+    <string name="encoding_utf16">Unicode (16-bit)</string>
+    <string name="encoding_korean">Korean</string>
+    <string name="encoding_cyrillic">Cyrillic</string>
+    <string name="binary_view_as_text">View as text anyway</string>
+</resources>

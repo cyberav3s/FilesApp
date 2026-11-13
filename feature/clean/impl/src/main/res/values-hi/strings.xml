@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="clean_title">साफ़ करें</string>
+    <string name="clean_can_free">%1$s खाली किया जा सकता है</string>
+    <string name="clean_scanning">आपका स्टोरेज स्कैन हो रहा है…</string>
+    <string name="clean_summary_body">हमें जो मिला उसे देखें। आपकी पुष्टि के बिना कुछ नहीं मिटाया जाता।</string>
+    <string name="clean_review">देखें</string>
+    <string name="clean_nothing">साफ़ करने को कुछ नहीं</string>
+    <plurals name="clean_files_size">
+        <item quantity="one">%1$d फ़ाइल · %2$s</item>
+        <item quantity="other">%1$d फ़ाइलें · %2$s</item>
+    </plurals>
+    <string name="clean_junk">बेकार फ़ाइलें</string>
+    <string name="clean_duplicates">डुप्लिकेट फ़ाइलें</string>
+    <string name="clean_large">बड़ी फ़ाइलें</string>
+    <string name="clean_installers">इस्तेमाल न होने वाले इंस्टॉलर</string>
+    <string name="clean_back">वापस</string>
+    <string name="clean_select_all">सभी चुनें</string>
+    <string name="clean_banner_duplicates">हम हर डुप्लिकेट की सबसे पुरानी कॉपी रखते हैं और केवल अतिरिक्त कॉपी दिखाते हैं।</string>
+    <string name="clean_banner_large">100 MB से बड़ी फ़ाइलें, सबसे बड़ी पहले।</string>
+    <string name="clean_banner_junk">अस्थायी, लॉग, बैकअप और थंबनेल-कैश फ़ाइलें।</string>
+    <string name="clean_banner_installers">आपके स्टोरेज में पड़े APK इंस्टॉलर।</string>
+    <string name="clean_delete_size">%1$s मिटाएं</string>
+    <plurals name="clean_confirm_title">
+        <item quantity="one">%d फ़ाइल हमेशा के लिए मिटाएं?</item>
+        <item quantity="other">%d फ़ाइलें हमेशा के लिए मिटाएं?</item>
+    </plurals>
+    <string name="clean_confirm_body">ये फ़ाइलें ट्रैश में नहीं जाएंगी और वापस नहीं लाई जा सकेंगी।</string>
+    <string name="clean_cancel">रद्द करें</string>
+    <string name="clean_delete">मिटाएं</string>
+    <string name="clean_freed">%1$s खाली किया गया</string>
+    <string name="clean_scanning_body">बेकार, डुप्लिकेट और बड़ी फ़ाइलें जांची जा रही हैं। अब तक %1$s आइटम।</string>
+    <string name="clean_all_clean_title">सब साफ़ है</string>
+    <string name="clean_all_clean_body">कोई बेकार, डुप्लिकेट या बड़ी फ़ाइल नहीं मिली। %1$s.</string>
+    <string name="clean_checked_now">अभी जांचा गया</string>
+    <plurals name="clean_checked_minutes">
+        <item quantity="one">%1$d मिनट पहले जांचा गया</item>
+        <item quantity="other">%1$d मिनट पहले जांचा गया</item>
+    </plurals>
+    <string name="clean_free_now">फ़ोन स्टोरेज में अब %1$s खाली है।</string>
+    <string name="clean_done">हो गया</string>
+    <string name="clean_review_duplicates">डुप्लिकेट देखें</string>
+    <string name="clean_group_thumbnails">थंबनेल</string>
+    <string name="clean_group_temporary">अस्थायी फ़ाइलें</string>
+    <string name="clean_group_empty_folders">खाली फ़ोल्डर</string>
+    <string name="clean_group_logs">पुराने लॉग</string>
+    <string name="clean_group_none">कुछ नहीं मिला</string>
+    <plurals name="clean_group_items">
+        <item quantity="one">%1$s · %2$d आइटम</item>
+        <item quantity="other">%1$s · %2$d आइटम</item>
+    </plurals>
+    <plurals name="clean_group_folders">
+        <item quantity="one">%1$s · %2$d फ़ोल्डर</item>
+        <item quantity="other">%1$s · %2$d फ़ोल्डर</item>
+    </plurals>
+</resources>

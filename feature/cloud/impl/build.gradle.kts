@@ -1,0 +1,14 @@
+plugins {
+    alias(libs.plugins.files.android.feature)
+    alias(libs.plugins.files.android.screenshot)
+}
+
+android { namespace = "com.filesapp.feature.cloud.impl" }
+
+dependencies {
+    api(projects.feature.cloud.api)
+    implementation(projects.core.cloud)
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.credentials)
+    implementation(libs.coil.compose)
+}

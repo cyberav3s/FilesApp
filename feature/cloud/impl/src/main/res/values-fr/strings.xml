@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drive_title">Google Drive</string>
+    <string name="drive_back">Retour</string>
+    <string name="drive_more">Plus d’options</string>
+    <string name="drive_cancel">Annuler</string>
+    <string name="drive_retry">Réessayer</string>
+    <string name="drive_connect_title">Connecter Google Drive</string>
+    <string name="drive_connect_body">Parcourez, ouvrez, importez et téléchargez vos fichiers Drive directement ici. Files n’enregistre jamais votre mot de passe.</string>
+    <string name="drive_connect">Connecter</string>
+    <string name="drive_connecting">Connexion…</string>
+    <string name="drive_not_configured">La connexion Google n’est pas encore configurée dans cette version (ID client OAuth manquant).</string>
+    <string name="drive_no_account">Ajoutez d’abord un compte Google à ce téléphone (Paramètres → Mots de passe et comptes).</string>
+    <string name="drive_signin_failed">Impossible de se connecter à Google. Réessayez.</string>
+    <string name="drive_consent_declined">Files a besoin de l’autorisation d’accéder à votre Drive pour l’afficher ici.</string>
+    <string name="drive_disconnect">Déconnecter</string>
+    <string name="drive_disconnect_title">Déconnecter Google Drive ?</string>
+    <string name="drive_disconnect_body">Files perdra l’accès à votre Drive et supprimera ses copies en cache. Vos fichiers Drive restent intacts.</string>
+    <string name="drive_disconnected">Google Drive déconnecté</string>
+    <string name="drive_quota">%1$s sur %2$s utilisés</string>
+    <string name="drive_quota_unlimited">%1$s utilisés</string>
+    <string name="drive_my_drive">Mon Drive</string>
+    <string name="drive_my_drive_sub">Vos fichiers et dossiers</string>
+    <string name="drive_shared">Partagés avec moi</string>
+    <string name="drive_shared_sub">Fichiers que d’autres personnes ont partagés avec vous</string>
+    <string name="drive_selected">%1$d sélectionnés</string>
+    <string name="drive_select_all">Tout sélectionner</string>
+    <string name="drive_upload">Importer</string>
+    <string name="drive_download">Télécharger</string>
+    <string name="drive_rename">Renommer</string>
+    <string name="drive_delete">Supprimer</string>
+    <string name="drive_open">Ouvrir</string>
+    <string name="drive_new_folder">Nouveau dossier</string>
+    <string name="drive_create">Créer</string>
+    <string name="drive_refresh">Actualiser</string>
+    <string name="drive_empty_title">Ce dossier est vide</string>
+    <string name="drive_empty_body">Importez des fichiers ici ou collez les éléments copiés dans Files.</string>
+    <string name="drive_shared_empty">Rien n’a encore été partagé avec vous.</string>
+    <string name="drive_unsupported_google">Ce type de fichier Google ne peut être ouvert que dans Google Drive.</string>
+    <string name="drive_export_note">Fichier Google : s’ouvre et se télécharge au format %1$s</string>
+    <string name="drive_offline_title">Vous êtes hors connexion</string>
+    <string name="drive_offline_body">Connectez-vous au Wi‑Fi ou aux données mobiles pour accéder à Google Drive.</string>
+    <string name="drive_error_title">Impossible de charger Google Drive</string>
+    <string name="drive_paste_here">Coller ici</string>
+    <string name="drive_clear_clip">Vider le presse-papiers</string>
+    <plurals name="drive_ready_copy">
+        <item quantity="one">%d élément prêt à être importé</item>
+        <item quantity="other">%d éléments prêts à être importés</item>
+        <item quantity="many">%d éléments prêts à être importés</item>
+    </plurals>
+    <plurals name="drive_ready_move">
+        <item quantity="one">%d élément prêt à être déplacé ici</item>
+        <item quantity="other">%d éléments prêts à être déplacés ici</item>
+        <item quantity="many">%d éléments prêts à être déplacés ici</item>
+    </plurals>
+    <plurals name="drive_delete_title">
+        <item quantity="one">Placer %d élément dans la corbeille Drive ?</item>
+        <item quantity="other">Placer %d éléments dans la corbeille Drive ?</item>
+        <item quantity="many">Placer %d éléments dans la corbeille Drive ?</item>
+    </plurals>
+    <string name="drive_delete_body">Vous pouvez les restaurer depuis la corbeille Google Drive pendant 30 jours.</string>
+    <string name="drive_job_opening">Ouverture</string>
+    <string name="drive_job_downloading">Téléchargement</string>
+    <string name="drive_job_uploading">Importation</string>
+    <string name="drive_job_count">%1$d sur %2$d</string>
+    <plurals name="drive_downloaded">
+        <item quantity="one">%d fichier enregistré dans Download/Google Drive</item>
+        <item quantity="other">%d fichiers enregistrés dans Download/Google Drive</item>
+        <item quantity="many">%d fichiers enregistrés dans Download/Google Drive</item>
+    </plurals>
+    <plurals name="drive_uploaded">
+        <item quantity="one">%d fichier importé dans Drive</item>
+        <item quantity="other">%d fichiers importés dans Drive</item>
+        <item quantity="many">%d fichiers importés dans Drive</item>
+    </plurals>
+    <plurals name="drive_some_failed">
+        <item quantity="one">%d élément n’a pas pu être transféré</item>
+        <item quantity="other">%d éléments n’ont pas pu être transférés</item>
+        <item quantity="many">%d éléments n’ont pas pu être transférés</item>
+    </plurals>
+    <string name="drive_err_not_connected">L’accès à Drive a été supprimé. Ouvrez la page Google Drive et reconnectez-vous.</string>
+    <string name="drive_err_quota">Votre espace Google Drive est plein.</string>
+    <string name="drive_err_permission">Vous n’êtes pas autorisé à effectuer cette action dans ce dossier.</string>
+    <string name="drive_err_not_found">Ce fichier ou dossier n’existe plus dans Drive.</string>
+    <string name="drive_err_rate">Google Drive est occupé. Patientez un instant et réessayez.</string>
+    <string name="drive_err_generic">Un problème est survenu lors de la communication avec Google Drive.</string>
+</resources>

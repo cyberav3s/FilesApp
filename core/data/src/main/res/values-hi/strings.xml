@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="op_channel_name">फ़ाइल कार्रवाइयां</string>
+    <string name="op_copying">%2$d में से %1$d कॉपी हो रहा है</string>
+    <string name="op_moving">%2$d में से %1$d ले जाया जा रहा है</string>
+    <string name="op_notif_compressing">%2$d में से %1$d कंप्रेस हो रहा है</string>
+    <string name="op_extracting">%2$d में से %1$d निकाला जा रहा है</string>
+    <string name="op_cancel">रद्द करें</string>
+    <string name="op_background">आपकी फ़ाइलों पर काम हो रहा है…</string>
+    <string name="storage_channel_name">स्टोरेज चेतावनियां</string>
+    <string name="storage_low_title">स्टोरेज लगभग भर गया है</string>
+    <string name="storage_low_body">केवल %1$d%% खाली है। साफ़ करने के लिए Files खोलें।</string>
+</resources>

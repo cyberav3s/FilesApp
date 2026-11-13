@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drive_title">Google Drive</string>
+    <string name="drive_back">वापस</string>
+    <string name="drive_more">और विकल्प</string>
+    <string name="drive_cancel">रद्द करें</string>
+    <string name="drive_retry">फिर कोशिश करें</string>
+    <string name="drive_connect_title">Google Drive कनेक्ट करें</string>
+    <string name="drive_connect_body">अपनी Drive फ़ाइलें यहीं ब्राउज़ करें, खोलें, अपलोड और डाउनलोड करें। Files कभी भी आपका पासवर्ड सेव नहीं करता।</string>
+    <string name="drive_connect">कनेक्ट करें</string>
+    <string name="drive_connecting">कनेक्ट हो रहा है…</string>
+    <string name="drive_not_configured">इस बिल्ड में Google साइन-इन अभी सेट नहीं है (OAuth क्लाइंट ID नहीं है)।</string>
+    <string name="drive_no_account">पहले इस फ़ोन में Google खाता जोड़ें (सेटिंग → पासवर्ड और खाते)।</string>
+    <string name="drive_signin_failed">Google में साइन इन नहीं हो सका। फिर कोशिश करें।</string>
+    <string name="drive_consent_declined">Drive यहां दिखाने के लिए Files को आपकी Drive के ऐक्सेस की अनुमति चाहिए।</string>
+    <string name="drive_disconnect">डिस्कनेक्ट करें</string>
+    <string name="drive_disconnect_title">Google Drive डिस्कनेक्ट करें?</string>
+    <string name="drive_disconnect_body">Files आपकी Drive का ऐक्सेस खो देगा और उसकी कैश की गई कॉपी हटा देगा। Drive में आपकी फ़ाइलें वैसी ही रहेंगी।</string>
+    <string name="drive_disconnected">Google Drive डिस्कनेक्ट हो गया</string>
+    <string name="drive_quota">%2$s में से %1$s इस्तेमाल हुआ</string>
+    <string name="drive_quota_unlimited">%1$s इस्तेमाल हुआ</string>
+    <string name="drive_my_drive">मेरी ड्राइव</string>
+    <string name="drive_my_drive_sub">आपकी फ़ाइलें और फ़ोल्डर</string>
+    <string name="drive_shared">मेरे साथ शेयर की गई</string>
+    <string name="drive_shared_sub">दूसरों ने आपके साथ जो फ़ाइलें शेयर कीं</string>
+    <string name="drive_selected">%1$d चुने गए</string>
+    <string name="drive_select_all">सभी चुनें</string>
+    <string name="drive_upload">अपलोड करें</string>
+    <string name="drive_download">डाउनलोड करें</string>
+    <string name="drive_rename">नाम बदलें</string>
+    <string name="drive_delete">मिटाएं</string>
+    <string name="drive_open">खोलें</string>
+    <string name="drive_new_folder">नया फ़ोल्डर</string>
+    <string name="drive_create">बनाएं</string>
+    <string name="drive_refresh">रीफ़्रेश करें</string>
+    <string name="drive_empty_title">यह फ़ोल्डर खाली है</string>
+    <string name="drive_empty_body">यहां फ़ाइलें अपलोड करें, या Files में कॉपी किए गए आइटम पेस्ट करें।</string>
+    <string name="drive_shared_empty">अभी तक आपके साथ कुछ शेयर नहीं किया गया।</string>
+    <string name="drive_unsupported_google">इस तरह की Google फ़ाइल केवल Google Drive में खुल सकती है।</string>
+    <string name="drive_export_note">Google फ़ाइल – %1$s के रूप में खुलती और डाउनलोड होती है</string>
+    <string name="drive_offline_title">आप ऑफ़लाइन हैं</string>
+    <string name="drive_offline_body">Google Drive तक पहुंचने के लिए वाई-फ़ाई या मोबाइल डेटा से कनेक्ट करें।</string>
+    <string name="drive_error_title">Google Drive लोड नहीं हो सका</string>
+    <string name="drive_paste_here">यहां पेस्ट करें</string>
+    <string name="drive_clear_clip">क्लिपबोर्ड साफ़ करें</string>
+    <plurals name="drive_ready_copy">
+        <item quantity="one">%d आइटम अपलोड के लिए तैयार</item>
+        <item quantity="other">%d आइटम अपलोड के लिए तैयार</item>
+    </plurals>
+    <plurals name="drive_ready_move">
+        <item quantity="one">%d आइटम यहां ले जाने के लिए तैयार</item>
+        <item quantity="other">%d आइटम यहां ले जाने के लिए तैयार</item>
+    </plurals>
+    <plurals name="drive_delete_title">
+        <item quantity="one">%d आइटम Drive के ट्रैश में ले जाएं?</item>
+        <item quantity="other">%d आइटम Drive के ट्रैश में ले जाएं?</item>
+    </plurals>
+    <string name="drive_delete_body">आप इन्हें 30 दिनों तक Google Drive के ट्रैश से वापस ला सकते हैं।</string>
+    <string name="drive_job_opening">खुल रहा है</string>
+    <string name="drive_job_downloading">डाउनलोड हो रहा है</string>
+    <string name="drive_job_uploading">अपलोड हो रहा है</string>
+    <string name="drive_job_count">%2$d में से %1$d</string>
+    <plurals name="drive_downloaded">
+        <item quantity="one">%d फ़ाइल Download/Google Drive में सहेजी गई</item>
+        <item quantity="other">%d फ़ाइलें Download/Google Drive में सहेजी गईं</item>
+    </plurals>
+    <plurals name="drive_uploaded">
+        <item quantity="one">%d फ़ाइल Drive पर अपलोड हुई</item>
+        <item quantity="other">%d फ़ाइलें Drive पर अपलोड हुईं</item>
+    </plurals>
+    <plurals name="drive_some_failed">
+        <item quantity="one">%d आइटम ट्रांसफ़र नहीं हो सका</item>
+        <item quantity="other">%d आइटम ट्रांसफ़र नहीं हो सके</item>
+    </plurals>
+    <string name="drive_err_not_connected">Drive का ऐक्सेस हटा दिया गया। Google Drive पेज खोलें और फिर से कनेक्ट करें।</string>
+    <string name="drive_err_quota">आपका Google Drive स्टोरेज भर गया है।</string>
+    <string name="drive_err_permission">आपको इस फ़ोल्डर में ऐसा करने की अनुमति नहीं है।</string>
+    <string name="drive_err_not_found">वह फ़ाइल या फ़ोल्डर अब Drive में मौजूद नहीं है।</string>
+    <string name="drive_err_rate">Google Drive व्यस्त है। थोड़ा रुककर फिर कोशिश करें।</string>
+    <string name="drive_err_generic">Google Drive से बात करने में कुछ गड़बड़ हो गई।</string>
+</resources>

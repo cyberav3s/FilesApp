@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="safe_title">Sicherer Ordner</string>
+    <string name="safe_back">Zurück</string>
+    <string name="safe_more">Weitere Optionen</string>
+    <string name="safe_add_files">Dateien hinzufügen</string>
+    <string name="safe_select_all">Alle auswählen</string>
+    <string name="safe_selected">%1$d ausgewählt</string>
+    <string name="safe_backspace">Ziffer löschen</string>
+    <string name="safe_pin_progress">%1$d von %2$d Ziffern eingegeben</string>
+    <string name="safe_create_title">4-stellige PIN erstellen</string>
+    <string name="safe_create_body">Dateien im sicheren Ordner sind vor anderen Apps verborgen.</string>
+    <string name="safe_confirm_title">PIN bestätigen</string>
+    <string name="safe_pins_dont_match">Die PINs stimmen nicht überein. Versuche es erneut.</string>
+    <string name="safe_enter_title">PIN eingeben</string>
+    <string name="safe_wrong_pin">Falsche PIN</string>
+    <plurals name="safe_attempts_left">
+        <item quantity="one">Noch %d Versuch</item>
+        <item quantity="other">Noch %d Versuche</item>
+    </plurals>
+    <string name="safe_too_many">Zu viele Versuche</string>
+    <string name="safe_try_again_in">Erneut versuchen in %1$d:%2$02d</string>
+    <string name="safe_forgot_pin">PIN vergessen?</string>
+    <string name="safe_key_lost_title">Sicherer Ordner kann nicht geöffnet werden</string>
+    <string name="safe_key_lost_body">Sein Schlüssel ist an das Telefon gebunden, auf dem die Dateien versteckt wurden. Nach einer Wiederherstellung oder Geräteübertragung funktioniert er nicht.</string>
+    <string name="safe_change_pin">PIN ändern</string>
+    <string name="safe_change_current">Aktuelle PIN eingeben</string>
+    <string name="safe_change_new">Neue PIN eingeben</string>
+    <string name="safe_pin_changed">PIN geändert</string>
+    <string name="safe_banner">Auf diesem Telefon verschlüsselt. Wird gesperrt, wenn du Files verlässt.</string>
+    <string name="safe_empty_title">Noch nichts versteckt</string>
+    <string name="safe_empty_body">Verschiebe private Dateien aus jedem Ordner mit „Zum sicheren Ordner hinzufügen“ hierher.</string>
+    <string name="safe_open">Öffnen</string>
+    <string name="safe_move_out">Herausverschieben</string>
+    <string name="safe_delete">Löschen</string>
+    <string name="safe_cancel">Abbrechen</string>
+    <string name="safe_lock_now">Jetzt sperren</string>
+    <string name="safe_unknown_location">Aus einer anderen App hinzugefügt</string>
+    <string name="safe_item_details">%1$s · ursprünglich in %2$s</string>
+    <string name="safe_open_failed">Diese Datei konnte nicht geöffnet werden</string>
+    <plurals name="safe_delete_title">
+        <item quantity="one">%d Datei endgültig löschen?</item>
+        <item quantity="other">%d Dateien endgültig löschen?</item>
+    </plurals>
+    <string name="safe_delete_body">Aus dem sicheren Ordner gelöschte Dateien landen nicht im Papierkorb und können nicht wiederhergestellt werden.</string>
+    <string name="safe_reset">Sicheren Ordner zurücksetzen</string>
+    <string name="safe_reset_title">Sicheren Ordner zurücksetzen?</string>
+    <plurals name="safe_reset_body">
+        <item quantity="one">Deine PIN kann nicht wiederhergestellt werden. Beim Zurücksetzen wird die %d enthaltene Datei endgültig gelöscht.</item>
+        <item quantity="other">Deine PIN kann nicht wiederhergestellt werden. Beim Zurücksetzen werden die %d enthaltenen Dateien endgültig gelöscht.</item>
+    </plurals>
+    <string name="safe_reset_body_empty">Beim nächsten Öffnen des sicheren Ordners erstellst du eine neue PIN.</string>
+    <string name="safe_reset_confirm">Zurücksetzen</string>
+    <string name="safe_progress_import">Wird in den sicheren Ordner verschoben</string>
+    <string name="safe_progress_restore">Wird aus dem sicheren Ordner verschoben</string>
+    <string name="safe_progress_preparing">Wird vorbereitet…</string>
+    <string name="safe_progress_count">%1$d von %2$d</string>
+    <plurals name="safe_imported">
+        <item quantity="one">%d Datei in den sicheren Ordner verschoben</item>
+        <item quantity="other">%d Dateien in den sicheren Ordner verschoben</item>
+    </plurals>
+    <plurals name="safe_originals_kept">
+        <item quantity="one">%d Original konnte nicht entfernt werden – lösche es selbst</item>
+        <item quantity="other">%d Originale konnten nicht entfernt werden – lösche sie selbst</item>
+    </plurals>
+    <plurals name="safe_import_failed">
+        <item quantity="one">%d Datei konnte nicht hinzugefügt werden</item>
+        <item quantity="other">%d Dateien konnten nicht hinzugefügt werden</item>
+    </plurals>
+    <plurals name="safe_restored">
+        <item quantity="one">%d Datei zurückverschoben</item>
+        <item quantity="other">%d Dateien zurückverschoben</item>
+    </plurals>
+    <plurals name="safe_restore_failed">
+        <item quantity="one">%d Datei konnte nicht wiederhergestellt werden</item>
+        <item quantity="other">%d Dateien konnten nicht wiederhergestellt werden</item>
+    </plurals>
+    <string name="safe_bio_key">Mit Fingerabdruck entsperren</string>
+    <string name="safe_bio_unlock_title">Sicheren Ordner entsperren</string>
+    <string name="safe_bio_unlock_subtitle">Berühre den Fingerabdrucksensor</string>
+    <string name="safe_bio_use_pin">PIN verwenden</string>
+    <string name="safe_bio_enroll_title">Entsperren per Fingerabdruck aktivieren</string>
+    <string name="safe_bio_enroll_subtitle">Bestätige deinen Fingerabdruck zum Abschließen</string>
+    <string name="safe_bio_turn_on">Entsperren per Fingerabdruck aktivieren</string>
+    <string name="safe_bio_turn_off">Entsperren per Fingerabdruck deaktivieren</string>
+    <string name="safe_bio_turn_on_short">Aktivieren</string>
+    <string name="safe_bio_not_now">Nicht jetzt</string>
+    <string name="safe_bio_offer_title">Mit deinem Fingerabdruck entsperren?</string>
+    <string name="safe_bio_offer_body">Öffne den sicheren Ordner mit deinem Fingerabdruck statt mit der PIN. Deine PIN funktioniert weiterhin; wenn du diesem Telefon einen neuen Fingerabdruck hinzufügst, wird diese Option deaktiviert.</string>
+    <string name="safe_bio_on">Entsperren per Fingerabdruck ist aktiviert</string>
+    <string name="safe_bio_off">Entsperren per Fingerabdruck ist deaktiviert</string>
+    <string name="safe_bio_invalidated">Die Fingerabdrücke auf diesem Telefon haben sich geändert, daher wurde das Entsperren per Fingerabdruck deaktiviert. Verwende deine PIN.</string>
+    <string name="safe_folder_empty_title">Dieser Ordner ist leer</string>
+    <string name="safe_folder_empty_body">Tippe auf +, um hier Dateien hinzuzufügen.</string>
+</resources>

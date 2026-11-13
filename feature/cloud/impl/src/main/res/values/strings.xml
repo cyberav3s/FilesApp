@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drive_title">Google Drive</string>
+    <string name="drive_back">Back</string>
+    <string name="drive_more">More options</string>
+    <string name="drive_cancel">Cancel</string>
+    <string name="drive_retry">Try again</string>
+
+    <string name="drive_connect_title">Connect Google Drive</string>
+    <string name="drive_connect_body">Browse, open, upload and download your Drive files right here. Files never stores your password.</string>
+    <string name="drive_connect">Connect</string>
+    <string name="drive_connecting">Connecting…</string>
+    <string name="drive_not_configured">Google sign-in isn\'t set up in this build yet (OAuth client ID missing).</string>
+    <string name="drive_no_account">Add a Google account to this phone first (Settings → Passwords &amp; accounts).</string>
+    <string name="drive_signin_failed">Couldn\'t sign in to Google. Try again.</string>
+    <string name="drive_consent_declined">Files needs permission to access your Drive to show it here.</string>
+    <string name="drive_disconnect">Disconnect</string>
+    <string name="drive_disconnect_title">Disconnect Google Drive?</string>
+    <string name="drive_disconnect_body">Files will lose access to your Drive and remove its cached copies. Your files in Drive stay untouched.</string>
+    <string name="drive_disconnected">Google Drive disconnected</string>
+
+    <string name="drive_quota">%1$s of %2$s used</string>
+    <string name="drive_quota_unlimited">%1$s used</string>
+    <string name="drive_my_drive">My Drive</string>
+    <string name="drive_my_drive_sub">Your files and folders</string>
+    <string name="drive_shared">Shared with me</string>
+    <string name="drive_shared_sub">Files other people shared with you</string>
+
+    <string name="drive_selected">%1$d selected</string>
+    <string name="drive_select_all">Select all</string>
+    <string name="drive_upload">Upload</string>
+    <string name="drive_download">Download</string>
+    <string name="drive_rename">Rename</string>
+    <string name="drive_delete">Delete</string>
+    <string name="drive_open">Open</string>
+    <string name="drive_new_folder">New folder</string>
+    <string name="drive_create">Create</string>
+    <string name="drive_refresh">Refresh</string>
+    <string name="drive_empty_title">This folder is empty</string>
+    <string name="drive_empty_body">Upload files here, or paste items you copied in Files.</string>
+    <string name="drive_shared_empty">Nothing has been shared with you yet.</string>
+    <string name="drive_unsupported_google">This type of Google file can only be opened in Google Drive.</string>
+    <string name="drive_export_note">Google file – opens and downloads as %1$s</string>
+    <string name="drive_offline_title">You\'re offline</string>
+    <string name="drive_offline_body">Connect to Wi‑Fi or mobile data to reach Google Drive.</string>
+    <string name="drive_error_title">Couldn\'t load Google Drive</string>
+    <string name="drive_paste_here">Paste here</string>
+    <string name="drive_clear_clip">Clear clipboard</string>
+    <plurals name="drive_ready_copy">
+        <item quantity="one">%d item ready to upload</item>
+        <item quantity="other">%d items ready to upload</item>
+    </plurals>
+    <plurals name="drive_ready_move">
+        <item quantity="one">%d item ready to move here</item>
+        <item quantity="other">%d items ready to move here</item>
+    </plurals>
+    <plurals name="drive_delete_title">
+        <item quantity="one">Move %d item to Drive trash?</item>
+        <item quantity="other">Move %d items to Drive trash?</item>
+    </plurals>
+    <string name="drive_delete_body">You can restore them from Google Drive\'s trash for 30 days.</string>
+    <string name="drive_job_opening">Opening</string>
+    <string name="drive_job_downloading">Downloading</string>
+    <string name="drive_job_uploading">Uploading</string>
+    <string name="drive_job_count">%1$d of %2$d</string>
+    <plurals name="drive_downloaded">
+        <item quantity="one">%d file saved to Download/Google Drive</item>
+        <item quantity="other">%d files saved to Download/Google Drive</item>
+    </plurals>
+    <plurals name="drive_uploaded">
+        <item quantity="one">%d file uploaded to Drive</item>
+        <item quantity="other">%d files uploaded to Drive</item>
+    </plurals>
+    <plurals name="drive_some_failed">
+        <item quantity="one">%d item couldn\'t be transferred</item>
+        <item quantity="other">%d items couldn\'t be transferred</item>
+    </plurals>
+
+    <string name="drive_err_not_connected">Drive access was removed. Open the Google Drive page and connect again.</string>
+    <string name="drive_err_quota">Your Google Drive storage is full.</string>
+    <string name="drive_err_permission">You don\'t have permission to do that in this folder.</string>
+    <string name="drive_err_not_found">That file or folder no longer exists in Drive.</string>
+    <string name="drive_err_rate">Google Drive is busy. Wait a moment and try again.</string>
+    <string name="drive_err_generic">Something went wrong talking to Google Drive.</string>
+</resources>

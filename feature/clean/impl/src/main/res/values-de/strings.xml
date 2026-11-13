@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="clean_title">Bereinigen</string>
+    <string name="clean_can_free">%1$s können freigegeben werden</string>
+    <string name="clean_scanning">Dein Speicher wird gescannt…</string>
+    <string name="clean_summary_body">Sieh dir an, was wir gefunden haben. Nichts wird ohne deine Bestätigung gelöscht.</string>
+    <string name="clean_review">Prüfen</string>
+    <string name="clean_nothing">Nichts zu bereinigen</string>
+    <plurals name="clean_files_size">
+        <item quantity="one">%1$d Datei · %2$s</item>
+        <item quantity="other">%1$d Dateien · %2$s</item>
+    </plurals>
+    <string name="clean_junk">Junk-Dateien</string>
+    <string name="clean_duplicates">Doppelte Dateien</string>
+    <string name="clean_large">Große Dateien</string>
+    <string name="clean_installers">Ungenutzte Installationsdateien</string>
+    <string name="clean_back">Zurück</string>
+    <string name="clean_select_all">Alle auswählen</string>
+    <string name="clean_banner_duplicates">Wir behalten die älteste Kopie jedes Duplikats und listen nur die zusätzlichen auf.</string>
+    <string name="clean_banner_large">Dateien über 100 MB, größte zuerst.</string>
+    <string name="clean_banner_junk">Temporäre Dateien, Protokolle, Sicherungen und Miniaturansicht-Cache.</string>
+    <string name="clean_banner_installers">APK-Installationsdateien, die in deinem Speicher liegen.</string>
+    <string name="clean_delete_size">%1$s löschen</string>
+    <plurals name="clean_confirm_title">
+        <item quantity="one">%d Datei endgültig löschen?</item>
+        <item quantity="other">%d Dateien endgültig löschen?</item>
+    </plurals>
+    <string name="clean_confirm_body">Diese Dateien landen nicht im Papierkorb und können nicht wiederhergestellt werden.</string>
+    <string name="clean_cancel">Abbrechen</string>
+    <string name="clean_delete">Löschen</string>
+    <string name="clean_freed">%1$s freigegeben</string>
+    <string name="clean_scanning_body">Suche nach Junk, Duplikaten und großen Dateien. Bisher %1$s Elemente.</string>
+    <string name="clean_all_clean_title">Alles sauber</string>
+    <string name="clean_all_clean_body">Keine Junk-Dateien, Duplikate oder großen Dateien gefunden. %1$s.</string>
+    <string name="clean_checked_now">Gerade geprüft</string>
+    <plurals name="clean_checked_minutes">
+        <item quantity="one">Vor %1$d Minute geprüft</item>
+        <item quantity="other">Vor %1$d Minuten geprüft</item>
+    </plurals>
+    <string name="clean_free_now">Im Telefonspeicher sind jetzt %1$s frei.</string>
+    <string name="clean_done">Fertig</string>
+    <string name="clean_review_duplicates">Duplikate prüfen</string>
+    <string name="clean_group_thumbnails">Miniaturansichten</string>
+    <string name="clean_group_temporary">Temporäre Dateien</string>
+    <string name="clean_group_empty_folders">Leere Ordner</string>
+    <string name="clean_group_logs">Alte Protokolle</string>
+    <string name="clean_group_none">Nichts gefunden</string>
+    <plurals name="clean_group_items">
+        <item quantity="one">%1$s · %2$d Element</item>
+        <item quantity="other">%1$s · %2$d Elemente</item>
+    </plurals>
+    <plurals name="clean_group_folders">
+        <item quantity="one">%1$s · %2$d Ordner</item>
+        <item quantity="other">%1$s · %2$d Ordner</item>
+    </plurals>
+</resources>

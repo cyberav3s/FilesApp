@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="trash_title">ट्रैश</string>
+    <string name="trash_back">वापस</string>
+    <string name="trash_banner">ट्रैश के आइटम %d दिनों के बाद हमेशा के लिए मिटा दिए जाते हैं।</string>
+    <string name="trash_empty_title">ट्रैश खाली है</string>
+    <string name="trash_empty_body">मिटाए गए आइटम समय पूरा होने तक यहां रहते हैं, ताकि आप उन्हें वापस ला सकें।</string>
+    <string name="trash_restore">वापस लाएं</string>
+    <string name="trash_delete_all">सभी मिटाएं</string>
+    <string name="trash_delete_selected">मिटाएं</string>
+    <string name="trash_cancel">रद्द करें</string>
+    <string name="trash_confirm_title_all">ट्रैश का सब कुछ मिटाएं?</string>
+    <plurals name="trash_confirm_title">
+        <item quantity="one">%d आइटम हमेशा के लिए मिटाएं?</item>
+        <item quantity="other">%d आइटम हमेशा के लिए मिटाएं?</item>
+    </plurals>
+    <string name="trash_confirm_body">इसे पहले जैसा नहीं किया जा सकता।</string>
+    <plurals name="trash_restored">
+        <item quantity="one">%d आइटम वापस लाया गया</item>
+        <item quantity="other">%d आइटम वापस लाए गए</item>
+    </plurals>
+    <string name="trash_select_all">सभी चुनें</string>
+</resources>

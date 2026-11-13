@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="clean_title">Nettoyer</string>
+    <string name="clean_can_free">%1$s peuvent être libérés</string>
+    <string name="clean_scanning">Analyse de votre stockage…</string>
+    <string name="clean_summary_body">Vérifiez ce que nous avons trouvé. Rien n’est supprimé sans votre confirmation.</string>
+    <string name="clean_review">Vérifier</string>
+    <string name="clean_nothing">Rien à nettoyer</string>
+    <plurals name="clean_files_size">
+        <item quantity="one">%1$d fichier · %2$s</item>
+        <item quantity="other">%1$d fichiers · %2$s</item>
+        <item quantity="many">%1$d fichiers · %2$s</item>
+    </plurals>
+    <string name="clean_junk">Fichiers inutiles</string>
+    <string name="clean_duplicates">Fichiers en double</string>
+    <string name="clean_large">Fichiers volumineux</string>
+    <string name="clean_installers">Installateurs inutilisés</string>
+    <string name="clean_back">Retour</string>
+    <string name="clean_select_all">Tout sélectionner</string>
+    <string name="clean_banner_duplicates">Nous conservons la copie la plus ancienne de chaque doublon et ne listons que les copies en trop.</string>
+    <string name="clean_banner_large">Fichiers de plus de 100 Mo, les plus volumineux en premier.</string>
+    <string name="clean_banner_junk">Fichiers temporaires, journaux, sauvegardes et cache de miniatures.</string>
+    <string name="clean_banner_installers">Installateurs APK qui traînent dans votre stockage.</string>
+    <string name="clean_delete_size">Supprimer %1$s</string>
+    <plurals name="clean_confirm_title">
+        <item quantity="one">Supprimer définitivement %d fichier ?</item>
+        <item quantity="other">Supprimer définitivement %d fichiers ?</item>
+        <item quantity="many">Supprimer définitivement %d fichiers ?</item>
+    </plurals>
+    <string name="clean_confirm_body">Ces fichiers ne passent pas par la corbeille et ne pourront pas être restaurés.</string>
+    <string name="clean_cancel">Annuler</string>
+    <string name="clean_delete">Supprimer</string>
+    <string name="clean_freed">%1$s libérés</string>
+    <string name="clean_scanning_body">Recherche de fichiers inutiles, en double et volumineux. %1$s éléments pour l’instant.</string>
+    <string name="clean_all_clean_title">Tout est propre</string>
+    <string name="clean_all_clean_body">Aucun fichier inutile, en double ou volumineux trouvé. %1$s.</string>
+    <string name="clean_checked_now">Vérifié à l’instant</string>
+    <plurals name="clean_checked_minutes">
+        <item quantity="one">Vérifié il y a %1$d minute</item>
+        <item quantity="other">Vérifié il y a %1$d minutes</item>
+        <item quantity="many">Vérifié il y a %1$d minutes</item>
+    </plurals>
+    <string name="clean_free_now">Le stockage du téléphone dispose maintenant de %1$s libres.</string>
+    <string name="clean_done">OK</string>
+    <string name="clean_review_duplicates">Vérifier les doublons</string>
+    <string name="clean_group_thumbnails">Miniatures</string>
+    <string name="clean_group_temporary">Fichiers temporaires</string>
+    <string name="clean_group_empty_folders">Dossiers vides</string>
+    <string name="clean_group_logs">Anciens journaux</string>
+    <string name="clean_group_none">Rien trouvé</string>
+    <plurals name="clean_group_items">
+        <item quantity="one">%1$s · %2$d élément</item>
+        <item quantity="other">%1$s · %2$d éléments</item>
+        <item quantity="many">%1$s · %2$d éléments</item>
+    </plurals>
+    <plurals name="clean_group_folders">
+        <item quantity="one">%1$s · %2$d dossier</item>
+        <item quantity="other">%1$s · %2$d dossiers</item>
+        <item quantity="many">%1$s · %2$d dossiers</item>
+    </plurals>
+</resources>

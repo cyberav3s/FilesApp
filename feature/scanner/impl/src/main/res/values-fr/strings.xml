@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scan_close">Fermer le scanner</string>
+    <string name="scan_back">Retour</string>
+    <string name="scan_settings">Paramètres du scanner</string>
+    <string name="scan_flash">Flash</string>
+    <string name="scan_auto_capture">Capture automatique lorsque la page est stable</string>
+    <string name="scan_auto">Auto</string>
+    <string name="scan_manual">Manuel</string>
+    <string name="scan_shutter">Prendre une photo</string>
+    <string name="scan_page_n">Page %1$d</string>
+    <string name="scan_looking">Visez un document</string>
+    <string name="scan_detected">Document détecté</string>
+    <string name="scan_hold_steady">Document détecté : ne bougez plus</string>
+    <string name="scan_processing">Traitement…</string>
+    <string name="scan_pick_photo">Choisir une photo</string>
+    <string name="scan_camera_title">Accès à l’appareil photo requis</string>
+    <string name="scan_camera_body">Files utilise l’appareil photo pour numériser des documents. Vous pouvez aussi redresser une photo existante.</string>
+    <string name="scan_allow_camera">Autoriser l’appareil photo</string>
+    <string name="scan_capture_failed">Impossible de prendre la photo</string>
+    <string name="scan_adjust">Ajuster</string>
+    <string name="scan_page_preview">Page numérisée</string>
+    <string name="scan_f_original">Original</string>
+    <string name="scan_f_auto">Auto</string>
+    <string name="scan_f_bw">N&amp;B</string>
+    <string name="scan_f_gray">Niveaux de gris</string>
+    <string name="scan_rotate">Faire pivoter</string>
+    <string name="scan_crop">Bords détectés / photo entière</string>
+    <string name="scan_tune">Luminosité et contraste</string>
+    <string name="scan_brightness">Luminosité</string>
+    <string name="scan_contrast">Contraste</string>
+    <string name="scan_next">Suivant</string>
+    <string name="scan_save_title">Enregistrer la numérisation</string>
+    <string name="scan_remove_page">Retirer la page</string>
+    <string name="scan_file_name">Nom du fichier</string>
+    <string name="scan_add_page">Ajouter une page</string>
+    <string name="scan_save_pdf">Enregistrer en PDF</string>
+    <string name="scan_save_jpg">Enregistrer en JPG</string>
+    <string name="scan_save_png">Enregistrer en PNG</string>
+    <string name="scan_saved">%1$s enregistré</string>
+    <string name="scan_save_failed">Impossible d’enregistrer la numérisation</string>
+</resources>

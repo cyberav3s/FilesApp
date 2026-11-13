@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="np_collapse">Collapse player</string>
+    <string name="np_label">NOW PLAYING</string>
+    <plurals name="np_folder_tracks">
+        <item quantity="one">%1$s · %2$d track</item>
+        <item quantity="other">%1$s · %2$d tracks</item>
+    </plurals>
+    <string name="np_more">More options</string>
+    <string name="np_stop">Stop playback</string>
+    <string name="np_unknown_artist">Unknown artist</string>
+    <string name="np_star">Add to Starred</string>
+    <string name="np_unstar">Remove from Starred</string>
+    <string name="np_shuffle">Shuffle</string>
+    <string name="np_previous">Previous</string>
+    <string name="np_next">Next</string>
+    <string name="np_play">Play</string>
+    <string name="np_pause">Pause</string>
+    <string name="np_repeat_off">Repeat off</string>
+    <string name="np_repeat_all">Repeat all</string>
+    <string name="np_repeat_one">Repeat one</string>
+    <string name="np_seek">Seek</string>
+    <string name="np_sleep">Sleep</string>
+    <string name="np_speed_now">Playback speed, %1$sx</string>
+    <string name="np_eq">EQ</string>
+    <string name="np_lyrics">Lyrics</string>
+    <string name="np_queue">Queue</string>
+
+    <string name="queue_title">Up next · %s</string>
+    <string name="queue_drag">Drag to reorder</string>
+    <string name="queue_playing">Playing</string>
+
+    <string name="sleep_title">Sleep timer</string>
+    <string name="sleep_off">Off</string>
+    <string name="sleep_15">15 minutes</string>
+    <string name="sleep_30">30 minutes</string>
+    <string name="sleep_45">45 minutes</string>
+    <string name="sleep_60">1 hour</string>
+    <string name="sleep_end_of_track">End of track</string>
+
+    <string name="speed_title">Playback speed</string>
+    <string name="speed_normal">1.0x (Normal)</string>
+
+    <string name="eq_title">Equalizer</string>
+    <string name="eq_flat">Flat</string>
+    <string name="eq_bass">Bass</string>
+    <string name="eq_vocal">Vocal</string>
+    <string name="eq_rock">Rock</string>
+    <string name="eq_custom">Custom</string>
+    <string name="eq_bass_boost">Bass boost</string>
+    <string name="eq_unavailable">The equalizer isn’t available on this device</string>
+    <string name="eq_band">%s Hz band</string>
+
+    <string name="lyrics_missing_title">Lyrics not embedded in this file</string>
+    <string name="lyrics_missing_body">Add a .lrc file with the same name to the folder to see synced lyrics</string>
+    <string name="lyrics_back">Back to player</string>
+
+    <string name="mini_open">Open player</string>
+    <string name="mini_close">Stop playback</string>
+    <string name="np_error_body">This audio file is corrupted or uses an unsupported codec.</string>
+    <string name="np_skip_in">Skip now (%1$d)</string>
+    <string name="np_close_error">Close</string>
+</resources>

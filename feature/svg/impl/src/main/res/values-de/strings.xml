@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="svg_back">Zurück</string>
+    <string name="svg_details">Details</string>
+    <string name="svg_preview">Vorschau</string>
+    <string name="svg_code">Code</string>
+    <string name="svg_background">Hintergrund</string>
+    <string name="svg_export_png">Als PNG exportieren</string>
+    <string name="svg_wallpaper">Hintergrundbild</string>
+    <string name="svg_share">Teilen</string>
+    <string name="svg_play">Animation abspielen</string>
+    <string name="svg_pause">Animation pausieren</string>
+    <string name="svg_bg_transparent">Transparent</string>
+    <string name="svg_bg_dark">Dunkel</string>
+    <string name="svg_bg_light">Hell</string>
+    <string name="svg_bg_custom">Eigene Farbe</string>
+    <string name="svg_export_title">Als Bild exportieren</string>
+    <string name="svg_format">Format</string>
+    <string name="svg_size">Größe</string>
+    <string name="svg_custom">Benutzerdefiniert</string>
+    <string name="svg_keep_transparent">Transparenten Hintergrund beibehalten</string>
+    <string name="svg_export_button">%1$d × %2$d exportieren</string>
+    <string name="svg_d_size">Größe</string>
+    <string name="svg_d_dimensions">Abmessungen</string>
+    <string name="svg_d_elements">Elemente</string>
+    <string name="svg_d_elements_value">%1$d Formen · %2$d Verläufe</string>
+    <string name="svg_d_scripts">Enthält Skripte</string>
+    <string name="svg_d_animated">Animiert</string>
+    <string name="svg_d_location">Speicherort</string>
+    <string name="svg_yes">Ja</string>
+    <string name="svg_no">Nein</string>
+    <string name="svg_yes_blocked">Ja · blockiert</string>
+    <string name="svg_wp_home">Startbildschirm</string>
+    <string name="svg_wp_lock">Sperrbildschirm</string>
+    <string name="svg_wp_both">Beide</string>
+    <string name="svg_scripts_title">Dieses SVG enthält Skripte</string>
+    <string name="svg_scripts_body">Skripte und Event-Handler können Code ausführen. Files zeigt das Bild ohne sie an, daher funktionieren manche interaktiven Teile eventuell nicht.</string>
+    <string name="svg_open_source">Quelltext öffnen</string>
+    <string name="svg_continue">Weiter</string>
+    <string name="svg_invalid_title">Dieses SVG kann nicht dargestellt werden</string>
+    <string name="svg_invalid_body">Das Markup ist fehlerhaft oder kein SVG-Bild. Du kannst dir trotzdem den Quelltext ansehen.</string>
+    <string name="svg_view_source">Quelltext ansehen</string>
+    <string name="svg_saved">%1$s gespeichert</string>
+    <string name="svg_wallpaper_set">Hintergrundbild festgelegt</string>
+    <string name="svg_failed">Etwas ist schiefgelaufen</string>
+</resources>

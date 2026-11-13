@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_categories">Kategorien</string>
+    <string name="home_all_storage">Alle Speicher</string>
+    <string name="home_collection">Sammlung</string>
+    <string name="home_recents">Zuletzt verwendet</string>
+    <string name="home_view_all">Alle ansehen</string>
+    <string name="home_phone_storage">Telefonspeicher</string>
+    <string name="home_other_storage">Weiterer Speicher</string>
+    <string name="home_starred">Markiert</string>
+    <string name="home_safe_folder">Sicherer Ordner</string>
+    <string name="home_now_playing">Wird gerade abgespielt</string>
+    <string name="home_search">Suchen</string>
+    <string name="home_settings">Einstellungen</string>
+    <string name="home_no_other_storage">Keine SD-Karte und kein USB-Speicher gefunden</string>
+    <string name="home_error">Deine Dateien konnten nicht geladen werden</string>
+    <string name="coach_title">Schnellaktionen</string>
+    <string name="coach_body">Hier kannst du Dateien suchen, Dokumente scannen und die Einstellungen öffnen. Der Musikplayer erscheint unten, während Musik läuft.</string>
+    <string name="coach_got_it">Verstanden</string>
+    <string name="home_scan">Dokument scannen</string>
+    <string name="home_storage_low">Speicher fast voll · Tippen, um Platz freizugeben</string>
+    <string name="home_storage_low_dismiss">Schließen</string>
+    <string name="home_trash">Papierkorb</string>
+    <string name="home_apps">Apps</string>
+</resources>

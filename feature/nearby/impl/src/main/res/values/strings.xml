@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nearby_title">Share</string>
+    <string name="nearby_back">Back</string>
+    <string name="nearby_me">This phone</string>
+    <string name="nearby_send">Send</string>
+    <string name="nearby_receive">Receive</string>
+    <string name="nearby_stop">Stop</string>
+    <string name="nearby_cancel">Cancel</string>
+
+    <string name="nearby_idle">Share files with a phone nearby</string>
+    <string name="nearby_idle_hint">Both phones need Files open. No internet needed.</string>
+    <string name="nearby_looking">Looking for nearby devices…</string>
+    <plurals name="nearby_ready">
+        <item quantity="one">%1$d file · %2$s · tap a device to send</item>
+        <item quantity="other">%1$d files · %2$s · tap a device to send</item>
+    </plurals>
+    <string name="nearby_visible_as">Visible to nearby devices as %1$s</string>
+    <string name="nearby_visible_hint">Ask the sender to open Share and tap Send.</string>
+    <string name="nearby_start_failed">Couldn\'t start sharing. Check Bluetooth and Wi‑Fi, then try again.</string>
+    <string name="nearby_wifi_off">Wi‑Fi is off, so transfers will be slow. Tap to turn it on.</string>
+    <string name="nearby_quick_share">Not seeing them? Use Android Quick Share</string>
+
+    <string name="nearby_block_gms_title">Google Play services needed</string>
+    <string name="nearby_block_gms_body">Nearby sharing uses Google Play services, which isn\'t available or up to date on this phone.</string>
+    <string name="nearby_block_hw_title">Can\'t share nearby</string>
+    <string name="nearby_block_hw_body">This phone doesn\'t have Bluetooth, which nearby sharing needs.</string>
+    <string name="nearby_block_perm_title">Allow nearby devices</string>
+    <string name="nearby_block_perm_body">Files uses Bluetooth and Wi‑Fi to find phones next to you. Nothing is sent until you choose a device.</string>
+    <string name="nearby_block_bt_title">Bluetooth is off</string>
+    <string name="nearby_block_bt_body">Turn on Bluetooth to find nearby phones. Wi‑Fi makes transfers faster.</string>
+    <string name="nearby_block_loc_title">Location is off</string>
+    <string name="nearby_block_loc_body">On this Android version, scanning for nearby phones needs location turned on. Files doesn\'t use your location.</string>
+    <string name="nearby_allow">Allow</string>
+    <string name="nearby_open_settings">Open settings</string>
+
+    <string name="nearby_incoming_title">%1$s wants to send you files</string>
+    <string name="nearby_incoming_body">Make sure the code %1$s also shows on their screen.</string>
+    <string name="nearby_accept">Accept</string>
+    <string name="nearby_decline">Decline</string>
+    <string name="nearby_waiting_title">Waiting for %1$s</string>
+    <string name="nearby_waiting_body">Ask them to accept. Code: %1$s</string>
+    <string name="nearby_connecting">Connecting…</string>
+    <string name="nearby_rejected">%1$s declined</string>
+    <string name="nearby_connect_failed">Couldn\'t connect. Try again.</string>
+
+    <string name="nearby_sending_to">Sending to %1$s</string>
+    <string name="nearby_receiving_from">Receiving from %1$s</string>
+    <string name="nearby_cancel_transfer">Cancel transfer</string>
+    <string name="nearby_done">Done</string>
+    <string name="nearby_open_folder">Open folder</string>
+    <string name="nearby_summary_progress">%1$s of %2$s</string>
+    <string name="nearby_summary_done">Finished · %1$d of %2$d files</string>
+    <string name="nearby_summary_failed">Transfer interrupted · %1$d of %2$d files</string>
+    <string name="nearby_summary_cancelled">Transfer cancelled</string>
+    <string name="nearby_file_waiting">Waiting · %1$s</string>
+    <string name="nearby_file_done">Done · %1$s</string>
+    <string name="nearby_file_failed">Failed</string>
+    <string name="nearby_file_cancelled">Cancelled</string>
+
+    <string name="nearby_channel_name">Nearby transfers</string>
+    <string name="nearby_notif_progress">%1$d of %2$d files</string>
+    <string name="nearby_notif_done_title">Transfer complete</string>
+    <string name="nearby_notif_failed_title">Transfer didn\'t finish</string>
+    <plurals name="nearby_notif_sent">
+        <item quantity="one">Sent %1$d file to %2$s</item>
+        <item quantity="other">Sent %1$d files to %2$s</item>
+    </plurals>
+    <plurals name="nearby_notif_received">
+        <item quantity="one">Received %1$d file from %2$s · in Download/Nearby</item>
+        <item quantity="other">Received %1$d files from %2$s · in Download/Nearby</item>
+    </plurals>
+    <string name="nearby_interrupted_title">Transfer interrupted</string>
+    <plurals name="nearby_interrupted_body">
+        <item quantity="one">The connection to %1$s was lost. %2$d of %3$d file was sent.</item>
+        <item quantity="other">The connection to %1$s was lost. %2$d of %3$d files were sent.</item>
+    </plurals>
+    <string name="nearby_retry_remaining">Retry remaining files</string>
+    <string name="nearby_checklist_title">Turn these on to find nearby devices</string>
+    <string name="nearby_check_wifi">Wi‑Fi</string>
+    <string name="nearby_check_wifi_sub">Makes transfers much faster</string>
+    <string name="nearby_check_bt">Bluetooth</string>
+    <string name="nearby_check_bt_sub">Used to discover devices</string>
+    <string name="nearby_check_perm">Nearby devices</string>
+    <string name="nearby_check_perm_sub">Permission to find and connect</string>
+    <string name="nearby_check_loc">Location</string>
+    <string name="nearby_check_loc_sub">Android needs it to scan for devices</string>
+    <string name="nearby_continue">Continue</string>
+    <string name="nearby_none_title">No devices found</string>
+    <string name="nearby_none_body">Make sure the other phone has Files open on its Share tab and is within 5 m.</string>
+    <string name="nearby_try_again">Try again</string>
+    <string name="nearby_disconnect">Disconnect</string>
+    <string name="nearby_disconnected">Disconnected from %1$s</string>
+    <string name="nearby_connected_to">Connected to %1$s</string>
+    <string name="nearby_connected_hint">Tap Send to pick files. Files they send arrive automatically.</string>
+    <string name="nearby_tap_to_pair">Tap a device to pair</string>
+    <string name="nearby_open_on_other">Open Share on the other phone too</string>
+    <string name="nearby_pair">Pair</string>
+    <string name="nearby_pair_request_title">%1$s wants to pair</string>
+    <string name="nearby_pairing_title">Pairing with %1$s</string>
+</resources>

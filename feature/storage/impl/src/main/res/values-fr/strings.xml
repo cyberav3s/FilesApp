@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="storage_title">Stockage du téléphone</string>
+    <string name="storage_back">Retour</string>
+    <string name="storage_more">Plus d’options</string>
+    <string name="storage_browse_all">Parcourir tous les fichiers</string>
+    <string name="storage_trash">Corbeille</string>
+    <string name="storage_used">%1$s utilisés</string>
+    <string name="storage_of_total">sur %1$s · %2$s libres</string>
+    <string name="storage_free_up">Libérer de l’espace</string>
+    <string name="storage_images">Images</string>
+    <string name="storage_videos">Vidéos</string>
+    <string name="storage_audio">Audio</string>
+    <string name="storage_documents">Documents</string>
+    <string name="storage_archives">Archives</string>
+    <string name="storage_apps_other">Applications et autres</string>
+    <string name="storage_error">Impossible de lire l’utilisation du stockage</string>
+    <string name="other_title">Autre stockage</string>
+    <string name="other_used_of">%1$s sur %2$s utilisés</string>
+    <string name="other_empty_title">Aucun stockage externe</string>
+    <string name="other_empty_body">Insérez une carte SD ou branchez une clé USB : elle apparaîtra ici.</string>
+    <string name="other_usb">Clé USB</string>
+    <string name="other_usb_none">Non connectée : branchez une clé</string>
+    <string name="other_network">Réseau (SFTP / FTP / WebDAV)</string>
+    <string name="other_add_server">Ajouter un serveur</string>
+    <string name="other_drive">Google Drive</string>
+    <string name="other_drive_connect">Connectez votre compte</string>
+    <string name="storage_low_banner">Il ne reste que %1$s. Libérez de l’espace pour continuer à enregistrer des fichiers.</string>
+    <string name="storage_checking">Vérification du stockage…</string>
+    <string name="storage_clean_title">Nettoyer</string>
+    <string name="storage_clean_body">Trouvez fichiers inutiles, doublons et gros fichiers</string>
+    <string name="storage_trash_body">Restaurez ou supprimez définitivement les fichiers supprimés</string>
+    <string name="storage_breakdown">Répartition</string>
+</resources>

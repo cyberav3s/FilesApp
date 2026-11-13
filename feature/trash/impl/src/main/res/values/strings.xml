@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="trash_title">Trash</string>
+    <string name="trash_back">Back</string>
+    <string name="trash_banner">Items in Trash are deleted permanently after %d days.</string>
+    <string name="trash_empty_title">Trash is empty</string>
+    <string name="trash_empty_body">Deleted items stay here until they expire, so you can restore them.</string>
+    <string name="trash_restore">Restore</string>
+    <string name="trash_delete_all">Delete all</string>
+    <string name="trash_delete_selected">Delete</string>
+    <string name="trash_cancel">Cancel</string>
+    <string name="trash_confirm_title_all">Delete everything in Trash?</string>
+    <plurals name="trash_confirm_title">
+        <item quantity="one">Delete %d item permanently?</item>
+        <item quantity="other">Delete %d items permanently?</item>
+    </plurals>
+    <string name="trash_confirm_body">This can’t be undone.</string>
+    <plurals name="trash_restored">
+        <item quantity="one">%d item restored</item>
+        <item quantity="other">%d items restored</item>
+    </plurals>
+    <string name="trash_select_all">Select all</string>
+</resources>

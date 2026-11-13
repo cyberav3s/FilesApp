@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_welcome_title">Files में आपका स्वागत है</string>
+    <string name="onboarding_welcome_body">अपने फ़ोन पर सब कुछ ब्राउज़ करें, चलाएं, पढ़ें और अनपैक करें — एक ही शांत जगह में।</string>
+    <string name="onboarding_get_started">शुरू करें</string>
+    <string name="onboarding_access_title">फ़ाइलों का ऐक्सेस दें</string>
+    <string name="onboarding_access_body">आपकी फ़ोटो, वीडियो, संगीत और दस्तावेज़ दिखाने के लिए Files को आपके स्टोरेज का ऐक्सेस चाहिए।</string>
+    <string name="onboarding_allow_access">ऐक्सेस दें</string>
+    <string name="onboarding_not_now">अभी नहीं</string>
+    <string name="onboarding_denied_title">ऐक्सेस बंद है</string>
+    <string name="onboarding_denied_body">स्टोरेज ऐक्सेस के बिना Files आपकी फ़ाइलें नहीं दिखा सकता। इसे सिस्टम सेटिंग में चालू करें।</string>
+    <string name="onboarding_open_settings">सेटिंग खोलें</string>
+    <string name="onboarding_maybe_later">बाद में</string>
+    <string name="onboarding_notifications_title">तुरंत सूचनाएं पाएं</string>
+    <string name="onboarding_notifications_body">Files बैकग्राउंड में होने पर कॉपी, एक्सट्रैक्शन और म्यूज़िक प्लेबैक देखने के लिए सूचनाएं चालू करें।</string>
+    <string name="onboarding_turn_on_notifications">सूचनाएं चालू करें</string>
+    <string name="onboarding_skip">छोड़ें</string>
+    <string name="onboarding_notifications_denied_title">सूचनाएं बंद हैं</string>
+    <string name="onboarding_notifications_denied_body">आपको कॉपी और एक्सट्रैक्शन की प्रगति या लॉक स्क्रीन पर म्यूज़िक कंट्रोल नहीं दिखेंगे। आप इन्हें सेटिंग में चालू कर सकते हैं।</string>
+    <string name="onboarding_continue_without">इनके बिना जारी रखें</string>
+</resources>
