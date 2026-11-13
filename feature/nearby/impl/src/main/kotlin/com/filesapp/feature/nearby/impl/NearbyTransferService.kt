@@ -154,7 +154,7 @@ class NearbyTransferService : Service() {
         private const val CHANNEL_ID = "nearby_transfers"
         private const val ONGOING_ID = 2001
         private const val DONE_ID = 2002
-        private const val ACTION_CANCEL = "com.filesapp.action.CANCEL_NEARBY_TRANSFER"
+        private const val ACTION_CANCEL = "com.cyberav3s.files.action.CANCEL_NEARBY_TRANSFER"
         private const val MAX_WAKE_MILLIS = 60 * 60 * 1000L
 
         fun start(context: Context) {

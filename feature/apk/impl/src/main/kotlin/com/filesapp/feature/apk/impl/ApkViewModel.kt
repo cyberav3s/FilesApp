@@ -71,7 +71,7 @@ class ApkViewModel @Inject constructor(
     private val _state = MutableStateFlow<ApkUiState>(ApkUiState.Loading)
     val state: StateFlow<ApkUiState> = _state.asStateFlow()
     private var receiver: BroadcastReceiver? = null
-    private val action = "com.filesapp.INSTALL_STATUS.${System.nanoTime()}"
+    private val action = "com.cyberav3s.files.INSTALL_STATUS.${System.nanoTime()}"
 
     init {
         viewModelScope.launch {

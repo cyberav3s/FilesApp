@@ -30,9 +30,9 @@ internal tailrec fun Context.findActivity(): Activity? = when (this) {
     else -> null
 }
 
-private const val ACTION_PLAY_PAUSE = "com.filesapp.video.PIP_PLAY_PAUSE"
-private const val ACTION_PREV = "com.filesapp.video.PIP_PREV"
-private const val ACTION_NEXT = "com.filesapp.video.PIP_NEXT"
+private const val ACTION_PLAY_PAUSE = "com.cyberav3s.files.video.PIP_PLAY_PAUSE"
+private const val ACTION_PREV = "com.cyberav3s.files.video.PIP_PREV"
+private const val ACTION_NEXT = "com.cyberav3s.files.video.PIP_NEXT"
 
 @SuppressLint("WrongConstant")
 @Composable

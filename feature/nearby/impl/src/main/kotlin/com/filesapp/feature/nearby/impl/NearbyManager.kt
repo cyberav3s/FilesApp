@@ -538,7 +538,7 @@ class NearbyManager @Inject constructor(@ApplicationContext private val context:
         Settings.Global.getString(context.contentResolver, Settings.Global.DEVICE_NAME)?.takeIf { it.isNotBlank() } ?: Build.MODEL
 
     private companion object {
-        const val SERVICE_ID = "com.filesapp.nearby.v1"
+        const val SERVICE_ID = "com.cyberav3s.files.nearby.v1"
         val STRATEGY: Strategy = Strategy.P2P_POINT_TO_POINT
         const val RECEIVE_FOLDER = "Nearby"
         const val REDISCOVER_MS = 12_000L

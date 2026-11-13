@@ -151,7 +151,7 @@ cd FilesApp
 ```
 Or open the project in Android Studio and run the `app` configuration. Grant **All files access** during onboarding so Files can browse your storage.
 
-The debug build installs alongside a release build as `com.filesapp.app.debug`.
+The debug build installs alongside a release build as `com.cyberav3s.files.debug`.
 
 ---
 
@@ -159,7 +159,7 @@ The debug build installs alongside a release build as `com.filesapp.app.debug`.
 
 Release builds are minified with R8 and signed when signing details are available.
 
-1. Create `keystore.properties` in the project root (it's git-ignored):
+1. Fill in `key.properties` in the project root (it's git-ignored; `keystore.properties` also works):
    ```properties
    storeFile=release.jks
    storePassword=••••••
@@ -210,7 +210,7 @@ Google Drive sign-in needs your own OAuth clients:
 
 1. In Google Cloud Console, create a project and enable the **Google Drive API**.
 2. Configure the **OAuth consent screen** and add the scope `https://www.googleapis.com/auth/drive`. While in testing, add your accounts as test users.
-3. Create an **Android** OAuth client for `com.filesapp.app` (and `com.filesapp.app.debug`) with each signing key's SHA-1 (`./gradlew signingReport`; for Play releases, use the Play App Signing key).
+3. Create an **Android** OAuth client for `com.cyberav3s.files` (and `com.cyberav3s.files.debug`) with each signing key's SHA-1 (`./gradlew signingReport`; for Play releases, use the Play App Signing key).
 4. Create a **Web application** OAuth client and set its ID in `~/.gradle/gradle.properties`, or pass it with `-P`:
    ```properties
    googleWebClientId=1234-abc.apps.googleusercontent.com

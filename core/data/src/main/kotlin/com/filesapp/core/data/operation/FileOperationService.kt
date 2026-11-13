@@ -96,6 +96,6 @@ class FileOperationService : Service() {
     private companion object {
         const val CHANNEL_ID = "file_operations"
         const val NOTIFICATION_ID = 1001
-        const val ACTION_CANCEL = "com.filesapp.action.CANCEL_OPERATION"
+        const val ACTION_CANCEL = "com.cyberav3s.files.action.CANCEL_OPERATION"
     }
 }

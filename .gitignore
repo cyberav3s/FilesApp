@@ -10,5 +10,7 @@ build/
 .cxx
 # Release signing – never commit
 keystore.properties
+key.properties
 *.jks
 *.keystore
+*.json

@@ -10,7 +10,7 @@ android {
     namespace = "com.filesapp.app"
 
     defaultConfig {
-        applicationId = "com.filesapp.app"
+        applicationId = "com.cyberav3s.files"
         versionCode = (findProperty("versionCode") as String?)?.toInt() ?: 1
         versionName = (findProperty("versionName") as String?) ?: "0.5.0"
     }
@@ -20,7 +20,7 @@ android {
     androidResources { generateLocaleConfig = true }
 
     val keystoreProps = Properties().apply {
-        rootProject.file("keystore.properties").takeIf { it.exists() }?.inputStream()?.use(::load)
+        listOf("key.properties", "keystore.properties").map(rootProject::file).firstOrNull { it.exists() && it.length() > 0 }?.inputStream()?.use(::load)
     }
     fun secret(key: String, env: String): String? = keystoreProps.getProperty(key) ?: System.getenv(env)
     val releaseSigning = secret("storeFile", "FILES_KEYSTORE_PATH")?.let { path ->
