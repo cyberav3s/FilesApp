@@ -223,7 +223,8 @@ private fun BrowserContent(
             }
             return@Column
         }
-        val pad = PaddingValues(start = if (state.viewMode == ViewMode.Grid) 20.dp else 12.dp, end = if (state.viewMode == ViewMode.Grid) 20.dp else 12.dp, top = 4.dp, bottom = 32.dp)
+        val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 104.dp // clears FAB / action bar
+        val pad = PaddingValues(start = if (state.viewMode == ViewMode.Grid) 20.dp else 12.dp, end = if (state.viewMode == ViewMode.Grid) 20.dp else 12.dp, top = 4.dp, bottom = bottom)
         if (byFolder && imagesCategory && !inFolder) {
             ImageFolders(folders, state.viewMode == ViewMode.Grid, pad) { f -> openFolder = f.path }
         } else if (state.viewMode == ViewMode.Grid) {
