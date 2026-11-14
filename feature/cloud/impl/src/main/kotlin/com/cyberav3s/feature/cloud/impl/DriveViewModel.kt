@@ -82,7 +82,7 @@ sealed interface DriveEvent {
     data class OpenFile(val item: FileItem) : DriveEvent
     data object PickUpload : DriveEvent
     data class Consent(val intent: PendingIntent) : DriveEvent
-    data class Message(@StringRes val res: Int) : DriveEvent
+    data class Message(@StringRes val res: Int, val args: List<Any> = emptyList()) : DriveEvent
     data class Downloaded(val result: DriveTransferResult, val folder: String) : DriveEvent
     data class Uploaded(val result: DriveTransferResult) : DriveEvent
     data class Failed(val error: DriveException) : DriveEvent
@@ -143,7 +143,16 @@ class DriveViewModel @Inject constructor(
     }
 
     fun onConsentResult(resultCode: Int, data: Intent?) {
-        if (resultCode != Activity.RESULT_OK) { send(DriveEvent.Message(R.string.drive_consent_declined)); return }
+        if (resultCode != Activity.RESULT_OK) {
+            // Google also closes its screen as "cancelled" when the OAuth setup is wrong; the result intent then carries the real status.
+            val reason = data?.let { runCatching { auth.completeConsent(it) }.exceptionOrNull() }
+            android.util.Log.w("DriveViewModel", "Google consent screen closed (result $resultCode)", reason)
+            when (reason) {
+                is DriveException.Misconfigured, is DriveException.Offline -> send(DriveEvent.Failed(reason as DriveException))
+                else -> send(DriveEvent.Message(R.string.drive_consent_declined))
+            }
+            return
+        }
         _state.update { it.copy(connecting = true) }
         viewModelScope.launch {
             try {
@@ -240,16 +249,16 @@ class DriveViewModel @Inject constructor(
 
     override fun clearClip() = clipboard.clear()
 
-    override fun newFolder(name: String) = mutate { drive.createFolder(_state.value.folderId!!, name) }
-    override fun rename(item: DriveItem, name: String) = mutate { drive.rename(item.id, name) }
-    override fun delete(items: List<DriveItem>) = mutate { drive.trash(items.map { it.id }) }
+    override fun newFolder(name: String) = mutate(DriveEvent.Message(R.string.drive_folder_created, listOf(name))) { drive.createFolder(_state.value.folderId!!, name) }
+    override fun rename(item: DriveItem, name: String) = mutate(DriveEvent.Message(R.string.drive_renamed, listOf(name))) { drive.rename(item.id, name) }
+    override fun delete(items: List<DriveItem>) = mutate(DriveEvent.Message(R.string.drive_trashed)) { drive.trash(items.map { it.id }) }
 
     override fun cancelJob() { job?.cancel() }
 
-    private fun mutate(op: suspend () -> Unit) {
+    private fun mutate(done: DriveEvent, op: suspend () -> Unit) {
         show(null); clearSelection()
         viewModelScope.launch {
-            try { op() } catch (e: DriveException) { handle(e, asScreen = false) }
+            try { op(); send(done) } catch (e: DriveException) { handle(e, asScreen = false) }
             refresh()
         }
     }

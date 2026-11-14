@@ -86,4 +86,8 @@
     <string name="drive_err_generic">Se ha producido un error al comunicarse con Google Drive.</string>
     <string name="drive_misconfigured">Google rechazó la configuración de inicio de sesión de esta app. En Google Cloud Console, activa la API de Drive y añade un cliente OAuth de Android con el nombre de paquete y el SHA-1 de firma de esta app.</string>
     <string name="drive_connected">Google Drive conectado</string>
+    <string name="drive_folder_created">Carpeta «%1$s» creada</string>
+    <string name="drive_renamed">Se ha cambiado el nombre a «%1$s»</string>
+    <string name="drive_trashed">Movido a la papelera de Drive</string>
+    <string name="drive_err_download_blocked">El propietario ha desactivado la descarga de este archivo.</string>
 </resources>

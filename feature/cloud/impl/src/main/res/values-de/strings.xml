@@ -80,4 +80,8 @@
     <string name="drive_err_generic">Bei der Kommunikation mit Google Drive ist ein Fehler aufgetreten.</string>
     <string name="drive_misconfigured">Google hat die Anmeldeeinrichtung dieser App abgelehnt. Aktiviere in der Google Cloud Console die Drive API und füge einen Android-OAuth-Client für den Paketnamen und den Signatur-SHA-1 dieser App hinzu.</string>
     <string name="drive_connected">Google Drive verbunden</string>
+    <string name="drive_folder_created">Ordner „%1$s“ erstellt</string>
+    <string name="drive_renamed">Umbenannt in „%1$s“</string>
+    <string name="drive_trashed">In den Drive-Papierkorb verschoben</string>
+    <string name="drive_err_download_blocked">Der Eigentümer hat das Herunterladen dieser Datei deaktiviert.</string>
 </resources>

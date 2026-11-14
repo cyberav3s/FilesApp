@@ -86,4 +86,8 @@
     <string name="drive_err_generic">Un problème est survenu lors de la communication avec Google Drive.</string>
     <string name="drive_misconfigured">Google a refusé la configuration de connexion de cette app. Dans Google Cloud Console, activez l’API Drive et ajoutez un client OAuth Android avec le nom de package et le SHA-1 de signature de cette app.</string>
     <string name="drive_connected">Google Drive connecté</string>
+    <string name="drive_folder_created">Dossier « %1$s » créé</string>
+    <string name="drive_renamed">Renommé en « %1$s »</string>
+    <string name="drive_trashed">Placé dans la corbeille de Drive</string>
+    <string name="drive_err_download_blocked">Le propriétaire a désactivé le téléchargement de ce fichier.</string>
 </resources>

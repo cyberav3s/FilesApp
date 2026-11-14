@@ -84,4 +84,8 @@
     <string name="drive_err_generic">Something went wrong talking to Google Drive.</string>
     <string name="drive_misconfigured">Google rejected this app’s sign-in setup. In Google Cloud Console, enable the Drive API and add an Android OAuth client for this app’s package name and signing SHA-1.</string>
     <string name="drive_connected">Google Drive connected</string>
+    <string name="drive_folder_created">Folder “%1$s” created</string>
+    <string name="drive_renamed">Renamed to “%1$s”</string>
+    <string name="drive_trashed">Moved to Drive trash</string>
+    <string name="drive_err_download_blocked">The owner turned off downloading for this file.</string>
 </resources>

@@ -74,6 +74,7 @@ dependencies {
     implementation(libs.coil.compose)
     implementation(libs.coil.svg)
     implementation(libs.coil.video)
+    implementation(libs.coil.network.okhttp)
 
     listOf("onboarding", "home", "browser", "search", "settings", "storage", "trash", "clean", "music", "video", "image", "docs", "code", "archive", "safe", "nearby", "network", "cloud", "svg", "contacts", "scanner", "apk").forEach { feature ->
         implementation(project(":feature:$feature:api"))

@@ -109,7 +109,7 @@ fun MiniPlayerHost(onOpen: () -> Unit, modifier: Modifier = Modifier, vm: MiniPl
             .clickable(role = Role.Button, onClickLabel = stringResource(R.string.mini_open)) { MiniPlayerAnchor.markOpen(); onOpen() },
     ) {
         Row(
-            Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(start = 6.dp, end = 2.dp, top = 6.dp, bottom = 6.dp),
+            Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(start = 6.dp, end = 2.dp, top = 6.dp, bottom = 6.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             FileTile(FilesIcons.Music, size = 38.dp, iconSize = 18.dp, tint = com.cyberav3s.core.ui.kindTint(com.cyberav3s.core.model.FileKind.Audio))

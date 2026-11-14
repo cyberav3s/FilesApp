@@ -9,14 +9,37 @@ data class DriveItem(
     val sizeBytes: Long,
     val modifiedMillis: Long,
     val thumbnailUrl: String? = null,
+    /** False when the owner turned off downloading, printing and copying. */
+    val canDownload: Boolean = true,
+    /** Needed for some older link-shared files; sent as X-Goog-Drive-Resource-Keys. */
+    val resourceKey: String? = null,
+    /** Direct export URLs; unlike the export endpoint they also work for Google files over 10 MB. */
+    val exportLinks: Map<String, String> = emptyMap(),
 ) {
     val isFolder: Boolean get() = mimeType == FOLDER_MIME
     val export: DriveExport? get() = DriveExport.forMime(mimeType)
-    val isUnsupportedGoogleType: Boolean get() = mimeType.startsWith(GOOGLE_APPS_PREFIX) && !isFolder && export == null
+    val isGoogleType: Boolean get() = mimeType.startsWith(GOOGLE_APPS_PREFIX) && !isFolder
+    val isUnsupportedGoogleType: Boolean get() = isGoogleType && export == null
     val localName: String get() = export?.let { if (name.endsWith(".${it.extension}", true)) name else "$name.${it.extension}" } ?: name
+
+    /** Google-native files have no byte size; this names the file type instead (product names, not translated). */
+    val googleTypeLabel: String? get() = if (!isGoogleType) null else when (mimeType.removePrefix(GOOGLE_APPS_PREFIX)) {
+        "document" -> "Google Docs"
+        "spreadsheet" -> "Google Sheets"
+        "presentation" -> "Google Slides"
+        "drawing" -> "Google Drawings"
+        "form" -> "Google Forms"
+        "site" -> "Google Sites"
+        "map" -> "Google My Maps"
+        "jam" -> "Jamboard"
+        "script" -> "Apps Script"
+        "shortcut" -> "Shortcut"
+        else -> "Google file"
+    }
 
     companion object {
         const val FOLDER_MIME = "application/vnd.google-apps.folder"
+        const val SHORTCUT_MIME = "application/vnd.google-apps.shortcut"
         const val GOOGLE_APPS_PREFIX = "application/vnd.google-apps."
     }
 }
@@ -26,6 +49,8 @@ enum class DriveExport(val googleMime: String, val exportMime: String, val exten
     Sheet("application/vnd.google-apps.spreadsheet", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "xlsx"),
     Slides("application/vnd.google-apps.presentation", "application/vnd.openxmlformats-officedocument.presentationml.presentation", "pptx"),
     Drawing("application/vnd.google-apps.drawing", "application/pdf", "pdf"),
+    Jam("application/vnd.google-apps.jam", "application/pdf", "pdf"),
+    Script("application/vnd.google-apps.script", "application/vnd.google-apps.script+json", "json"),
     ;
     companion object { fun forMime(mime: String) = entries.firstOrNull { it.googleMime == mime } }
 }
@@ -49,6 +74,12 @@ sealed class DriveException(message: String, cause: Throwable? = null) : java.io
     class PermissionDenied : DriveException("No permission")
     class NotFound : DriveException("Not found")
     class RateLimited : DriveException("Too many requests")
+    /** The owner disabled downloading for this file. */
+    class DownloadBlocked : DriveException("Downloading is turned off for this file")
+    /** Forms, Sites, My Maps and similar Google files have no downloadable form. */
+    class CantDownload(val label: String) : DriveException("$label files can't be downloaded")
+    /** Google flagged the file as malware/abuse; downloading needs an explicit acknowledgement. */
+    class AbuseFlagged : DriveException("File flagged by Google")
     class Failed(message: String, cause: Throwable? = null) : DriveException(message, cause)
 }
 

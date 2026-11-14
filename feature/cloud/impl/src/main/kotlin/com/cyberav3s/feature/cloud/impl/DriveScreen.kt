@@ -101,10 +101,11 @@ fun NavGraphBuilder.driveScreen(
                     is DriveEvent.OpenFile -> onOpenFile(e.item)
                     DriveEvent.PickUpload -> picker.launch(arrayOf("*/*"))
                     is DriveEvent.Consent -> consent.launch(IntentSenderRequest.Builder(e.intent.intentSender).build())
-                    is DriveEvent.Message -> toast(res.getString(e.res), long = true)
+                    is DriveEvent.Message -> toast(if (e.args.isEmpty()) res.getString(e.res) else res.getString(e.res, *e.args.toTypedArray()), long = true)
                     is DriveEvent.Downloaded -> {
                         toast(if (e.result.failed == 0) res.getQuantityString(R.plurals.drive_downloaded, e.result.done, e.result.done)
-                        else res.getQuantityString(R.plurals.drive_some_failed, e.result.failed, e.result.failed), long = true)
+                        else res.getQuantityString(R.plurals.drive_some_failed, e.result.failed, e.result.failed) +
+                            (e.result.firstError?.let { " " + res.getString(errorRes(it)) } ?: ""), long = true)
                         if (e.result.done > 0) onOpenLocalFolder(e.folder)
                     }
                     is DriveEvent.Uploaded -> toast(
@@ -246,7 +247,7 @@ private fun Folder(state: DriveUiState, vm: DriveActions, selecting: Boolean) {
         Hero(FilesIcons.FolderOpen, stringResource(R.string.drive_empty_title), stringResource(if (state.canWriteHere) R.string.drive_empty_body else R.string.drive_shared_empty)) {}
         return
     }
-    LazyColumn(contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 120.dp)) {
+    LazyColumn(contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 120.dp)) {
         items(state.items, key = { it.id }) { i ->
             FileRow(
                 item = FileItem("drive:${i.id}", i.localName, i.isFolder, i.sizeBytes, i.modifiedMillis),
@@ -254,6 +255,7 @@ private fun Folder(state: DriveUiState, vm: DriveActions, selecting: Boolean) {
                 selected = i.id in state.selection,
                 onLongClick = { vm.toggle(i) },
                 onMoreClick = if (selecting) null else ({ vm.show(DriveOverlay.Options(i)) }),
+                sizeText = i.googleTypeLabel,
             )
         }
     }
@@ -380,6 +382,9 @@ internal fun errorRes(e: DriveException): Int = when (e) {
     is DriveException.NotConfigured -> R.string.drive_not_configured
     is DriveException.Misconfigured -> R.string.drive_misconfigured
     is DriveException.Cancelled -> R.string.drive_consent_declined
+    is DriveException.DownloadBlocked -> R.string.drive_err_download_blocked
+    is DriveException.CantDownload -> R.string.drive_unsupported_google
+    is DriveException.AbuseFlagged -> R.string.drive_err_generic
     is DriveException.Offline -> R.string.drive_offline_body
     is DriveException.QuotaExceeded -> R.string.drive_err_quota
     is DriveException.PermissionDenied -> R.string.drive_err_permission

@@ -170,7 +170,7 @@ internal fun StorageScreen(
                             }
                         }
                     }
-                    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         com.cyberav3s.core.designsystem.component.ChipTile(FilesIcons.Cleaning, stringResource(R.string.storage_clean_title), onFreeUpSpace, Modifier.weight(1f))
                         com.cyberav3s.core.designsystem.component.ChipTile(FilesIcons.Delete, stringResource(R.string.storage_trash), onOpenTrash, Modifier.weight(1f))
                     }

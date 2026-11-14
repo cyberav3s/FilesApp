@@ -37,7 +37,11 @@ class DriveRepository @Inject constructor(
         if (out.exists() && item.modifiedMillis > 0 && out.lastModified() == item.modifiedMillis && (item.export != null || out.length() == item.sizeBytes)) return@io out
         val tmp = File(dir, ".partial")
         val ctx = coroutineContext
-        tmp.outputStream().use { o -> api.download(item, o, { onProgress(DriveProgress(0, 1, item.name, it, item.sizeBytes)) }, { ctx.ensureActive() }) }
+        try {
+            tmp.outputStream().use { o -> api.download(item, o, { onProgress(DriveProgress(0, 1, item.name, it, item.sizeBytes)) }, { ctx.ensureActive() }) }
+        } catch (e: Exception) {
+            tmp.delete(); throw e
+        }
         out.delete(); tmp.renameTo(out)
         if (item.modifiedMillis > 0) out.setLastModified(item.modifiedMillis)
         out
@@ -51,26 +55,30 @@ class DriveRepository @Inject constructor(
             coroutineContext.ensureActive()
             when {
                 i.isFolder -> { val d = unique(into, safeName(i.name)).apply { mkdirs() }; api.list(i.id).forEach { expand(it, d) } }
-                i.isUnsupportedGoogleType -> Unit
-                else -> plan += i to unique(into, safeName(i.localName))
+                else -> plan += i to File(into, safeName(i.localName))
             }
         }
         items.forEach { expand(it, root) }
         var ok = 0; var failed = 0; var first: DriveException? = null
+        val saved = ArrayList<String>()
         val ctx = coroutineContext
         plan.forEachIndexed { idx, (item, target) ->
+            val tmp = File(target.parentFile, ".${target.name}.part")
             try {
-                val tmp = File(target.parentFile, ".${target.name}.part")
                 tmp.outputStream().use { o -> api.download(item, o, { onProgress(DriveProgress(idx, plan.size, item.name, it, item.sizeBytes)) }, { ctx.ensureActive() }) }
-                tmp.renameTo(target)
-                if (item.modifiedMillis > 0) target.setLastModified(item.modifiedMillis)
+                val dest = unique(target.parentFile!!, target.name)
+                if (!tmp.renameTo(dest)) throw DriveException.Failed("Couldn't save ${dest.name}")
+                if (item.modifiedMillis > 0) dest.setLastModified(item.modifiedMillis)
+                saved += dest.absolutePath
                 ok++
             } catch (e: Exception) {
+                tmp.delete()
                 if (e is kotlinx.coroutines.CancellationException) throw e
+                android.util.Log.w("DriveRepository", "Download failed: ${item.name} (${item.mimeType})", e)
                 failed++; if (first == null) first = e.asDrive()
             }
         }
-        if (plan.isNotEmpty()) MediaScannerConnection.scanFile(context, plan.map { it.second.absolutePath }.toTypedArray(), null, null)
+        if (saved.isNotEmpty()) MediaScannerConnection.scanFile(context, saved.toTypedArray(), null, null)
         DriveTransferResult(ok, failed, first) to root
     }
 

@@ -53,6 +53,8 @@ fun FileRow(
     selected: Boolean = false,
     onLongClick: (() -> Unit)? = null,
     onMoreClick: (() -> Unit)? = null,
+    /** Replaces the size shown under the name (e.g. "Google Docs" for files that have no byte size). */
+    sizeText: String? = null,
 ) {
     val colors = FilesTheme.colors
     val standard = style == FileRowStyle.Standard
@@ -82,7 +84,7 @@ fun FileRow(
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                val first = if (item.isDirectory) item.childCount?.let { pluralStringResource(R.plurals.file_items_count, it, it) } else formatFileSize(item.sizeBytes)
+                val first = sizeText ?: if (item.isDirectory) item.childCount?.let { pluralStringResource(R.plurals.file_items_count, it, it) } else formatFileSize(item.sizeBytes)
                 if (first != null) {
                     Text(first, style = MaterialTheme.typography.bodySmall, color = colors.textTertiary)
                     Box(Modifier.width(1.dp).height(12.dp).alpha(0.5f).background(colors.textTertiary))

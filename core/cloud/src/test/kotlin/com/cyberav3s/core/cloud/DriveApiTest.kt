@@ -76,4 +76,34 @@ class DriveApiTest {
         val r = server.takeRequest()
         assertEquals("PATCH", r.method); assertEquals("""{"trashed":true}""", r.body.readUtf8())
     }
+
+    @Test fun shortcutsResolveToTheirTarget() = runBlocking {
+        server.enqueue(MockResponse().setBody("""{"files":[{"id":"s1","name":"Report link","mimeType":"application/vnd.google-apps.shortcut","shortcutDetails":{"targetId":"t9","targetMimeType":"application/pdf"}}]}"""))
+        server.enqueue(MockResponse().setBody("""{"id":"t9","name":"Report.pdf","mimeType":"application/pdf","size":"1234","resourceKey":"rk"}"""))
+        val item = api.list("root").single()
+        assertEquals("t9", item.id); assertEquals("Report link", item.name); assertEquals(1234L, item.sizeBytes); assertEquals("rk", item.resourceKey)
+        server.takeRequest()
+        assertTrue(server.takeRequest().path!!.startsWith("/drive/v3/files/t9"))
+    }
+
+    @Test fun downloadSendsResourceKeyAndAcknowledgesAbuse() = runBlocking {
+        server.enqueue(MockResponse().setResponseCode(403).setBody("""{"error":{"errors":[{"reason":"cannotDownloadAbusiveFile"}]}}"""))
+        server.enqueue(MockResponse().setBody("data"))
+        val out = ByteArrayOutputStream()
+        api.download(DriveItem("f1", "a.bin", "application/octet-stream", 4, 0, resourceKey = "k1"), out, {}, {})
+        val first = server.takeRequest()
+        assertEquals("f1/k1", first.getHeader("X-Goog-Drive-Resource-Keys"))
+        assertEquals("true", server.takeRequest().requestUrl!!.queryParameter("acknowledgeAbuse"))
+        assertEquals("data", out.toString())
+    }
+
+    @Test(expected = DriveException.DownloadBlocked::class)
+    fun blockedDownloadsAreReported() = runBlocking<Unit> {
+        api.download(DriveItem("f1", "a.pdf", "application/pdf", 4, 0, canDownload = false), ByteArrayOutputStream(), {}, {})
+    }
+
+    @Test(expected = DriveException.CantDownload::class)
+    fun formsCantBeDownloaded() = runBlocking<Unit> {
+        api.download(DriveItem("f2", "Survey", "application/vnd.google-apps.form", 0, 0), ByteArrayOutputStream(), {}, {})
+    }
 }
