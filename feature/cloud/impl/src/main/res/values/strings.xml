@@ -82,4 +82,6 @@
     <string name="drive_err_not_found">That file or folder no longer exists in Drive.</string>
     <string name="drive_err_rate">Google Drive is busy. Wait a moment and try again.</string>
     <string name="drive_err_generic">Something went wrong talking to Google Drive.</string>
+    <string name="drive_misconfigured">Google rejected this app’s sign-in setup. In Google Cloud Console, enable the Drive API and add an Android OAuth client for this app’s package name and signing SHA-1.</string>
+    <string name="drive_connected">Google Drive connected</string>
 </resources>

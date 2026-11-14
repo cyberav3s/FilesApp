@@ -3,7 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-android { namespace = "com.filesapp.feature.contacts.api" }
+android { namespace = "com.cyberav3s.feature.contacts.api" }
 
 dependencies {
     implementation(libs.kotlinx.serialization.json)

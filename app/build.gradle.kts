@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.filesapp.app"
+    namespace = "com.cyberav3s.app"
 
     defaultConfig {
         applicationId = "com.cyberav3s.files"

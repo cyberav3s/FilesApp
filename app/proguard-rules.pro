@@ -4,11 +4,11 @@
     public static int i(...);
 }
 
--keepclassmembers @kotlinx.serialization.Serializable class com.filesapp.** {
+-keepclassmembers @kotlinx.serialization.Serializable class com.cyberav3s.** {
     *** Companion;
     kotlinx.serialization.KSerializer serializer(...);
 }
--keepclasseswithmembers class com.filesapp.** {
+-keepclasseswithmembers class com.cyberav3s.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
 

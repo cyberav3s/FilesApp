@@ -3,7 +3,7 @@ plugins {
     alias(libs.plugins.files.android.screenshot)
 }
 
-android { namespace = "com.filesapp.feature.safe.impl" }
+android { namespace = "com.cyberav3s.feature.safe.impl" }
 
 dependencies {
     api(projects.feature.safe.api)

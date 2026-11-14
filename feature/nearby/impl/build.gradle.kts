@@ -3,7 +3,7 @@ plugins {
     alias(libs.plugins.files.android.screenshot)
 }
 
-android { namespace = "com.filesapp.feature.nearby.impl" }
+android { namespace = "com.cyberav3s.feature.nearby.impl" }
 
 dependencies {
     api(projects.feature.nearby.api)

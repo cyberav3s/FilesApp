@@ -177,4 +177,6 @@
         <item quantity="one">%d इमेज</item>
         <item quantity="other">%d इमेज</item>
     </plurals>
+    <string name="browser_restricted_obb_body">Android/obb में गेम और ऐप डाउनलोड रहते हैं। Android इसे सिर्फ़ उन ऐप्स को दिखाता है जिन्हें ऐप इंस्टॉल करने की अनुमति है। Files के लिए “इस स्रोत से अनुमति दें” चालू करें, फिर वापस आएं।</string>
+    <string name="browser_restricted_obb_allow">इंस्टॉल की अनुमति दें</string>
 </resources>

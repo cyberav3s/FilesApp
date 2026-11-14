@@ -3,7 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-android { namespace = "com.filesapp.feature.image.api" }
+android { namespace = "com.cyberav3s.feature.image.api" }
 
 dependencies {
     api(projects.core.model)

@@ -1,6 +1,6 @@
 plugins { alias(libs.plugins.files.android.feature) }
 
-android { namespace = "com.filesapp.feature.storage.impl" }
+android { namespace = "com.cyberav3s.feature.storage.impl" }
 
 dependencies {
     implementation(projects.core.network)

@@ -4,7 +4,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-android { namespace = "com.filesapp.core.security" }
+android { namespace = "com.cyberav3s.core.security" }
 
 dependencies {
     api(projects.core.model)

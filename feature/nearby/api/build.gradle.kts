@@ -3,7 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-android { namespace = "com.filesapp.feature.nearby.api" }
+android { namespace = "com.cyberav3s.feature.nearby.api" }
 
 dependencies {
     implementation(libs.kotlinx.serialization.json)

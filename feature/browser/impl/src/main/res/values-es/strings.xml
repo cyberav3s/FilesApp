@@ -187,4 +187,6 @@
         <item quantity="one">%d imagen</item>
         <item quantity="other">%d imágenes</item>
     </plurals>
+    <string name="browser_restricted_obb_body">Android/obb guarda descargas de juegos y apps. Android solo lo muestra a apps que pueden instalar apps. Activa «Permitir de esta fuente» para Files y vuelve.</string>
+    <string name="browser_restricted_obb_allow">Permitir instalar apps</string>
 </resources>

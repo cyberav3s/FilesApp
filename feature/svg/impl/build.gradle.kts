@@ -3,7 +3,7 @@ plugins {
     alias(libs.plugins.files.android.screenshot)
 }
 
-android { namespace = "com.filesapp.feature.svg.impl" }
+android { namespace = "com.cyberav3s.feature.svg.impl" }
 
 dependencies {
     api(projects.feature.svg.api)

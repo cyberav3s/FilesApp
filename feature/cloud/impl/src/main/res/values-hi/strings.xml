@@ -78,4 +78,6 @@
     <string name="drive_err_not_found">वह फ़ाइल या फ़ोल्डर अब Drive में मौजूद नहीं है।</string>
     <string name="drive_err_rate">Google Drive व्यस्त है। थोड़ा रुककर फिर कोशिश करें।</string>
     <string name="drive_err_generic">Google Drive से बात करने में कुछ गड़बड़ हो गई।</string>
+    <string name="drive_misconfigured">Google ने इस ऐप का साइन-इन सेटअप अस्वीकार कर दिया। Google Cloud Console में Drive API चालू करें और इस ऐप के पैकेज नाम और साइनिंग SHA-1 के लिए Android OAuth क्लाइंट जोड़ें।</string>
+    <string name="drive_connected">Google Drive कनेक्ट हो गया</string>
 </resources>

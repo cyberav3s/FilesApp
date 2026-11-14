@@ -3,7 +3,7 @@ plugins {
     alias(libs.plugins.files.android.screenshot)
 }
 
-android { namespace = "com.filesapp.feature.contacts.impl" }
+android { namespace = "com.cyberav3s.feature.contacts.impl" }
 
 dependencies {
     api(projects.feature.contacts.api)

@@ -78,4 +78,6 @@
     <string name="drive_err_not_found">Diese Datei bzw. dieser Ordner existiert in Drive nicht mehr.</string>
     <string name="drive_err_rate">Google Drive ist ausgelastet. Warte kurz und versuche es erneut.</string>
     <string name="drive_err_generic">Bei der Kommunikation mit Google Drive ist ein Fehler aufgetreten.</string>
+    <string name="drive_misconfigured">Google hat die Anmeldeeinrichtung dieser App abgelehnt. Aktiviere in der Google Cloud Console die Drive API und füge einen Android-OAuth-Client für den Paketnamen und den Signatur-SHA-1 dieser App hinzu.</string>
+    <string name="drive_connected">Google Drive verbunden</string>
 </resources>

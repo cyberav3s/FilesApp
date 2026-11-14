@@ -5,7 +5,7 @@
 
     <application>
         <service
-            android:name="com.filesapp.core.data.operation.FileOperationService"
+            android:name="com.cyberav3s.core.data.operation.FileOperationService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
     </application>

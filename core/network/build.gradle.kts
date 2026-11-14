@@ -4,7 +4,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-android { namespace = "com.filesapp.core.network" }
+android { namespace = "com.cyberav3s.core.network" }
 
 dependencies {
     api(projects.core.model)

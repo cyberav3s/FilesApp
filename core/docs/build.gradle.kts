@@ -1,6 +1,6 @@
 plugins { alias(libs.plugins.files.android.library) }
 
-android { namespace = "com.filesapp.core.docs" }
+android { namespace = "com.cyberav3s.core.docs" }
 
 dependencies {
     api(projects.core.model)

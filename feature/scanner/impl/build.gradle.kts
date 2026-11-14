@@ -3,7 +3,7 @@ plugins {
     alias(libs.plugins.files.android.screenshot)
 }
 
-android { namespace = "com.filesapp.feature.scanner.impl" }
+android { namespace = "com.cyberav3s.feature.scanner.impl" }
 
 dependencies {
     api(projects.feature.scanner.api)

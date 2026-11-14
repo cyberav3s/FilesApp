@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.filesapp.core.database"
+    namespace = "com.cyberav3s.core.database"
     sourceSets.getByName("androidTest").assets.srcDir("$projectDir/schemas")
 }
 

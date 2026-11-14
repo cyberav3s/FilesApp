@@ -1,6 +1,6 @@
 plugins { `kotlin-dsl` }
 
-group = "com.filesapp.buildlogic"
+group = "com.cyberav3s.buildlogic"
 
 java {
     sourceCompatibility = JavaVersion.VERSION_17

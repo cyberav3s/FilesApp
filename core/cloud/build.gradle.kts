@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.filesapp.core.cloud"
+    namespace = "com.cyberav3s.core.cloud"
     defaultConfig {
         resValue("string", "google_web_client_id", (findProperty("googleWebClientId") as String?) ?: "REPLACE_WITH_WEB_CLIENT_ID")
     }

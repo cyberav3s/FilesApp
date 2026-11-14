@@ -1,6 +1,6 @@
 plugins { alias(libs.plugins.files.android.feature) }
 
-android { namespace = "com.filesapp.feature.music.impl" }
+android { namespace = "com.cyberav3s.feature.music.impl" }
 
 dependencies {
     api(projects.feature.music.api)

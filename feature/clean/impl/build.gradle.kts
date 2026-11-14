@@ -1,6 +1,6 @@
 plugins { alias(libs.plugins.files.android.feature) }
 
-android { namespace = "com.filesapp.feature.clean.impl" }
+android { namespace = "com.cyberav3s.feature.clean.impl" }
 
 dependencies {
     api(projects.feature.clean.api)

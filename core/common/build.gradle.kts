@@ -3,4 +3,4 @@ plugins {
     alias(libs.plugins.files.hilt)
 }
 
-android { namespace = "com.filesapp.core.common" }
+android { namespace = "com.cyberav3s.core.common" }

@@ -3,7 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-android { namespace = "com.filesapp.feature.svg.api" }
+android { namespace = "com.cyberav3s.feature.svg.api" }
 
 dependencies {
     implementation(libs.kotlinx.serialization.json)

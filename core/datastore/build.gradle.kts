@@ -3,7 +3,7 @@ plugins {
     alias(libs.plugins.files.hilt)
 }
 
-android { namespace = "com.filesapp.core.datastore" }
+android { namespace = "com.cyberav3s.core.datastore" }
 
 dependencies {
     api(projects.core.model)

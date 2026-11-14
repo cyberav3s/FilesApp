@@ -84,4 +84,6 @@
     <string name="drive_err_not_found">Ce fichier ou dossier n’existe plus dans Drive.</string>
     <string name="drive_err_rate">Google Drive est occupé. Patientez un instant et réessayez.</string>
     <string name="drive_err_generic">Un problème est survenu lors de la communication avec Google Drive.</string>
+    <string name="drive_misconfigured">Google a refusé la configuration de connexion de cette app. Dans Google Cloud Console, activez l’API Drive et ajoutez un client OAuth Android avec le nom de package et le SHA-1 de signature de cette app.</string>
+    <string name="drive_connected">Google Drive connecté</string>
 </resources>

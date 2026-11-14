@@ -3,7 +3,7 @@ plugins {
     alias(libs.plugins.files.hilt)
 }
 
-android { namespace = "com.filesapp.core.data" }
+android { namespace = "com.cyberav3s.core.data" }
 
 dependencies {
     api(projects.core.model)
