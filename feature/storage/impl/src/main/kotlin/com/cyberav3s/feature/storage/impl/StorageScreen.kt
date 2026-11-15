@@ -302,7 +302,7 @@ internal fun OtherStorageScreen(
 private fun StorageCard(icon: Int, title: String, subtitle: String, onClick: (() -> Unit)?, trailing: Int = FilesIcons.ChevronRight, logo: Int? = null) {
     val colors = FilesTheme.colors
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 64.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp)).background(colors.surface)
+        Modifier.fillMaxWidth().heightIn(min = 64.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp)).background(colors.tile)
             .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
             .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically,

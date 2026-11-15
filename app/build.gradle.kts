@@ -12,7 +12,7 @@ android {
     defaultConfig {
         applicationId = "com.cyberav3s.files"
         versionCode = (findProperty("versionCode") as String?)?.toInt() ?: 1
-        versionName = (findProperty("versionName") as String?) ?: "0.5.0"
+        versionName = (findProperty("versionName") as String?) ?: "0.1.0"
     }
 
     buildFeatures.buildConfig = true

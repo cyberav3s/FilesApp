@@ -47,3 +47,8 @@
 
 -if class androidx.credentials.CredentialManager
 -keep class androidx.credentials.playservices.** { *; }
+-keep enum com.cyberav3s.** {
+    <fields>;
+    public static **[] values();
+    public static ** valueOf(java.lang.String);
+}
