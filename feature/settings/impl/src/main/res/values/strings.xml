@@ -83,4 +83,7 @@
     <string name="settings_cloud_soon_title">%1$s isn’t available yet</string>
     <string name="settings_cloud_soon_body">Files can connect to Google Drive today. %1$s support is planned for a later update.</string>
     <string name="settings_ok">OK</string>
+    <string name="settings_donate">Support Files</string>
+    <string name="settings_donate_sub">Files is free and has no ads. A donation helps keep it that way.</string>
+    <string name="settings_donate_soon">Donations open soon. Thank you!</string>
 </resources>

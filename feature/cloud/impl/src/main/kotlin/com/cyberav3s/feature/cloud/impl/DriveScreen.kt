@@ -1,5 +1,6 @@
 package com.cyberav3s.feature.cloud.impl
 
+import coil3.network.httpHeaders
 import com.cyberav3s.core.designsystem.component.FilesLoadingState
 import android.app.Activity
 import android.content.Context
@@ -62,7 +63,7 @@ import com.cyberav3s.core.designsystem.component.DialogButtonStyle
 import com.cyberav3s.core.designsystem.component.FilesActionBar
 import com.cyberav3s.core.designsystem.component.FilesBottomSheet
 import com.cyberav3s.core.designsystem.component.FilesDialog
-import com.cyberav3s.core.designsystem.component.FilesFab
+import com.cyberav3s.core.designsystem.component.bottomAction
 import com.cyberav3s.core.designsystem.component.FilesHero
 import com.cyberav3s.core.designsystem.component.FilesIconButton
 import com.cyberav3s.core.designsystem.component.FilesPrimaryButton
@@ -172,11 +173,7 @@ internal fun DriveScreen(state: DriveUiState, vm: DriveActions, onBack: () -> Un
                     }
                 },
             )
-            state.clip != null && state.canWriteHere && state.status == DriveStatus.Content -> PasteBar(state, vm, bottom.padding(start = 20.dp, end = 20.dp, bottom = 32.dp))
-            state.canWriteHere && state.status == DriveStatus.Content -> FilesFab(
-                FilesIcons.FolderNew, stringResource(R.string.drive_new_folder), { vm.show(DriveOverlay.NewFolder) },
-                Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(end = 20.dp, bottom = 24.dp),
-            )
+            state.clip != null && state.canWriteHere && state.status == DriveStatus.Content -> PasteBar(state, vm, bottom.padding(start = 20.dp, end = 20.dp, bottom = 32.dp).bottomAction())
         }
         Overlays(state, vm)
     }
@@ -247,8 +244,22 @@ private fun Folder(state: DriveUiState, vm: DriveActions, selecting: Boolean) {
         Hero(FilesIcons.FolderOpen, stringResource(R.string.drive_empty_title), stringResource(if (state.canWriteHere) R.string.drive_empty_body else R.string.drive_shared_empty)) {}
         return
     }
+    val ctx = coil3.compose.LocalPlatformContext.current
     LazyColumn(contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 120.dp)) {
         items(state.items, key = { it.id }) { i ->
+            val thumb = i.thumbnailUrl?.takeIf { !i.isFolder }?.let { url ->
+                remember(url, state.thumbToken) {
+                    coil3.request.ImageRequest.Builder(ctx).data(url)
+                        .apply {
+                            state.thumbToken?.let { t ->
+                                httpHeaders(coil3.network.NetworkHeaders.Builder().set("Authorization", "Bearer $t").build())
+                            }
+                        }
+                        .memoryCacheKey("drive-thumb:${i.id}:${i.modifiedMillis}")
+                        .diskCacheKey("drive-thumb:${i.id}:${i.modifiedMillis}")
+                        .build()
+                }
+            }
             FileRow(
                 item = FileItem("drive:${i.id}", i.localName, i.isFolder, i.sizeBytes, i.modifiedMillis),
                 onClick = { vm.click(i) },
@@ -256,6 +267,7 @@ private fun Folder(state: DriveUiState, vm: DriveActions, selecting: Boolean) {
                 onLongClick = { vm.toggle(i) },
                 onMoreClick = if (selecting) null else ({ vm.show(DriveOverlay.Options(i)) }),
                 sizeText = i.googleTypeLabel,
+                thumbnail = thumb,
             )
         }
     }
@@ -314,7 +326,7 @@ private fun Overlays(state: DriveUiState, vm: DriveActions) {
             }
             if (i.export != null) Text(stringResource(R.string.drive_export_note, i.export!!.extension.uppercase()), Modifier.padding(vertical = 12.dp), style = MaterialTheme.typography.labelMedium, color = FilesTheme.colors.textTertiary)
         }
-        DriveOverlay.NewFolder -> NameDialog(stringResource(R.string.drive_new_folder), "", stringResource(R.string.drive_create), vm::newFolder, dismiss)
+        DriveOverlay.NewFolder -> NameDialog(stringResource(R.string.drive_new_folder), "", stringResource(R.string.drive_create), vm::newFolder, dismiss, stringResource(R.string.drive_folder_hint))
         is DriveOverlay.Rename -> NameDialog(stringResource(R.string.drive_rename), ov.item.name, stringResource(R.string.drive_rename), { vm.rename(ov.item, it) }, dismiss)
         is DriveOverlay.ConfirmDelete -> FilesDialog(
             onDismissRequest = dismiss,
@@ -363,13 +375,13 @@ private fun Overlays(state: DriveUiState, vm: DriveActions) {
 }
 
 @Composable
-private fun NameDialog(title: String, initial: String, confirm: String, onConfirm: (String) -> Unit, onDismiss: () -> Unit) {
+private fun NameDialog(title: String, initial: String, confirm: String, onConfirm: (String) -> Unit, onDismiss: () -> Unit, placeholder: String? = null) {
     var tfv by remember { mutableStateOf(TextFieldValue(initial, TextRange(0, initial.substringBeforeLast('.').ifEmpty { initial }.length))) }
     val valid = tfv.text.isNotBlank()
     FilesDialog(
         onDismissRequest = onDismiss,
         title = title,
-        content = { FilesTextField(tfv, { tfv = it }, onDone = { if (valid) onConfirm(tfv.text.trim()) }) },
+        content = { FilesTextField(tfv, { tfv = it }, onDone = { if (valid) onConfirm(tfv.text.trim()) }, placeholder = placeholder) },
         actions = {
             DialogButton(stringResource(R.string.drive_cancel), onDismiss)
             DialogButton(confirm, { if (valid) onConfirm(tfv.text.trim()) }, style = DialogButtonStyle.Primary)

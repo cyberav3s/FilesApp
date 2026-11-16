@@ -71,6 +71,8 @@ data class DriveUiState(
     val job: DriveJob? = null,
     val clip: FileClip? = null,
     val connecting: Boolean = false,
+    /** Access token for loading Drive's thumbnail links, which need an authorised request for private files. */
+    val thumbToken: String? = null,
 ) {
     val isAccountPage: Boolean get() = folderId == null
     val canWriteHere: Boolean get() = folderId != null && folderId != DriveRoots.SHARED_WITH_ME
@@ -117,7 +119,8 @@ class DriveViewModel @Inject constructor(
                     _state.update { it.copy(status = DriveStatus.Content, quota = q) }
                 } else {
                     val list = drive.list(s.folderId!!)
-                    _state.update { it.copy(status = DriveStatus.Content, items = list, selection = it.selection.intersect(list.map { i -> i.id }.toSet())) }
+                    val token = if (list.any { it.thumbnailUrl != null }) runCatching { auth.token() }.getOrNull() else null
+                    _state.update { it.copy(status = DriveStatus.Content, items = list, thumbToken = token ?: it.thumbToken, selection = it.selection.intersect(list.map { i -> i.id }.toSet())) }
                 }
             } catch (e: DriveException) { handle(e, asScreen = true) }
         }

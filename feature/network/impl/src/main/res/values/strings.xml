@@ -109,4 +109,5 @@
     <string name="net_anonymous">Anonymous login</string>
     <string name="net_test_and_save">Test &amp; save</string>
     <string name="net_save_anyway">Save anyway</string>
+    <string name="net_folder_hint">Folder name</string>
 </resources>

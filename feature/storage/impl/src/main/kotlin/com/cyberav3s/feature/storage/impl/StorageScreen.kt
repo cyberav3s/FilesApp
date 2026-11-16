@@ -143,8 +143,8 @@ internal fun StorageScreen(
                 }
                 is StorageUiState.Content -> Column(
                     Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)
-                        .padding(top = 8.dp, bottom = 112.dp + com.cyberav3s.core.ui.LocalBottomOverlayPadding.current)
-                        .navigationBarsPadding(),
+                        .navigationBarsPadding()
+                        .padding(top = 8.dp, bottom = com.cyberav3s.core.ui.TabBottomGap + com.cyberav3s.core.ui.LocalBottomOverlayPadding.current),
                     verticalArrangement = Arrangement.spacedBy(20.dp),
                 ) {
                     val low = state.breakdown.isLow
@@ -170,13 +170,30 @@ internal fun StorageScreen(
                             }
                         }
                     }
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        com.cyberav3s.core.designsystem.component.ChipTile(FilesIcons.Cleaning, stringResource(R.string.storage_clean_title), onFreeUpSpace, Modifier.weight(1f))
-                        com.cyberav3s.core.designsystem.component.ChipTile(FilesIcons.Delete, stringResource(R.string.storage_trash), onOpenTrash, Modifier.weight(1f))
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        ActionCard(FilesIcons.Cleaning, colors.brand, stringResource(R.string.storage_clean_title), stringResource(R.string.storage_clean_body), onFreeUpSpace)
+                        ActionCard(FilesIcons.Delete, colors.danger, stringResource(R.string.storage_trash), stringResource(R.string.storage_trash_body), onOpenTrash)
                     }
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun ActionCard(icon: Int, tint: Color, title: String, body: String, onClick: () -> Unit) {
+    val colors = FilesTheme.colors
+    Row(
+        Modifier.fillMaxWidth().clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp)).background(colors.chip)
+            .clickable(role = Role.Button, onClick = onClick).padding(16.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically,
+    ) {
+        com.cyberav3s.core.designsystem.component.FileTile(icon, size = 44.dp, tint = tint)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(title, style = MaterialTheme.typography.bodyLarge, color = colors.textPrimary)
+            Text(body, style = MaterialTheme.typography.bodySmall, color = colors.textTertiary)
+        }
+        FilesIcon(FilesIcons.ChevronRight, null, Modifier.size(20.dp), tint = colors.textTertiary)
     }
 }
 
@@ -198,7 +215,7 @@ private fun StorageSkeleton() {
                 }
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) { repeat(2) { SkeletonBlock(Modifier.weight(1f).height(48.dp), cornerRadius = 8.dp) } }
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { repeat(2) { SkeletonBlock(Modifier.fillMaxWidth().height(76.dp), cornerRadius = 12.dp) } }
     }
 }
 

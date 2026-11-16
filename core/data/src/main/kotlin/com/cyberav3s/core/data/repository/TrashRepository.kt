@@ -65,6 +65,7 @@ internal class DefaultTrashRepository @Inject constructor(
             starred.delete(p)
         }
         com.cyberav3s.core.data.operation.LocalChanges.parentsOf(paths)
+        com.cyberav3s.core.common.FileRemovals.notify(paths.filterNot { java.io.File(it).exists() })
         ids
     }
 

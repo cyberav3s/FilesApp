@@ -105,4 +105,5 @@
     <string name="net_anonymous">Anonyme Anmeldung</string>
     <string name="net_test_and_save">Testen und speichern</string>
     <string name="net_save_anyway">Trotzdem speichern</string>
+    <string name="net_folder_hint">Ordnername</string>
 </resources>

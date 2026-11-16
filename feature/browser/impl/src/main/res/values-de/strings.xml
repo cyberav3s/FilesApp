@@ -179,4 +179,9 @@
     </plurals>
     <string name="browser_restricted_obb_body">Android/obb enthält Spiel- und App-Downloads. Android zeigt den Ordner nur Apps, die Apps installieren dürfen. Aktiviere „Dieser Quelle vertrauen“ für Files und kehre dann zurück.</string>
     <string name="browser_restricted_obb_allow">Installationszugriff erlauben</string>
+    <plurals name="browser_folder_count">
+        <item quantity="one">%d Ordner</item>
+        <item quantity="other">%d Ordner</item>
+    </plurals>
+    <string name="new_folder_hint">Ordnername</string>
 </resources>

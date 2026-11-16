@@ -90,4 +90,5 @@
     <string name="drive_renamed">Renommé en « %1$s »</string>
     <string name="drive_trashed">Placé dans la corbeille de Drive</string>
     <string name="drive_err_download_blocked">Le propriétaire a désactivé le téléchargement de ce fichier.</string>
+    <string name="drive_folder_hint">Nom du dossier</string>
 </resources>

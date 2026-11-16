@@ -189,4 +189,9 @@
     </plurals>
     <string name="browser_restricted_obb_body">Android/obb contient les téléchargements de jeux et d’apps. Android ne l’affiche qu’aux apps autorisées à installer des apps. Activez « Autoriser cette source » pour Files, puis revenez.</string>
     <string name="browser_restricted_obb_allow">Autoriser l’installation</string>
+    <plurals name="browser_folder_count">
+        <item quantity="one">%d dossier</item>
+        <item quantity="other">%d dossiers</item>
+    </plurals>
+    <string name="new_folder_hint">Nom du dossier</string>
 </resources>

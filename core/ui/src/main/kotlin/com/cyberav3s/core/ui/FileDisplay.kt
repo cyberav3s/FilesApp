@@ -13,3 +13,6 @@ fun FileItem.displayName(display: FileDisplay): String =
     else name.lastIndexOf('.').let { dot -> if (dot > 0) name.substring(0, dot) else name }
 
 val LocalBottomOverlayPadding = androidx.compose.runtime.compositionLocalOf { 0.dp }
+
+/** Space kept above the bottom navigation bar by the last item of a tab screen (Clean, Share), on top of the system bar inset. */
+val TabBottomGap = 96.dp

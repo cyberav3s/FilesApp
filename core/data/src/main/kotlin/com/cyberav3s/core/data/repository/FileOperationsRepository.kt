@@ -85,6 +85,7 @@ internal class DefaultFileOperationsRepository @Inject constructor(
             starred.delete(p)
         }
         com.cyberav3s.core.data.operation.LocalChanges.parentsOf(paths)
+        com.cyberav3s.core.common.FileRemovals.notify(paths)
         freed
     }
 

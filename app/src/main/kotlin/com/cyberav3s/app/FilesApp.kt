@@ -29,6 +29,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -144,7 +145,7 @@ internal enum class TopLevel(val route: Any, val routeClasses: List<kotlin.refle
     Nearby(NearbyRoute, listOf(NearbyRoute::class), FilesIcons.Nearby, R.string.tab_nearby),
 }
 
-private val MiniPlayerHeight = 50.dp
+private val MiniPlayerHeight = 64.dp
 
 private val AMBIGUOUS_TYPES = setOf("ts", "mts", "key", "m", "sub", "obj", "img", "raw", "ai", "db", "bin", "dat", "tmp", "bak", "dl", "download", "crdownload", "part")
 
@@ -255,6 +256,15 @@ fun FilesApp(startDestination: Any) {
     val hideMini = listOf(NowPlayingRoute::class, VideoRoute::class, ImageViewerRoute::class, ImageEditRoute::class, OnboardingRoute::class, CodeRoute::class, DocumentRoute::class, ArchiveRoute::class, SafeRoute::class, NearbySendRoute::class, NearbyTransferRoute::class)
         .any { destination?.hasRoute(it) == true }
     val showMini = !hideMini && music.hasMedia
+    // Screen bottom actions (selection pill, paste bar, FAB) sit above the mini player on non-tab screens.
+    val playerInset = if (showMini && selectedTab < 0) MiniPlayerHeight + 12.dp else 0.dp
+    androidx.compose.runtime.SideEffect { com.cyberav3s.core.designsystem.component.BottomOverlays.playerInset = playerInset }
+    val actionTop = com.cyberav3s.core.designsystem.component.BottomOverlays.actionTop
+    // Snackbars go above whatever is at the bottom: the screen's action if there is one, else the mini player / tab bar.
+    val snackPadding =
+        if (actionTop > 0.dp) Modifier.padding(bottom = actionTop + 12.dp)
+        else Modifier.navigationBarsPadding()
+            .padding(bottom = (if (selectedTab >= 0) com.cyberav3s.core.designsystem.component.BottomBarHeight + 12.dp else 16.dp) + (if (showMini) MiniPlayerHeight + 12.dp else 0.dp))
     val hazeState = remember { dev.chrisbanes.haze.HazeState() }
 
     val fullBleed = destination?.hasRoute(VideoRoute::class) == true || destination?.hasRoute(ImageViewerRoute::class) == true
@@ -268,6 +278,17 @@ fun FilesApp(startDestination: Any) {
             ),
     ) {
         val still = com.cyberav3s.core.ui.LocalFileDisplay.current.reduceMotion
+        val navMillis = if (still) 150 else 300
+        // While screens cross-fade, the outgoing screen is still on top and would take a quick tap
+        // (e.g. back from Images, then tap another category → an image opens). Swallow touches until it's done.
+        var navBusy by remember { mutableStateOf(false) }
+        val entryId = navController.currentBackStackEntryAsState().value?.id
+        androidx.compose.runtime.LaunchedEffect(entryId) {
+            if (entryId == null) return@LaunchedEffect
+            navBusy = true
+            kotlinx.coroutines.delay(navMillis + 60L)
+            navBusy = false
+        }
         androidx.compose.runtime.CompositionLocalProvider(
             com.cyberav3s.core.ui.LocalBottomOverlayPadding provides if (showMini) MiniPlayerHeight + 12.dp else 0.dp,
         ) {
@@ -275,8 +296,8 @@ fun FilesApp(startDestination: Any) {
             navController = navController,
             startDestination = startDestination,
             modifier = Modifier.fillMaxSize().hazeSource(state = hazeState),
-            enterTransition = { androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(if (still) 150 else 700)) },
-            exitTransition = { androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(if (still) 150 else 700)) },
+            enterTransition = { androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(navMillis)) },
+            exitTransition = { androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(navMillis)) },
         ) {
             onboardingScreen(onFinished = {
                 navController.navigate(HomeRoute) { popUpTo(OnboardingRoute) { inclusive = true } }
@@ -375,6 +396,15 @@ fun FilesApp(startDestination: Any) {
                 onOpenFolder = { path -> navController.popBackStack(); navController.navigateToFolder(path) },
             )
         }
+        if (navBusy) {
+            Box(
+                Modifier.fillMaxSize().pointerInput(Unit) {
+                    awaitPointerEventScope {
+                        while (true) awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial).changes.forEach { it.consume() }
+                    }
+                },
+            )
+        }
 
         }
         if (destination?.hasRoute(VideoRoute::class) != true) {
@@ -423,14 +453,10 @@ fun FilesApp(startDestination: Any) {
                 navController.navigateToPicker(if (kind == com.cyberav3s.core.model.OperationKind.Move) PickerKind.Move else PickerKind.Copy, sources)
             },
             onFreeUpSpace = { freeUpSpace() },
-            modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding()
-                .padding(bottom = (if (selectedTab >= 0) com.cyberav3s.core.designsystem.component.BottomBarHeight + 12.dp else 16.dp) + (if (showMini) MiniPlayerHeight + 12.dp else 0.dp)),
+            modifier = Modifier.align(Alignment.BottomCenter).then(snackPadding),
         )
 
-        com.cyberav3s.core.designsystem.component.FilesMessageHost(
-            Modifier.align(Alignment.BottomCenter).navigationBarsPadding().imePadding()
-                .padding(bottom = (if (selectedTab >= 0) com.cyberav3s.core.designsystem.component.BottomBarHeight + 12.dp else 16.dp) + (if (showMini) MiniPlayerHeight + 12.dp else 0.dp)),
-        )
+        com.cyberav3s.core.designsystem.component.FilesMessageHost(Modifier.align(Alignment.BottomCenter).then(snackPadding).imePadding())
 
         AnimatedVisibility(
             visible = selectedTab >= 0,

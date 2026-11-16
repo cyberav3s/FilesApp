@@ -83,4 +83,7 @@
     <string name="settings_cloud_soon_title">%1$s aún no está disponible</string>
     <string name="settings_cloud_soon_body">Files ya se puede conectar a Google Drive. La compatibilidad con %1$s llegará en una actualización futura.</string>
     <string name="settings_ok">Aceptar</string>
+    <string name="settings_donate">Apoyar Files</string>
+    <string name="settings_donate_sub">Files es gratis y sin anuncios. Una donación ayuda a que siga así.</string>
+    <string name="settings_donate_soon">Las donaciones llegarán pronto. ¡Gracias!</string>
 </resources>

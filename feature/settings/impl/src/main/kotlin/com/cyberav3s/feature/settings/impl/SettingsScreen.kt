@@ -139,9 +139,18 @@ internal fun SettingsMain(
             subtitle = stringResource(if (data.notificationsEnabled) R.string.settings_on else R.string.settings_off))
         SettingsRow(stringResource(R.string.settings_storage_permission), { onNavigate(StoragePermissionRoute) },
             subtitle = stringResource(if (state.hasStorageAccess) R.string.settings_all_files_allowed else R.string.settings_permission_denied))
+        SettingsRow(stringResource(R.string.settings_donate), {
+            val opened = DONATE_URL.isNotBlank() && runCatching {
+                context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(DONATE_URL)))
+            }.isSuccess
+            if (!opened) com.cyberav3s.core.designsystem.component.FilesMessages.show(context, R.string.settings_donate_soon)
+        }, subtitle = stringResource(R.string.settings_donate_sub))
         SettingsRow(stringResource(R.string.settings_about), null, subtitle = stringResource(R.string.settings_version, version), trailing = null)
     }
 }
+
+/** Where "Support Files" leads. Leave empty until the donation page exists; the row then says it's coming soon. */
+internal const val DONATE_URL = ""
 
 @Composable
 private fun DefaultSortDestination(onBack: () -> Unit, vm: SettingsViewModel = hiltViewModel()) {

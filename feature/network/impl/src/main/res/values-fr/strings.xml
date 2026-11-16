@@ -111,4 +111,5 @@
     <string name="net_anonymous">Connexion anonyme</string>
     <string name="net_test_and_save">Tester et enregistrer</string>
     <string name="net_save_anyway">Enregistrer quand même</string>
+    <string name="net_folder_hint">Nom du dossier</string>
 </resources>

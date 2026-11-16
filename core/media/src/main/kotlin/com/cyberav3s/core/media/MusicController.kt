@@ -79,6 +79,16 @@ class MusicController @Inject constructor(
         player.addListener(listener)
         if (player.audioSessionId != C.AUDIO_SESSION_ID_UNSET) effects.attach(player.audioSessionId)
         scope.launch { while (isActive) { if (player.isPlaying) _state.value = _state.value.copy(positionMs = player.currentPosition); delay(300) } }
+        // Deleting (or moving) the playing track closes the player; other deleted tracks just leave the queue.
+        scope.launch {
+            com.cyberav3s.core.common.FileRemovals.events.collect { removed ->
+                val current = player.currentMediaItem?.mediaId ?: return@collect
+                if (com.cyberav3s.core.common.FileRemovals.affects(current, removed)) { stop(); return@collect }
+                for (i in player.mediaItemCount - 1 downTo 0) {
+                    if (com.cyberav3s.core.common.FileRemovals.affects(player.getMediaItemAt(i).mediaId, removed)) player.removeMediaItem(i)
+                }
+            }
+        }
     }
 
     suspend fun playFolder(tracks: List<FileItem>, startIndex: Int, folder: String) {

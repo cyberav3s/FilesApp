@@ -198,4 +198,9 @@
     </plurals>
     <string name="browser_restricted_obb_body">Android/obb holds game and app downloads. Android only shows it to apps allowed to install apps. Turn on “Allow from this source” for Files, then come back.</string>
     <string name="browser_restricted_obb_allow">Allow install access</string>
+    <plurals name="browser_folder_count">
+        <item quantity="one">%d folder</item>
+        <item quantity="other">%d folders</item>
+    </plurals>
+    <string name="new_folder_hint">Folder name</string>
 </resources>

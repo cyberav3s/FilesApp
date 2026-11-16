@@ -105,4 +105,5 @@
     <string name="net_anonymous">अनाम लॉगिन</string>
     <string name="net_test_and_save">जांचें और सहेजें</string>
     <string name="net_save_anyway">फिर भी सहेजें</string>
+    <string name="net_folder_hint">फ़ोल्डर का नाम</string>
 </resources>

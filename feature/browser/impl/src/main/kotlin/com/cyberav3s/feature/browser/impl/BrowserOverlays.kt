@@ -69,6 +69,7 @@ internal fun BrowserOverlays(state: BrowserUiState.Content, onAction: (BrowserAc
         }
         is BrowserOverlay.NewFolder -> NameDialog(
             title = stringResource(R.string.new_folder_title), body = stringResource(R.string.new_folder_body), initial = "", suffix = null,
+            placeholder = stringResource(R.string.new_folder_hint),
             confirmText = stringResource(R.string.new_folder_confirm),
             error = if (ov.conflict) stringResource(R.string.new_folder_conflict) else null,
             onTextChange = { onAction(BrowserAction.CheckName(it)) },
@@ -197,6 +198,7 @@ internal fun NameDialog(
     onTextChange: (String) -> Unit,
     onConfirm: (String) -> Unit,
     onDismiss: () -> Unit,
+    placeholder: String? = null,
 ) {
     var value by remember { mutableStateOf(TextFieldValue(initial, TextRange(0, initial.length))) }
     val focus = remember { FocusRequester() }
@@ -207,7 +209,7 @@ internal fun NameDialog(
         content = {
             FilesTextField(
                 value = value, onValueChange = { value = it; onTextChange(it.text) }, suffix = suffix, error = error,
-                onDone = { if (valid) onConfirm(value.text.trim()) }, focusRequester = focus,
+                onDone = { if (valid) onConfirm(value.text.trim()) }, focusRequester = focus, placeholder = placeholder,
             )
         },
         actions = {

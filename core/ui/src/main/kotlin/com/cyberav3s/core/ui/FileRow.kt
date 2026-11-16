@@ -55,6 +55,8 @@ fun FileRow(
     onMoreClick: (() -> Unit)? = null,
     /** Replaces the size shown under the name (e.g. "Google Docs" for files that have no byte size). */
     sizeText: String? = null,
+    /** Thumbnail to show instead of the one derived from the file path (e.g. a remote URL or a prepared ImageRequest). */
+    thumbnail: Any? = null,
 ) {
     val colors = FilesTheme.colors
     val standard = style == FileRowStyle.Standard
@@ -74,7 +76,7 @@ fun FileRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        FileLeadingTile(item)
+        FileLeadingTile(item, thumbnail = thumbnail)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(item.displayName(LocalFileDisplay.current), Modifier.weight(1f, fill = false), style = MaterialTheme.typography.labelMedium, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)

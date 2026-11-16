@@ -11,4 +11,5 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.credentials)
     implementation(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
 }

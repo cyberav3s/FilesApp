@@ -84,4 +84,5 @@
     <string name="drive_renamed">नाम बदलकर “%1$s” किया गया</string>
     <string name="drive_trashed">Drive के ट्रैश में ले जाया गया</string>
     <string name="drive_err_download_blocked">मालिक ने इस फ़ाइल को डाउनलोड करना बंद कर दिया है।</string>
+    <string name="drive_folder_hint">फ़ोल्डर का नाम</string>
 </resources>

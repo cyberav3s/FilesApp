@@ -83,4 +83,7 @@
     <string name="settings_cloud_soon_title">%1$s ist noch nicht verfügbar</string>
     <string name="settings_cloud_soon_body">Files kann sich bereits mit Google Drive verbinden. Unterstützung für %1$s ist für ein späteres Update geplant.</string>
     <string name="settings_ok">OK</string>
+    <string name="settings_donate">Files unterstützen</string>
+    <string name="settings_donate_sub">Files ist kostenlos und werbefrei. Eine Spende hilft, dass es so bleibt.</string>
+    <string name="settings_donate_soon">Spenden sind bald möglich. Danke!</string>
 </resources>

@@ -47,7 +47,7 @@ import com.cyberav3s.core.designsystem.component.DialogButtonStyle
 import com.cyberav3s.core.designsystem.component.FilesActionBar
 import com.cyberav3s.core.designsystem.component.FilesBottomSheet
 import com.cyberav3s.core.designsystem.component.FilesDialog
-import com.cyberav3s.core.designsystem.component.FilesFab
+import com.cyberav3s.core.designsystem.component.bottomAction
 import com.cyberav3s.core.designsystem.component.FilesHero
 import com.cyberav3s.core.designsystem.component.FilesIconButton
 import com.cyberav3s.core.designsystem.component.FilesPrimaryButton
@@ -171,11 +171,7 @@ internal fun RemoteBrowserScreen(state: RemoteUiState, vm: RemoteActions, onBack
                     ActionBarItem(FilesIcons.Delete, stringResource(R.string.net_delete), { vm.show(RemoteOverlay.ConfirmDelete(state.selected)) }),
                 ),
             )
-            state.clip != null && state.status == RemoteStatus.Content -> RemotePasteBar(state, vm, bottom.padding(start = 20.dp, end = 20.dp, bottom = 32.dp))
-            state.status == RemoteStatus.Content -> FilesFab(
-                FilesIcons.FolderNew, stringResource(R.string.net_new_folder), { vm.show(RemoteOverlay.NewFolder) },
-                Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(end = 20.dp, bottom = 24.dp),
-            )
+            state.clip != null && state.status == RemoteStatus.Content -> RemotePasteBar(state, vm, bottom.padding(start = 20.dp, end = 20.dp, bottom = 32.dp).bottomAction())
         }
         Overlays(state, vm)
     }
@@ -237,7 +233,7 @@ private fun Overlays(state: RemoteUiState, vm: RemoteActions) {
                 )
             }
         }
-        RemoteOverlay.NewFolder -> NameDialog(stringResource(R.string.net_new_folder), "", stringResource(R.string.net_create), vm::newFolder, dismiss)
+        RemoteOverlay.NewFolder -> NameDialog(stringResource(R.string.net_new_folder), "", stringResource(R.string.net_create), vm::newFolder, dismiss, stringResource(R.string.net_folder_hint))
         is RemoteOverlay.Rename -> NameDialog(stringResource(R.string.net_rename), ov.entry.name, stringResource(R.string.net_rename), { vm.rename(ov.entry, it) }, dismiss)
         is RemoteOverlay.ConfirmDelete -> FilesDialog(
             onDismissRequest = dismiss,

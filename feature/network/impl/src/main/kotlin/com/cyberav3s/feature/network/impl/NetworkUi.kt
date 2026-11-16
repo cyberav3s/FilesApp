@@ -82,13 +82,13 @@ internal fun LabeledField(
 }
 
 @Composable
-internal fun NameDialog(title: String, initial: String, confirm: String, onConfirm: (String) -> Unit, onDismiss: () -> Unit) {
+internal fun NameDialog(title: String, initial: String, confirm: String, onConfirm: (String) -> Unit, onDismiss: () -> Unit, placeholder: String? = null) {
     var tfv by remember { mutableStateOf(TextFieldValue(initial, TextRange(0, initial.substringBeforeLast('.').ifEmpty { initial }.length))) }
     val valid = tfv.text.isNotBlank() && '/' !in tfv.text && tfv.text != "." && tfv.text != ".."
     FilesDialog(
         onDismissRequest = onDismiss,
         title = title,
-        content = { FilesTextField(tfv, { tfv = it }, onDone = { if (valid) onConfirm(tfv.text.trim()) }) },
+        content = { FilesTextField(tfv, { tfv = it }, onDone = { if (valid) onConfirm(tfv.text.trim()) }, placeholder = placeholder) },
         actions = {
             DialogButton(stringResource(R.string.net_cancel), onDismiss)
             DialogButton(confirm, { if (valid) onConfirm(tfv.text.trim()) }, style = DialogButtonStyle.Primary)

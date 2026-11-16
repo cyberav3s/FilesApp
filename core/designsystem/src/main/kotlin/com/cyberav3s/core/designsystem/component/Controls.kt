@@ -135,7 +135,7 @@ fun Breadcrumb(segments: List<String>, onSegmentClick: (index: Int) -> Unit, mod
 @Composable
 fun FilesFab(icon: Int, contentDescription: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Box(
-        modifier.size(56.dp).clip(RoundedCornerShape(16.dp)).background(FilesTheme.colors.brand).clickable(role = Role.Button, onClick = onClick),
+        modifier.bottomAction().size(56.dp).clip(RoundedCornerShape(16.dp)).background(FilesTheme.colors.brand).clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) { FilesIcon(icon, contentDescription, Modifier.size(24.dp), tint = FilesTheme.colors.onBrand) }
 }
@@ -171,7 +171,7 @@ data class ActionBarItem(val icon: Int, val label: String, val onClick: () -> Un
 fun FilesActionBar(items: List<ActionBarItem>, modifier: Modifier = Modifier) {
     val colors = FilesTheme.colors
     val shape = RoundedCornerShape(32.dp)
-    Row(modifier.clip(shape).background(colors.surface).border(BorderStroke(1.dp, colors.border), shape).padding(8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    Row(modifier.bottomAction().clip(shape).background(colors.surface).border(BorderStroke(1.dp, colors.border), shape).padding(8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         items.forEach { item ->
             Column(
                 Modifier.clip(RoundedCornerShape(24.dp)).alpha(if (item.enabled) 1f else 0.4f)
@@ -195,10 +195,15 @@ fun FilesTextField(
     onDone: () -> Unit = {},
     focusRequester: FocusRequester? = null,
     password: Boolean = false,
+    /** Shown in the empty field, e.g. "Folder name". */
+    placeholder: String? = null,
 ) {
     val colors = FilesTheme.colors
     val shape = RoundedCornerShape(12.dp)
     var reveal by remember { mutableStateOf(false) }
+    // The suffix (a file's extension) is drawn as part of the text, so it sits right after the name with no gap.
+    val suffixColor = colors.textSecondary
+    val suffixTransform = remember(suffix, suffixColor) { suffix?.let { SuffixTransformation(it, suffixColor) } }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(
             Modifier.fillMaxWidth().heightIn(min = 50.dp).clip(shape).background(colors.chip)
@@ -209,19 +214,45 @@ fun FilesTextField(
                 value = value, onValueChange = onValueChange, singleLine = true,
                 textStyle = MaterialTheme.typography.bodyLarge.copy(color = colors.textPrimary),
                 cursorBrush = SolidColor(colors.brand),
-                visualTransformation = if (password && !reveal) androidx.compose.ui.text.input.PasswordVisualTransformation() else androidx.compose.ui.text.input.VisualTransformation.None,
+                visualTransformation = when {
+                    password && !reveal -> androidx.compose.ui.text.input.PasswordVisualTransformation()
+                    suffixTransform != null && !password -> suffixTransform
+                    else -> androidx.compose.ui.text.input.VisualTransformation.None
+                },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done, keyboardType = if (password) androidx.compose.ui.text.input.KeyboardType.Password else androidx.compose.ui.text.input.KeyboardType.Text),
                 keyboardActions = KeyboardActions(onDone = { onDone() }),
-                modifier = Modifier.weight(1f, fill = suffix == null).widthIn48().let { if (focusRequester != null) it.focusRequester(focusRequester) else it },
+                decorationBox = { inner ->
+                    Box(contentAlignment = Alignment.CenterStart) {
+                        if (placeholder != null && value.text.isEmpty()) {
+                            Text(placeholder, style = MaterialTheme.typography.bodyLarge, color = colors.textTertiary, maxLines = 1)
+                        }
+                        inner()
+                    }
+                },
+                modifier = Modifier.weight(1f).let { if (focusRequester != null) it.focusRequester(focusRequester) else it },
             )
-            if (suffix != null) Text(suffix, style = MaterialTheme.typography.bodyLarge, color = colors.textSecondary)
             if (password) FilesIcon(FilesIcons.Visibility, null, Modifier.size(22.dp).clickable(role = Role.Button) { reveal = !reveal }, tint = colors.textSecondary)
         }
         if (error != null) Text(error, style = MaterialTheme.typography.labelMedium, color = colors.danger)
     }
 }
 
-private fun Modifier.widthIn48(): Modifier = this.then(Modifier.widthIn(min = 48.dp))
+/** Appends a non-editable suffix in a secondary colour; the cursor can't move into it. */
+private class SuffixTransformation(private val suffix: String, private val color: Color) : androidx.compose.ui.text.input.VisualTransformation {
+    override fun filter(text: androidx.compose.ui.text.AnnotatedString): androidx.compose.ui.text.input.TransformedText {
+        val out = androidx.compose.ui.text.buildAnnotatedString {
+            append(text)
+            pushStyle(androidx.compose.ui.text.SpanStyle(color = color))
+            append(suffix)
+            pop()
+        }
+        val length = text.length
+        return androidx.compose.ui.text.input.TransformedText(out, object : androidx.compose.ui.text.input.OffsetMapping {
+            override fun originalToTransformed(offset: Int) = offset
+            override fun transformedToOriginal(offset: Int) = offset.coerceAtMost(length)
+        })
+    }
+}
 
 @Composable
 fun SettingsRow(

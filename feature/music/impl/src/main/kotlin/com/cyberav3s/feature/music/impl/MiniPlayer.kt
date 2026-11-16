@@ -109,16 +109,16 @@ fun MiniPlayerHost(onOpen: () -> Unit, modifier: Modifier = Modifier, vm: MiniPl
             .clickable(role = Role.Button, onClickLabel = stringResource(R.string.mini_open)) { MiniPlayerAnchor.markOpen(); onOpen() },
     ) {
         Row(
-            Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(start = 6.dp, end = 2.dp, top = 6.dp, bottom = 6.dp),
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
+            Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(start = 8.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            FileTile(FilesIcons.Music, size = 38.dp, iconSize = 18.dp, tint = com.cyberav3s.core.ui.kindTint(com.cyberav3s.core.model.FileKind.Audio))
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+            FileTile(FilesIcons.Music, size = 46.dp, iconSize = 22.dp, tint = com.cyberav3s.core.ui.kindTint(com.cyberav3s.core.model.FileKind.Audio))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(state.title, style = MaterialTheme.typography.labelMedium, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(state.artist ?: stringResource(R.string.np_unknown_artist), style = MaterialTheme.typography.bodySmall, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            FilesIconButton(if (state.isPlaying) FilesIcons.Pause else FilesIcons.Play, stringResource(if (state.isPlaying) R.string.np_pause else R.string.np_play), vm::togglePlay, modifier = Modifier.size(36.dp))
-            FilesIconButton(FilesIcons.Next, stringResource(R.string.np_next), vm::next, modifier = Modifier.size(36.dp))
+            FilesIconButton(if (state.isPlaying) FilesIcons.Pause else FilesIcons.Play, stringResource(if (state.isPlaying) R.string.np_pause else R.string.np_play), vm::togglePlay, modifier = Modifier.size(42.dp))
+            FilesIconButton(FilesIcons.Next, stringResource(R.string.np_next), vm::next, modifier = Modifier.size(42.dp))
         }
         Box(Modifier.align(Alignment.BottomStart).fillMaxWidth(progress).height(2.dp).background(colors.brand))
     }

@@ -88,4 +88,5 @@
     <string name="drive_renamed">Renamed to “%1$s”</string>
     <string name="drive_trashed">Moved to Drive trash</string>
     <string name="drive_err_download_blocked">The owner turned off downloading for this file.</string>
+    <string name="drive_folder_hint">Folder name</string>
 </resources>

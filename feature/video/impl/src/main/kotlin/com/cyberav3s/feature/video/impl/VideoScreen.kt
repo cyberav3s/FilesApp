@@ -86,6 +86,7 @@ internal fun VideoDestination(onBack: () -> Unit, vm: VideoViewModel = hiltViewM
     val activity = context.findActivity()
     val view = LocalView.current
     val state by vm.state.collectAsStateWithLifecycle()
+    androidx.compose.runtime.LaunchedEffect(state.closed) { if (state.closed) onBack() }
     val preview by vm.previewFrame.collectAsStateWithLifecycle()
     val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
     val pipMode = false

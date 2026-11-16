@@ -50,7 +50,7 @@ import com.cyberav3s.core.designsystem.component.ActionBarItem
 import com.cyberav3s.core.designsystem.component.Breadcrumb
 import com.cyberav3s.core.designsystem.component.ControlChip
 import com.cyberav3s.core.designsystem.component.FilesActionBar
-import com.cyberav3s.core.designsystem.component.FilesFab
+import com.cyberav3s.core.designsystem.component.bottomAction
 import com.cyberav3s.core.designsystem.component.FilesHero
 import com.cyberav3s.core.designsystem.component.FilesIconButton
 import com.cyberav3s.core.designsystem.component.FilesTopBar
@@ -98,11 +98,10 @@ internal fun BrowserScreen(
             if (selecting) {
                 SelectionActionBar(content, onAction, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 24.dp))
             } else if (content.isDirectory && content.clip != null) {
-                PasteBar(content.clip, content.canPaste, onAction, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(start = 20.dp, end = 20.dp, bottom = 32.dp))
-            } else if (content.isDirectory) {
-                FilesFab(
-                    FilesIcons.FolderNew, stringResource(R.string.browser_new_folder), { onAction(BrowserAction.NewFolder) },
-                    Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(end = 20.dp, bottom = 24.dp),
+                PasteBar(
+                    content.clip, content.canPaste, onAction,
+                    Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(start = 20.dp, end = 20.dp, bottom = 32.dp)
+                        .bottomAction(),
                 )
             }
             BrowserOverlays(content, onAction)
@@ -146,6 +145,9 @@ private fun OverflowMenu(state: BrowserUiState.Content, onAction: (BrowserAction
     Box {
         FilesIconButton(FilesIcons.More, stringResource(R.string.browser_more), { expanded = true })
         com.cyberav3s.core.designsystem.component.FilesMenu(expanded, { expanded = false }) {
+            if (state.isDirectory) {
+                com.cyberav3s.core.designsystem.component.FilesMenuItem(stringResource(R.string.browser_new_folder), { expanded = false; onAction(BrowserAction.NewFolder) }, icon = FilesIcons.FolderNew)
+            }
             com.cyberav3s.core.designsystem.component.FilesMenuItem(stringResource(R.string.browser_sort_view), { expanded = false; onAction(BrowserAction.OpenSortView) }, icon = FilesIcons.Sort)
             com.cyberav3s.core.designsystem.component.FilesMenuItem(stringResource(R.string.browser_select_all), { expanded = false; onAction(BrowserAction.ToggleSelectAll) }, icon = FilesIcons.Check)
             if (state.isDirectory) {
@@ -204,7 +206,10 @@ private fun BrowserContent(
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
                 )
             }
-            Row(Modifier.padding(horizontal = 20.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+            ) {
                 ControlChip(FilesIcons.Sort, stringResource(sortLabel(state.sort.field)), { onAction(BrowserAction.OpenSortView) })
                 val grid = state.viewMode == ViewMode.Grid
                 ControlChip(
@@ -212,6 +217,14 @@ private fun BrowserContent(
                     stringResource(if (grid) R.string.browser_view_grid else R.string.browser_view_list),
                     { onAction(BrowserAction.SetViewMode(if (grid) ViewMode.List else ViewMode.Grid)) },
                 )
+                if (state.title is BrowserTitle.Category && shownAll.isNotEmpty()) {
+                    androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
+                    val count = when {
+                        byFolder && imagesCategory && !inFolder -> pluralStringResource(R.plurals.browser_folder_count, folders.size, folders.size)
+                        else -> pluralStringResource(com.cyberav3s.core.ui.R.plurals.file_items_count, shown.size, shown.size)
+                    }
+                    Text(count, style = MaterialTheme.typography.bodySmall, color = com.cyberav3s.core.designsystem.theme.FilesTheme.colors.textTertiary, maxLines = 1)
+                }
             }
         }
         if (shown.isEmpty()) {
@@ -223,7 +236,7 @@ private fun BrowserContent(
             }
             return@Column
         }
-        val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 104.dp // clears FAB / action bar
+        val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 104.dp + com.cyberav3s.core.designsystem.component.BottomOverlays.playerInset // clears action bar + mini player
         val pad = PaddingValues(start = if (state.viewMode == ViewMode.Grid) 20.dp else 12.dp, end = if (state.viewMode == ViewMode.Grid) 20.dp else 12.dp, top = 4.dp, bottom = bottom)
         if (byFolder && imagesCategory && !inFolder) {
             ImageFolders(folders, state.viewMode == ViewMode.Grid, pad) { f -> openFolder = f.path }
@@ -279,7 +292,7 @@ private fun ImageFolders(folders: List<ImageFolder>, grid: Boolean, pad: Padding
                         com.cyberav3s.core.ui.FileThumbnail(f.cover, Modifier.fillMaxSize())
                     }
                     Text(f.name, style = MaterialTheme.typography.labelMedium, color = colors.textPrimary, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-                    Text(pluralStringResource(R.plurals.browser_folder_images, f.count, f.count), style = MaterialTheme.typography.bodySmall, color = colors.textTertiary)
+                    Text(pluralStringResource(R.plurals.browser_folder_images, f.count, f.count), style = MaterialTheme.typography.bodySmall, color = colors.textTertiary, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                 }
             }
         }
@@ -293,7 +306,7 @@ private fun ImageFolders(folders: List<ImageFolder>, grid: Boolean, pad: Padding
                     com.cyberav3s.core.ui.FileLeadingTile(f.cover)
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(f.name, style = MaterialTheme.typography.labelMedium, color = colors.textPrimary, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-                        Text(pluralStringResource(R.plurals.browser_folder_images, f.count, f.count), style = MaterialTheme.typography.bodySmall, color = colors.textTertiary)
+                        Text(pluralStringResource(R.plurals.browser_folder_images, f.count, f.count), style = MaterialTheme.typography.bodySmall, color = colors.textTertiary, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                     }
                     com.cyberav3s.core.designsystem.icon.FilesIcon(FilesIcons.ChevronRight, null, Modifier.size(20.dp), tint = colors.textTertiary)
                 }

@@ -41,6 +41,13 @@ class FileOperationManager @Inject internal constructor(
     private val _state = MutableStateFlow<OperationState?>(null)
     val state: StateFlow<OperationState?> = _state.asStateFlow()
 
+    /**
+     * Every finished operation (Done, Cancelled or Failed), delivered once. [state] can't be relied on for this:
+     * the operation host acknowledges a finished state right away, so a slower collector may only ever see null.
+     */
+    private val _finished = kotlinx.coroutines.flow.MutableSharedFlow<OperationState>(extraBufferCapacity = 8)
+    val finished: kotlinx.coroutines.flow.SharedFlow<OperationState> = _finished
+
     fun start(op: FileOperation): Boolean {
         if (job?.isActive == true) return false
         applyToAll = null
@@ -62,12 +69,16 @@ class FileOperationManager @Inject internal constructor(
                     }
                 }, onConflict = ::askConflict, onProblem = ::askProblem)
                 _state.update { it?.copy(phase = OperationPhase.Done, bytesDone = it.bytesTotal, resultPath = result.resultPath, resultCount = result.count, skippedUnsafe = result.unsafe, skippedDamaged = result.damaged) }
+                _state.value?.let { _finished.tryEmit(it) }
                 LocalChanges.scan(context, movedFiles + LocalChanges.filesUnder(result.targets + listOfNotNull(result.resultPath.takeIf { op is FileOperation.Extract })))
+                if (op is FileOperation.Move) com.cyberav3s.core.common.FileRemovals.notify(op.sources.filterNot { java.io.File(it).exists() })
             } catch (e: CancellationException) {
                 _state.update { it?.copy(phase = OperationPhase.Cancelled) }
+                _state.value?.let { _finished.tryEmit(it) }
                 throw e
             } catch (e: Exception) {
                 _state.update { it?.copy(phase = OperationPhase.Failed, message = e.message) }
+                _state.value?.let { _finished.tryEmit(it) }
             } finally {
                 LocalChanges.parentsOf(op.sources)
                 LocalChanges.folders(destinationOf(op))

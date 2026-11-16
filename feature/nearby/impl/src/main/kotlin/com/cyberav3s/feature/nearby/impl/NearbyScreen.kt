@@ -222,8 +222,8 @@ internal fun NearbyScreen(
                     if (connected == null && nearby.outbox.isNotEmpty()) {
                         FilesTextButton(stringResource(R.string.nearby_quick_share), onQuickShare, Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodySmall)
                     }
-                    Spacer(Modifier.height(if (onBack == null) 108.dp else 36.dp))
-                    if (onBack != null) Spacer(Modifier.navigationBarsPadding())
+                    Spacer(Modifier.navigationBarsPadding())
+                    Spacer(Modifier.height(if (onBack == null) com.cyberav3s.core.ui.TabBottomGap + com.cyberav3s.core.ui.LocalBottomOverlayPadding.current else 36.dp))
                 }
             }
         }

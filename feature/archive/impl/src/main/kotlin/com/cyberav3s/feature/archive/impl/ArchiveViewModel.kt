@@ -106,8 +106,8 @@ class ArchiveViewModel @Inject constructor(
     init {
         open(null)
         viewModelScope.launch {
-            operations.state.collect { st ->
-                if (!awaitingExtract || st == null || st.kind != com.cyberav3s.core.model.OperationKind.Extract) return@collect
+            operations.finished.collect { st ->
+                if (!awaitingExtract || st.kind != com.cyberav3s.core.model.OperationKind.Extract) return@collect
                 when (st.phase) {
                     com.cyberav3s.core.model.OperationPhase.Done -> { awaitingExtract = false; _events.send(ArchiveEvent.Extracted) }
                     com.cyberav3s.core.model.OperationPhase.Cancelled, com.cyberav3s.core.model.OperationPhase.Failed -> awaitingExtract = false

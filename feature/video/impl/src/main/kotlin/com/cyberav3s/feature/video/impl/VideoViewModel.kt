@@ -52,6 +52,8 @@ enum class AspectMode { Fit, Fill, Stretch, Ratio16x9, Ratio4x3, Original }
 data class TrackOption(val label: String, val selected: Boolean, val group: Tracks.Group, val index: Int)
 
 data class VideoUiState(
+    /** The playing video was deleted or moved away; the screen closes. */
+    val closed: Boolean = false,
     val queue: List<FileItem> = emptyList(),
     val currentIndex: Int = 0,
     val isPlaying: Boolean = false,
@@ -113,6 +115,15 @@ class VideoViewModel @Inject constructor(
         if (adopted == null) com.cyberav3s.core.media.InAppPip.close()
         player.addListener(listener)
         viewModelScope.launch { load() }
+        viewModelScope.launch {
+            com.cyberav3s.core.common.FileRemovals.events.collect { removed ->
+                val current = player.currentMediaItem?.mediaId ?: startPath
+                if (com.cyberav3s.core.common.FileRemovals.affects(current, removed)) {
+                    player.pause()
+                    _state.update { it.copy(closed = true) }
+                }
+            }
+        }
         viewModelScope.launch {
             var tick = 0
             while (isActive) {

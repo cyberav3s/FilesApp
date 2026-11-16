@@ -162,7 +162,7 @@ internal fun ArchiveDestination(
                         Breadcrumb(crumbs, { i -> vm.openDir(crumbs.drop(1).take(i).joinToString("/")) }, Modifier.fillMaxWidth().padding(horizontal = 20.dp))
                     }
                     if (state.children.isEmpty()) Box(Modifier.weight(1f).fillMaxWidth().padding(bottom = 64.dp), Alignment.Center) { FilesHero(FilesIcons.FolderRound, stringResource(R.string.arc_empty_title), stringResource(R.string.arc_empty_body)) }
-                    else LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = if (selecting) 120.dp else 16.dp)) {
+                    else LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(start = 12.dp, end = 12.dp, bottom = if (selecting) 120.dp else 16.dp)) {
                         items(state.children, key = { it.path }) { e ->
                             val item = FileItem(e.path, e.name, e.isDirectory, e.size, e.modifiedMillis, childCount = if (e.isDirectory) s.listing.itemCountIn(e.path) else null)
                             FileRow(item, onClick = { if (selecting) vm.toggle(e.path) else if (e.isDirectory) vm.openDir(e.path) else vm.openEntry(e) }, selected = e.path in state.selection, onLongClick = { vm.toggle(e.path) })
