@@ -107,4 +107,10 @@
     </plurals>
     <string name="op_eta_minute">लगभग एक मिनट बाकी · आप Files इस्तेमाल करते रह सकते हैं</string>
     <string name="op_eta_minutes">लगभग %1$d मिनट बाकी · आप Files इस्तेमाल करते रह सकते हैं</string>
+    <string name="drawer_clean_title">साफ़ करें</string>
+    <string name="drawer_clean_body">जंक, डुप्लिकेट और बड़ी फ़ाइलें खोजें</string>
+    <string name="drawer_trash_title">ट्रैश</string>
+    <string name="drawer_trash_body">हटाई गई फ़ाइलें पुनर्स्थापित करें या स्थायी रूप से हटाएं</string>
+    <string name="external_opening_file">फ़ाइल खोली जा रही है…</string>
+    <string name="external_open_failed">यह फ़ाइल खोली नहीं जा सकी</string>
 </resources>

@@ -20,4 +20,5 @@
         <item quantity="other">%d items restored</item>
     </plurals>
     <string name="trash_select_all">Select all</string>
+    <string name="trash_deleting">Deleting…</string>
 </resources>

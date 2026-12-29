@@ -48,6 +48,8 @@ sealed interface CleanUiState {
     data class Result(val scan: CleanScan, val rescanning: Boolean) : CleanUiState
 }
 
+data class CleanDeleteProgress(val done: Int, val total: Int, val name: String = "")
+
 data class ReviewUiState(
     val kind: CleanKind,
     val items: List<FileItem> = emptyList(),
@@ -57,6 +59,7 @@ data class ReviewUiState(
     val freed: Freed? = null,
     val duplicatesLeft: Int = 0,
     val allClean: Boolean = false,
+    val deleteProgress: CleanDeleteProgress? = null,
 ) {
     val selectedBytes: Long get() = items.filter { it.path in selection }.sumOf { it.sizeBytes }
 
@@ -77,14 +80,16 @@ class CleanReviewViewModel @Inject constructor(
     private val selection = MutableStateFlow<Set<String>?>(null)
     private val confirm = MutableStateFlow(false)
     private val freed = MutableStateFlow<Freed?>(null)
+    private val deleteProgress = MutableStateFlow<CleanDeleteProgress?>(null)
 
-    val uiState: StateFlow<ReviewUiState> = combine(analysis.lastScan, selection, confirm, freed) { scan, sel, conf, fr ->
+    val uiState: StateFlow<ReviewUiState> = combine(analysis.lastScan, selection, confirm, freed, deleteProgress) { scan, sel, conf, fr, progress ->
         val items = scan?.of(kind)?.items.orEmpty()
         val defaults = items.filter { kind != CleanKind.Junk || JunkGroup.of(it) == JunkGroup.Thumbnails || JunkGroup.of(it) == JunkGroup.Temporary }.map { it.path }.toSet()
         ReviewUiState(
             kind, items, sel?.intersect(items.map { it.path }.toSet()) ?: defaults, conf, loading = scan == null, freed = fr,
             duplicatesLeft = scan?.of(CleanKind.Duplicates)?.items?.size ?: 0,
             allClean = scan != null && scan.categories.all { it.items.isEmpty() },
+            deleteProgress = progress,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ReviewUiState(kind))
 
@@ -110,11 +115,19 @@ class CleanReviewViewModel @Inject constructor(
     fun confirmDelete() {
         val paths = uiState.value.selection.toList()
         confirm.value = false
+        if (paths.isEmpty()) return
+        deleteProgress.value = CleanDeleteProgress(0, paths.size)
         viewModelScope.launch {
-            val bytes = fileOps.deletePermanently(paths)
-            analysis.forget(paths)
-            selection.value = null
-            freed.value = Freed(bytes, analysis.freeBytes())
+            try {
+                val bytes = fileOps.deletePermanently(paths) { done, total, name ->
+                    deleteProgress.value = CleanDeleteProgress(done, total, name)
+                }
+                analysis.forget(paths)
+                selection.value = null
+                freed.value = Freed(bytes, analysis.freeBytes())
+            } finally {
+                deleteProgress.value = null
+            }
         }
     }
 }

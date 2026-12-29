@@ -55,15 +55,15 @@ fun FileItem.hasImagePreview(): Boolean =
     kind == FileKind.Image && !isDirectory && path.startsWith("/") && name.substringAfterLast('.', "").lowercase() in PreviewableImages
 
 @Composable
-fun FileLeadingTile(item: FileItem, modifier: Modifier = Modifier, size: Dp = 52.dp, thumbnail: Any? = null) {
+fun FileLeadingTile(item: FileItem, modifier: Modifier = Modifier, size: Dp = 56.dp, thumbnail: Any? = null) {
     val model = if (LocalFileDisplay.current.showThumbnails) thumbnail ?: remember(item.path, item.modifiedMillis) { thumbnailFor(item) } else null
     if (model == null) {
-        FileTile(item.tileIcon(), modifier, size = size, tint = item.tileTint())
+        FileTile(item.tileIcon(), modifier, size = size, iconSize = 24.dp, tint = item.tileTint())
         return
     }
     var loaded by remember(model) { mutableStateOf(false) }
     Box(modifier.size(size).clip(RoundedCornerShape(8.dp))) {
-        if (!loaded) FileTile(item.tileIcon(), size = size, tint = item.tileTint())
+        if (!loaded) FileTile(item.tileIcon(), size = size, iconSize = 24.dp, tint = item.tileTint())
         AsyncImage(
             model = model as? ImageRequest ?: ImageRequest.Builder(LocalPlatformContext.current)
                 .data(model)

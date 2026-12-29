@@ -59,7 +59,11 @@ fun FilesAppTheme(
 
     val density = androidx.compose.ui.platform.LocalDensity.current
     val capped = androidx.compose.ui.unit.Density(density.density, density.fontScale.coerceIn(MIN_FONT_SCALE, MAX_FONT_SCALE))
-    CompositionLocalProvider(LocalFilesColors provides colors, androidx.compose.ui.platform.LocalDensity provides capped) {
+    CompositionLocalProvider(
+        LocalFilesColors provides colors,
+        io.github.itshedimisawi.vitro.LocalGlassDarkTheme provides darkTheme,
+        androidx.compose.ui.platform.LocalDensity provides capped,
+    ) {
         MaterialTheme(colorScheme = scheme, typography = FilesTypography, content = content)
     }
 }

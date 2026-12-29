@@ -65,13 +65,12 @@ fun NavGraphBuilder.storageScreen(
     onBack: () -> Unit,
     onFreeUpSpace: () -> Unit,
     onBrowseAll: () -> Unit,
-    onOpenTrash: () -> Unit,
     onOpenCategory: (FileCategory) -> Unit,
 ) {
     composable<StorageRoute> {
         val vm: StorageViewModel = hiltViewModel()
         val state by vm.uiState.collectAsStateWithLifecycle()
-        StorageScreen(state, onBack, onFreeUpSpace, onBrowseAll, onOpenTrash, onOpenCategory)
+        StorageScreen(state, onBack, onFreeUpSpace, onBrowseAll, onOpenCategory)
     }
 }
 
@@ -124,7 +123,6 @@ internal fun StorageScreen(
     onBack: () -> Unit,
     onFreeUpSpace: () -> Unit,
     onBrowseAll: () -> Unit,
-    onOpenTrash: () -> Unit,
     onOpenCategory: (FileCategory) -> Unit,
 ) {
     val colors = FilesTheme.colors
@@ -170,30 +168,9 @@ internal fun StorageScreen(
                             }
                         }
                     }
-                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        ActionCard(FilesIcons.Cleaning, colors.brand, stringResource(R.string.storage_clean_title), stringResource(R.string.storage_clean_body), onFreeUpSpace)
-                        ActionCard(FilesIcons.Delete, colors.danger, stringResource(R.string.storage_trash), stringResource(R.string.storage_trash_body), onOpenTrash)
-                    }
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun ActionCard(icon: Int, tint: Color, title: String, body: String, onClick: () -> Unit) {
-    val colors = FilesTheme.colors
-    Row(
-        Modifier.fillMaxWidth().clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp)).background(colors.chip)
-            .clickable(role = Role.Button, onClick = onClick).padding(16.dp),
-        horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically,
-    ) {
-        com.cyberav3s.core.designsystem.component.FileTile(icon, size = 44.dp, tint = tint)
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(title, style = MaterialTheme.typography.bodyLarge, color = colors.textPrimary)
-            Text(body, style = MaterialTheme.typography.bodySmall, color = colors.textTertiary)
-        }
-        FilesIcon(FilesIcons.ChevronRight, null, Modifier.size(20.dp), tint = colors.textTertiary)
     }
 }
 
@@ -215,7 +192,6 @@ private fun StorageSkeleton() {
                 }
             }
         }
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { repeat(2) { SkeletonBlock(Modifier.fillMaxWidth().height(76.dp), cornerRadius = 12.dp) } }
     }
 }
 

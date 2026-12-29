@@ -220,7 +220,7 @@ private fun CameraPreview(state: ScannerUiState, vm: ScannerViewModel, onClose: 
             Spacer(Modifier.weight(1f))
             FilesIconButton(FilesIcons.Tune, stringResource(R.string.scan_settings), { settings = true }, tint = Color.White)
         }
-        Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp)) {
+        Box(Modifier.weight(1f).fillMaxWidth().padding(vertical = 16.dp)) {
             AndroidView({ previewView }, Modifier.fillMaxSize())
             Canvas(Modifier.fillMaxSize()) {
                 val q = state.detected ?: return@Canvas

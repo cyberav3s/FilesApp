@@ -109,7 +109,7 @@ private fun PickerScreen(
         }
 
         Row(
-            Modifier.fillMaxWidth().background(colors.surface).border(1.dp, colors.border).navigationBarsPadding().padding(horizontal = 20.dp, vertical = 14.dp),
+            Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 20.dp, vertical = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             com.cyberav3s.core.designsystem.component.FilesSecondaryButton(stringResource(R.string.action_cancel), onCancel, Modifier.weight(1f))

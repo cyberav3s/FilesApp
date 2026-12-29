@@ -171,7 +171,13 @@ data class ActionBarItem(val icon: Int, val label: String, val onClick: () -> Un
 fun FilesActionBar(items: List<ActionBarItem>, modifier: Modifier = Modifier) {
     val colors = FilesTheme.colors
     val shape = RoundedCornerShape(32.dp)
-    Row(modifier.bottomAction().clip(shape).background(colors.surface).border(BorderStroke(1.dp, colors.border), shape).padding(8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    Row(
+        modifier
+            .bottomAction()
+            .liquidGlass(shape = shape, backdrop = LocalGlassBackdrop.current)
+            .padding(horizontal = 10.dp, vertical = 7.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
         items.forEach { item ->
             Column(
                 Modifier.clip(RoundedCornerShape(24.dp)).alpha(if (item.enabled) 1f else 0.4f)
@@ -278,14 +284,40 @@ fun SettingsRow(
 }
 
 @Composable
-fun FilesSnackbar(message: String, actionLabel: String?, onAction: () -> Unit, modifier: Modifier = Modifier) {
+fun FilesSnackbar(
+    message: String,
+    actionLabel: String?,
+    onAction: () -> Unit,
+    modifier: Modifier = Modifier,
+    onDismiss: (() -> Unit)? = null,
+) {
     val colors = FilesTheme.colors
     val shape = RoundedCornerShape(12.dp)
-    Row(
-        modifier.fillMaxWidth().heightIn(min = 52.dp).clip(shape).background(colors.surface).border(1.dp, colors.border, shape).padding(start = 16.dp, end = 8.dp),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Text(message, Modifier.weight(1f).padding(vertical = 12.dp), style = MaterialTheme.typography.bodyMedium, color = colors.textPrimary)
-        if (actionLabel != null) Text(actionLabel, Modifier.clip(CircleShape).clickable(role = Role.Button, onClick = onAction).padding(horizontal = 12.dp, vertical = 10.dp), style = MaterialTheme.typography.bodyLarge, color = colors.brand)
+    val content: @Composable (Modifier) -> Unit = { m ->
+        Row(
+            m.fillMaxWidth().heightIn(min = 52.dp).clip(shape).background(colors.surface).border(1.dp, colors.border, shape).padding(start = 16.dp, end = 8.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(message, Modifier.weight(1f).padding(vertical = 12.dp), style = MaterialTheme.typography.bodyMedium, color = colors.textPrimary)
+            if (actionLabel != null) Text(actionLabel, Modifier.clip(CircleShape).clickable(role = Role.Button, onClick = onAction).padding(horizontal = 12.dp, vertical = 10.dp), style = MaterialTheme.typography.bodyLarge, color = colors.brand)
+        }
+    }
+    if (onDismiss == null) {
+        content(modifier)
+    } else {
+        val dismissState = androidx.compose.material3.rememberSwipeToDismissBoxState(
+            confirmValueChange = { value ->
+                if (value != androidx.compose.material3.SwipeToDismissBoxValue.Settled) {
+                    onDismiss()
+                    true
+                } else false
+            },
+        )
+        androidx.compose.material3.SwipeToDismissBox(
+            state = dismissState,
+            modifier = modifier,
+            backgroundContent = {},
+            content = { content(Modifier) },
+        )
     }
 }

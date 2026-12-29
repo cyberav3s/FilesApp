@@ -1,13 +1,17 @@
 package com.cyberav3s.core.ui
 
 import android.content.ActivityNotFoundException
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.webkit.MimeTypeMap
 import androidx.core.content.FileProvider
 import com.cyberav3s.core.model.FileItem
 import com.cyberav3s.core.model.FileTypes
 import java.io.File
+
+private const val MAIN_ACTIVITY_CLASS = "com.cyberav3s.app.MainActivity"
 
 fun Context.openFileExternally(item: FileItem): Boolean {
     val file = File(item.path)
@@ -16,6 +20,16 @@ fun Context.openFileExternally(item: FileItem): Boolean {
     val intent = Intent(Intent.ACTION_VIEW)
         .setDataAndType(uri, mime)
         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+    val selfComponent = ComponentName(packageName, MAIN_ACTIVITY_CLASS)
+    @Suppress("DEPRECATION")
+    val others = packageManager.queryIntentActivities(intent, PackageManager.MATCH_DEFAULT_ONLY)
+        .filter { it.activityInfo.packageName != packageName }
+    if (others.isEmpty()) return false
+    val resolved = intent.resolveActivity(packageManager)
+    if (resolved == selfComponent || resolved?.packageName == packageName) {
+        val target = others.first().activityInfo
+        intent.setClassName(target.packageName, target.name)
+    }
     return try {
         startActivity(intent)
         true
@@ -68,8 +82,12 @@ fun Context.openTorrentStoreSearch() {
 fun Context.openWithChooser(item: FileItem): Boolean {
     val view = Intent(Intent.ACTION_VIEW).setDataAndType(uriFor(item.path), mimeOf(item.name))
         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    val self = arrayOf(ComponentName(packageName, MAIN_ACTIVITY_CLASS))
     return try {
-        startActivity(Intent.createChooser(view, getString(R.string.open_with_chooser_title)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        val chooser = Intent.createChooser(view, getString(R.string.open_with_chooser_title))
+            .putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, self)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        startActivity(chooser)
         true
     } catch (_: ActivityNotFoundException) { false }
 }

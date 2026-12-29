@@ -53,4 +53,5 @@
         <item quantity="one">%1$s · %2$d folder</item>
         <item quantity="other">%1$s · %2$d folders</item>
     </plurals>
+    <string name="clean_deleting">Deleting…</string>
 </resources>

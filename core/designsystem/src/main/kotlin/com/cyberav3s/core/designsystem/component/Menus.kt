@@ -1,8 +1,10 @@
 package com.cyberav3s.core.designsystem.component
 
-import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -12,6 +14,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import com.cyberav3s.core.designsystem.icon.FilesIcon
@@ -25,19 +28,21 @@ fun FilesMenu(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val colors = FilesTheme.colors
+    val shape = RoundedCornerShape(20.dp)
     DropdownMenu(
         expanded = expanded,
         onDismissRequest = onDismissRequest,
-        modifier = modifier.widthIn(min = 196.dp),
         offset = DpOffset(0.dp, 4.dp),
-        shape = RoundedCornerShape(16.dp),
-        containerColor = colors.surface,
+        shape = shape,
+        containerColor = Color.Transparent,
         tonalElevation = 0.dp,
-        shadowElevation = 12.dp,
-        border = BorderStroke(1.dp, colors.border),
-        content = content,
-    )
+        shadowElevation = 0.dp,
+        border = null,
+    ) {
+        Box(modifier = modifier.widthIn(min = 196.dp).liquidGlassSurface(shape = shape)) {
+            Column(modifier = Modifier.padding(vertical = 4.dp), content = content)
+        }
+    }
 }
 
 @Composable

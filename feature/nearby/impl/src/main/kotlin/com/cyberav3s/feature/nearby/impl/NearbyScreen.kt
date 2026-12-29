@@ -178,11 +178,17 @@ internal fun NearbyScreen(
             if (onBack != null) {
                 FilesTopBar(stringResource(R.string.nearby_title), onBack, stringResource(R.string.nearby_back))
             } else {
-                Text(
-                    stringResource(R.string.nearby_title),
-                    Modifier.fillMaxWidth().statusBarsPadding().padding(start = 20.dp, end = 20.dp, top = 14.dp),
-                    style = MaterialTheme.typography.titleSmall, color = colors.textPrimary,
-                )
+                Row(
+                    Modifier.fillMaxWidth().statusBarsPadding().heightIn(min = 52.dp).padding(start = 20.dp, end = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        stringResource(R.string.nearby_title),
+                        Modifier.weight(1f),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = colors.textPrimary,
+                    )
+                }
             }
             val blocker = state.blocker
             if (blocker == NearbyBlocker.PermissionsNeeded || blocker == NearbyBlocker.BluetoothOff || blocker == NearbyBlocker.LocationOff) {

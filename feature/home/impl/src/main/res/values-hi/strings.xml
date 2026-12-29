@@ -7,6 +7,15 @@
     <string name="home_view_all">सभी देखें</string>
     <string name="home_phone_storage">फ़ोन स्टोरेज</string>
     <string name="home_other_storage">अन्य स्टोरेज</string>
+    <string name="home_storage_free">%1$s खाली</string>
+    <string name="home_other_storage_not_connected">कनेक्ट नहीं है</string>
+    <string name="home_other_storage_subtitle">क्लाउड स्टोरेज ब्राउज़ करें</string>
+    <string name="home_menu">मेनू</string>
+    <string name="home_empty">खाली</string>
+    <plurals name="home_item_count">
+        <item quantity="one">%d आइटम</item>
+        <item quantity="other">%d आइटम</item>
+    </plurals>
     <string name="home_starred">तारांकित</string>
     <string name="home_safe_folder">सुरक्षित फ़ोल्डर</string>
     <string name="home_now_playing">अभी चल रहा है</string>

@@ -96,11 +96,11 @@ internal fun BrowserScreen(
         }
         if (content != null) {
             if (selecting) {
-                SelectionActionBar(content, onAction, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 24.dp))
+                SelectionActionBar(content, onAction, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 12.dp))
             } else if (content.isDirectory && content.clip != null) {
                 PasteBar(
                     content.clip, content.canPaste, onAction,
-                    Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(start = 20.dp, end = 20.dp, bottom = 32.dp)
+                    Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(start = 20.dp, end = 20.dp, bottom = 12.dp)
                         .bottomAction(),
                 )
             }
@@ -250,13 +250,41 @@ private fun BrowserContent(
                 }
             }
         } else {
+            var menuItemPath by remember { mutableStateOf<String?>(null) }
             LazyColumn(contentPadding = pad) {
                 items(shown, key = { it.path }) { item ->
+                    val starred = item.path in state.starred
                     FileRow(
                         item = item, onClick = { onAction(BrowserAction.ItemClick(item)) },
                         selected = item.path in state.selection,
                         onLongClick = { onAction(BrowserAction.ItemLongClick(item)) },
-                        onMoreClick = { onAction(BrowserAction.ItemMore(item)) },
+                        onMoreClick = { menuItemPath = item.path },
+                        moreMenu = {
+                            if (menuItemPath == item.path) {
+                                com.cyberav3s.core.designsystem.component.FilesLiquidGlassMenu(
+                                    expanded = true,
+                                    onDismissRequest = { menuItemPath = null },
+                                ) {
+                                    fun pick(action: BrowserAction) { menuItemPath = null; onAction(action) }
+                                    if (!item.isDirectory) {
+                                        com.cyberav3s.core.designsystem.component.FilesLiquidGlassMenuItem(stringResource(R.string.options_open_with), FilesIcons.OpenWith, { pick(BrowserAction.OpenWith(item)) })
+                                        com.cyberav3s.core.designsystem.component.FilesLiquidGlassMenuItem(stringResource(R.string.action_share), FilesIcons.Share, { pick(BrowserAction.Share(listOf(item.path))) })
+                                        com.cyberav3s.core.designsystem.component.FilesLiquidGlassMenuItem(stringResource(R.string.options_send_nearby), FilesIcons.Nearby, { pick(BrowserAction.SendNearby(listOf(item.path))) })
+                                    }
+                                    com.cyberav3s.core.designsystem.component.FilesLiquidGlassMenuItem(
+                                        stringResource(if (starred) R.string.options_remove_star else R.string.options_add_star),
+                                        if (starred) FilesIcons.Star else FilesIcons.StarOutline,
+                                        { pick(BrowserAction.ToggleStar(item)) },
+                                    )
+                                    com.cyberav3s.core.designsystem.component.FilesLiquidGlassMenuItem(stringResource(R.string.options_copy_to), FilesIcons.FileRound, { pick(BrowserAction.Pick(PickerKind.Copy, listOf(item.path))) })
+                                    com.cyberav3s.core.designsystem.component.FilesLiquidGlassMenuItem(stringResource(R.string.options_move_to), FilesIcons.Move, { pick(BrowserAction.Pick(PickerKind.Move, listOf(item.path))) })
+                                    com.cyberav3s.core.designsystem.component.FilesLiquidGlassMenuItem(stringResource(R.string.options_rename), FilesIcons.Rename, { pick(BrowserAction.RequestRename(item)) })
+                                    com.cyberav3s.core.designsystem.component.FilesLiquidGlassMenuItem(stringResource(R.string.options_add_safe), FilesIcons.LockRound, { pick(BrowserAction.AddToSafe(listOf(item.path))) })
+                                    com.cyberav3s.core.designsystem.component.FilesLiquidGlassMenuItem(stringResource(R.string.options_details), FilesIcons.Info, { pick(BrowserAction.ShowDetails(item)) })
+                                    com.cyberav3s.core.designsystem.component.FilesLiquidGlassMenuItem(stringResource(R.string.action_delete), FilesIcons.Delete, { pick(BrowserAction.RequestDelete(listOf(item.path))) }, destructive = true)
+                                }
+                            }
+                        },
                     )
                 }
             }
@@ -344,30 +372,22 @@ private fun SelectionActionBar(state: BrowserUiState.Content, onAction: (Browser
 
 @Composable
 private fun PasteBar(clip: FileClip, canPaste: Boolean, onAction: (BrowserAction) -> Unit, modifier: Modifier) {
-    val colors = FilesTheme.colors
-    val count = clip.paths.size
     androidx.compose.foundation.layout.Row(
-        modifier.fillMaxWidth().heightIn(min = 56.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp)).background(colors.surface)
-            .padding(start = 17.dp, end = 8.dp),
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        androidx.compose.material3.Text(
-            pluralStringResource(if (clip.kind == ClipKind.Move) R.plurals.paste_ready_move else R.plurals.paste_ready_copy, count, count),
-            Modifier.weight(1f), style = androidx.compose.material3.MaterialTheme.typography.bodyLarge, color = colors.textPrimary, maxLines = 1,
+        com.cyberav3s.core.designsystem.component.FilesSecondaryButton(
+            text = stringResource(R.string.action_cancel),
+            onClick = { onAction(BrowserAction.ClearClip) },
+            modifier = Modifier.weight(1f),
         )
-        androidx.compose.foundation.layout.Box(
-            Modifier.heightIn(min = 38.dp).clip(androidx.compose.foundation.shape.CircleShape)
-                .background(if (canPaste) colors.brand else colors.surfaceHigh)
-                .clickable(enabled = canPaste, role = androidx.compose.ui.semantics.Role.Button) { onAction(BrowserAction.Paste) }
-                .padding(horizontal = 16.dp, vertical = 10.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            androidx.compose.material3.Text(
-                stringResource(R.string.paste_here), style = androidx.compose.material3.MaterialTheme.typography.bodyLarge,
-                color = if (canPaste) colors.onBrand else colors.textTertiary,
-            )
-        }
-        FilesIconButton(FilesIcons.Close, stringResource(R.string.paste_clear), { onAction(BrowserAction.ClearClip) }, iconSize = 20.dp, tint = colors.textSecondary)
+        com.cyberav3s.core.designsystem.component.FilesPrimaryButton(
+            text = stringResource(R.string.paste_here),
+            onClick = { onAction(BrowserAction.Paste) },
+            enabled = canPaste,
+            modifier = Modifier.weight(1f),
+        )
     }
 }
 

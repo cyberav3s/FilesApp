@@ -53,6 +53,7 @@ fun FileRow(
     selected: Boolean = false,
     onLongClick: (() -> Unit)? = null,
     onMoreClick: (() -> Unit)? = null,
+    moreMenu: (@Composable () -> Unit)? = null,
     /** Replaces the size shown under the name (e.g. "Google Docs" for files that have no byte size). */
     sizeText: String? = null,
     /** Thumbnail to show instead of the one derived from the file path (e.g. a remote URL or a prepared ImageRequest). */
@@ -69,7 +70,7 @@ fun FileRow(
             .semantics { this.selected = selected }
             .padding(
                 start = if (standard) 8.dp else 0.dp,
-                end = if (selected) 12.dp else if (standard) 8.dp else 0.dp,
+                end = if (selected) 12.dp else if (standard && onMoreClick == null) 8.dp else 0.dp,
                 top = if (standard) 8.dp else 0.dp,
                 bottom = if (standard) 8.dp else 0.dp
             ),
@@ -96,10 +97,13 @@ fun FileRow(
         }
         when {
             selected -> SelectionCheck()
-            onMoreClick != null -> Box(
-                Modifier.size(40.dp).clip(CircleShape).clickable(role = Role.Button, onClick = onMoreClick),
-                contentAlignment = Alignment.Center,
-            ) { FilesIcon(FilesIcons.More, stringResource(R.string.more_options), Modifier.size(20.dp), tint = colors.textSecondary) }
+            onMoreClick != null -> Box {
+                Box(
+                    Modifier.size(40.dp).clip(CircleShape).clickable(role = Role.Button, onClick = onMoreClick),
+                    contentAlignment = Alignment.Center,
+                ) { FilesIcon(FilesIcons.More, stringResource(R.string.more_options), Modifier.size(24.dp), tint = colors.textSecondary) }
+                moreMenu?.invoke()
+            }
         }
     }
 }

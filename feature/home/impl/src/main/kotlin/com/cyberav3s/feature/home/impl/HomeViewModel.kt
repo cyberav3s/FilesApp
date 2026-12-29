@@ -5,10 +5,12 @@ import androidx.lifecycle.viewModelScope
 import com.cyberav3s.core.data.repository.MediaRepository
 import com.cyberav3s.core.data.repository.StorageRepository
 import com.cyberav3s.core.data.repository.UserDataRepository
+import com.cyberav3s.core.model.FileCategory
 import com.cyberav3s.core.model.FileItem
 import com.cyberav3s.core.model.StorageVolumeInfo
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
@@ -26,6 +28,8 @@ sealed interface HomeUiState {
         val phone: StorageVolumeInfo?,
         val other: StorageVolumeInfo?,
         val showCoachMark: Boolean,
+        val categorySizes: Map<FileCategory, Long> = emptyMap(),
+        val installedAppsBytes: Long? = null,
     ) : HomeUiState
 }
 
@@ -42,16 +46,27 @@ class HomeViewModel @Inject constructor(
 ) : ViewModel() {
 
     val account: StateFlow<com.cyberav3s.core.cloud.CloudAccount?> = googleAuth.account
+    private val installedAppsBytes = MutableStateFlow<Long?>(null)
+
+    init {
+        viewModelScope.launch {
+            installedAppsBytes.value = runCatching { storage.installedAppsBytes() }.getOrNull()
+        }
+    }
 
     val uiState: StateFlow<HomeUiState> = combine(
         media.observeRecents(RECENT_LIMIT).map { it to storage.volumes() },
+        media.observeCategorySizes(),
+        installedAppsBytes,
         userData.userData.map { it.coachMarkShown }.distinctUntilChanged(),
-    ) { (recents, volumes), coachShown ->
+    ) { (recents, volumes), categorySizes, appsBytes, coachShown ->
         HomeUiState.Success(
             recents = recents,
             phone = volumes.firstOrNull { it.isPrimary },
             other = volumes.firstOrNull { !it.isPrimary },
             showCoachMark = !coachShown,
+            categorySizes = categorySizes,
+            installedAppsBytes = appsBytes,
         ) as HomeUiState
     }
         .catch { emit(HomeUiState.Error) }

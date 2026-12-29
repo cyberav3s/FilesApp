@@ -203,4 +203,5 @@
         <item quantity="other">%d folders</item>
     </plurals>
     <string name="new_folder_hint">Folder name</string>
+    <string name="deleting_title">Deleting…</string>
 </resources>

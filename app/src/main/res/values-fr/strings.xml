@@ -116,4 +116,10 @@
     </plurals>
     <string name="op_eta_minute">Environ une minute restante · vous pouvez continuer à utiliser Files</string>
     <string name="op_eta_minutes">Environ %1$d min restantes · vous pouvez continuer à utiliser Files</string>
+    <string name="drawer_clean_title">Nettoyer</string>
+    <string name="drawer_clean_body">Trouver les fichiers inutiles, doublons et volumineux</string>
+    <string name="drawer_trash_title">Corbeille</string>
+    <string name="drawer_trash_body">Restaurer ou supprimer définitivement des fichiers</string>
+    <string name="external_opening_file">Ouverture du fichier…</string>
+    <string name="external_open_failed">Impossible d’ouvrir ce fichier</string>
 </resources>

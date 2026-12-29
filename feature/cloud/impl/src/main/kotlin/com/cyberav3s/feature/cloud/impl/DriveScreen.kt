@@ -67,6 +67,7 @@ import com.cyberav3s.core.designsystem.component.bottomAction
 import com.cyberav3s.core.designsystem.component.FilesHero
 import com.cyberav3s.core.designsystem.component.FilesIconButton
 import com.cyberav3s.core.designsystem.component.FilesPrimaryButton
+import com.cyberav3s.core.designsystem.component.FilesSecondaryButton
 import com.cyberav3s.core.designsystem.component.FilesProgressBar
 import com.cyberav3s.core.designsystem.component.FilesTextField
 import com.cyberav3s.core.designsystem.component.FilesTopBar
@@ -164,7 +165,7 @@ internal fun DriveScreen(state: DriveUiState, vm: DriveActions, onBack: () -> Un
         val bottom = Modifier.align(Alignment.BottomCenter).navigationBarsPadding()
         when {
             selecting -> FilesActionBar(
-                modifier = bottom.padding(bottom = 24.dp),
+                modifier = bottom.padding(bottom = 12.dp),
                 items = buildList {
                     add(ActionBarItem(FilesIcons.Download, stringResource(R.string.drive_download), { vm.download(state.selected) }))
                     if (state.canWriteHere) {
@@ -173,7 +174,7 @@ internal fun DriveScreen(state: DriveUiState, vm: DriveActions, onBack: () -> Un
                     }
                 },
             )
-            state.clip != null && state.canWriteHere && state.status == DriveStatus.Content -> PasteBar(state, vm, bottom.padding(start = 20.dp, end = 20.dp, bottom = 32.dp).bottomAction())
+            state.clip != null && state.canWriteHere && state.status == DriveStatus.Content -> PasteBar(state, vm, bottom.padding(start = 20.dp, end = 20.dp, bottom = 12.dp).bottomAction())
         }
         Overlays(state, vm)
     }
@@ -275,21 +276,22 @@ private fun Folder(state: DriveUiState, vm: DriveActions, selecting: Boolean) {
 
 @Composable
 private fun PasteBar(state: DriveUiState, vm: DriveActions, modifier: Modifier) {
-    val colors = FilesTheme.colors
-    val clip = state.clip ?: return
+    if (state.clip == null) return
     Row(
-        modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(16.dp)).background(colors.surface).padding(start = 17.dp, end = 8.dp),
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            pluralStringResource(if (clip.kind == ClipKind.Move) R.plurals.drive_ready_move else R.plurals.drive_ready_copy, clip.paths.size, clip.paths.size),
-            Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, color = colors.textPrimary, maxLines = 1,
+        FilesSecondaryButton(
+            text = stringResource(R.string.drive_clear_clip),
+            onClick = vm::clearClip,
+            modifier = Modifier.weight(1f),
         )
-        Box(
-            Modifier.heightIn(min = 38.dp).clip(CircleShape).background(colors.brand).clickable(role = Role.Button, onClick = vm::paste).padding(horizontal = 16.dp, vertical = 10.dp),
-            contentAlignment = Alignment.Center,
-        ) { Text(stringResource(R.string.drive_paste_here), style = MaterialTheme.typography.bodyLarge, color = colors.onBrand) }
-        FilesIconButton(FilesIcons.Close, stringResource(R.string.drive_clear_clip), vm::clearClip, iconSize = 20.dp, tint = colors.textSecondary)
+        FilesPrimaryButton(
+            text = stringResource(R.string.drive_paste_here),
+            onClick = vm::paste,
+            modifier = Modifier.weight(1f),
+        )
     }
 }
 

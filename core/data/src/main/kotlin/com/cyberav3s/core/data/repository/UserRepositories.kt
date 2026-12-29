@@ -2,6 +2,8 @@ package com.cyberav3s.core.data.repository
 
 import com.cyberav3s.core.model.SortField
 
+import com.cyberav3s.core.common.Dispatcher
+import com.cyberav3s.core.common.FilesDispatchers
 import com.cyberav3s.core.database.dao.RecentSearchDao
 import com.cyberav3s.core.database.dao.BookmarkDao
 import com.cyberav3s.core.database.dao.StarredDao
@@ -19,8 +21,13 @@ import com.cyberav3s.core.model.SortOrder
 import com.cyberav3s.core.model.ThemeMode
 import com.cyberav3s.core.model.ViewMode
 import com.cyberav3s.core.model.UserData
+import java.nio.file.Files
+import java.nio.file.LinkOption
+import java.nio.file.Paths
 import javax.inject.Inject
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 
 interface UserDataRepository {
@@ -60,14 +67,19 @@ internal class DefaultUserDataRepository @Inject constructor(
 interface StarredRepository {
     fun observeStarredPaths(): Flow<List<String>>
     fun observeIsStarred(path: String): Flow<Boolean>
+    fun observeStarredItemCount(): Flow<Int>
     suspend fun setStarred(path: String, starred: Boolean)
 }
 
 internal class DefaultStarredRepository @Inject constructor(
     private val dao: StarredDao,
+    @Dispatcher(FilesDispatchers.IO) private val io: CoroutineDispatcher,
 ) : StarredRepository {
     override fun observeStarredPaths(): Flow<List<String>> = dao.observeAll().map { rows -> rows.map { it.path } }
     override fun observeIsStarred(path: String): Flow<Boolean> = dao.observeIsStarred(path)
+    override fun observeStarredItemCount(): Flow<Int> = dao.observeAll().map { rows ->
+        rows.count { row -> runCatching { Files.exists(Paths.get(row.path), LinkOption.NOFOLLOW_LINKS) }.getOrDefault(false) }
+    }.flowOn(io)
     override suspend fun setStarred(path: String, starred: Boolean) {
         if (starred) dao.upsert(StarredEntity(path, System.currentTimeMillis())) else dao.delete(path)
     }

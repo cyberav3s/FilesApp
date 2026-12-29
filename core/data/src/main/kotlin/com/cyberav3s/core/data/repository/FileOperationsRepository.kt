@@ -23,7 +23,7 @@ interface FileOperationsRepository {
     suspend fun createFolder(parent: String, name: String): String
     suspend fun nameExists(parent: String, name: String): Boolean
     suspend fun treeSizeOf(path: String): Long
-    suspend fun deletePermanently(paths: List<String>): Long
+    suspend fun deletePermanently(paths: List<String>, onProgress: (done: Int, total: Int, name: String) -> Unit = { _, _, _ -> }): Long
 }
 
 internal class DefaultFileOperationsRepository @Inject constructor(
@@ -76,13 +76,16 @@ internal class DefaultFileOperationsRepository @Inject constructor(
 
     override suspend fun treeSizeOf(path: String): Long = withContext(io) { Paths.get(path).treeSize() }
 
-    override suspend fun deletePermanently(paths: List<String>): Long = withContext(io) {
+    override suspend fun deletePermanently(paths: List<String>, onProgress: (done: Int, total: Int, name: String) -> Unit): Long = withContext(io) {
         var freed = 0L
-        paths.forEach { p ->
+        val total = paths.size
+        paths.forEachIndexed { index, p ->
             val path = Paths.get(p)
+            onProgress(index, total, path.fileName?.toString().orEmpty())
             freed += path.treeSize()
             path.deleteTree()
             starred.delete(p)
+            onProgress(index + 1, total, path.fileName?.toString().orEmpty())
         }
         com.cyberav3s.core.data.operation.LocalChanges.parentsOf(paths)
         com.cyberav3s.core.common.FileRemovals.notify(paths)

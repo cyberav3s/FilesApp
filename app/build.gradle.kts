@@ -11,7 +11,7 @@ android {
 
     defaultConfig {
         applicationId = "com.cyberav3s.files"
-        versionCode = (findProperty("versionCode") as String?)?.toInt() ?: 1
+        versionCode = (findProperty("versionCode") as String?)?.toInt() ?: 2
         versionName = (findProperty("versionName") as String?) ?: "0.1.0"
     }
 

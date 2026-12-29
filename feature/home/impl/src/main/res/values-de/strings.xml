@@ -7,6 +7,15 @@
     <string name="home_view_all">Alle ansehen</string>
     <string name="home_phone_storage">Telefonspeicher</string>
     <string name="home_other_storage">Weiterer Speicher</string>
+    <string name="home_storage_free">%1$s frei</string>
+    <string name="home_other_storage_not_connected">Nicht verbunden</string>
+    <string name="home_other_storage_subtitle">Cloud-Speicher durchsuchen</string>
+    <string name="home_menu">Menü</string>
+    <string name="home_empty">Leer</string>
+    <plurals name="home_item_count">
+        <item quantity="one">%d Element</item>
+        <item quantity="other">%d Elemente</item>
+    </plurals>
     <string name="home_starred">Markiert</string>
     <string name="home_safe_folder">Sicherer Ordner</string>
     <string name="home_now_playing">Wird gerade abgespielt</string>

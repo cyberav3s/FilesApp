@@ -257,7 +257,7 @@ private fun Contents(state: SafeUiState, onAction: (SafeAction) -> Unit, onBack:
         }
         if (selecting) {
             FilesActionBar(
-                modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 24.dp),
+                modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 12.dp),
                 items = listOf(
                     ActionBarItem(FilesIcons.Restore, stringResource(R.string.safe_move_out), { onAction(SafeAction.Restore(state.targets)) }),
                     ActionBarItem(FilesIcons.DeleteForever, stringResource(R.string.safe_delete), { onAction(SafeAction.RequestDelete(state.targets)) }),

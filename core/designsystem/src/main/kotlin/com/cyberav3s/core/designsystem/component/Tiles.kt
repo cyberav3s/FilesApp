@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -37,17 +38,30 @@ fun CategoryTile(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     tint: Color? = null,
+    subtitle: String? = null,
 ) {
     val colors = FilesTheme.colors
-    Box(
+    val a11yLabel = if (subtitle != null) "$label, $subtitle" else label
+    Column(
         modifier = modifier
             .heightIn(min = 56.dp)
             .clip(TileShape).background(color = FilesTheme.colors.tile)
             .clickable(role = Role.Button, onClick = onClick)
-            .semantics { contentDescription = label },
-        contentAlignment = Alignment.Center,
+            .padding(horizontal = 8.dp, vertical = 14.dp)
+            .semantics(mergeDescendants = true) { contentDescription = a11yLabel },
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
     ) {
         FilesIcon(id = icon, contentDescription = null, tint = tint ?: colors.textPrimary, modifier = Modifier.size(24.dp))
+        if (subtitle != null) {
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.textTertiary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
     }
 }
 
@@ -57,6 +71,7 @@ fun ChipTile(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    subtitle: String? = null,
 ) {
     val colors = FilesTheme.colors
     Row(
@@ -69,13 +84,24 @@ fun ChipTile(
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        FilesIcon(id = icon, contentDescription = null, tint = colors.textPrimary, modifier = Modifier.size(20.dp))
-        Text(
-            text = text,
-            style = MaterialTheme.typography.labelMedium,
-            color = colors.textPrimary,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
+        FilesIcon(id = icon, contentDescription = null, tint = colors.textPrimary, modifier = Modifier.size(24.dp))
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(
+                text = text,
+                style = MaterialTheme.typography.labelMedium,
+                color = colors.textPrimary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (subtitle != null) {
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.textTertiary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
     }
 }

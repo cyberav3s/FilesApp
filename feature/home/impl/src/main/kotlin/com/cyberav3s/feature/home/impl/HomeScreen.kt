@@ -49,6 +49,7 @@ import com.cyberav3s.core.model.FileCategory
 import com.cyberav3s.core.model.FileItem
 import com.cyberav3s.core.ui.FileRow
 import com.cyberav3s.core.ui.FileRowStyle
+import com.cyberav3s.core.ui.formatStorage
 import com.cyberav3s.core.ui.icon
 import com.cyberav3s.core.ui.labelRes
 
@@ -68,6 +69,7 @@ class HomeNavigator(
     val onFreeUpSpace: () -> Unit = {},
     val onApps: () -> Unit = {},
     val onTrash: () -> Unit = {},
+    val onMenu: () -> Unit = {},
 )
 
 @Composable
@@ -122,9 +124,10 @@ private fun LowStorageBanner(onClick: () -> Unit, modifier: Modifier = Modifier)
 private fun HomeAppBar(navigator: HomeNavigator, account: com.cyberav3s.core.cloud.CloudAccount?) {
     Row(
         modifier = Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.statusBars).heightIn(min = 52.dp).padding(horizontal = 8.dp),
-        horizontalArrangement = Arrangement.End,
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        FilesIconButton(FilesIcons.Menu, stringResource(R.string.home_menu), navigator.onMenu)
+        Spacer(Modifier.weight(1f))
         FilesIconButton(FilesIcons.Search, stringResource(R.string.home_search), navigator.onSearch)
         FilesIconButton(FilesIcons.Scan, stringResource(R.string.home_scan), navigator.onScan)
         FilesIconButton(FilesIcons.SettingsOutline, stringResource(R.string.home_settings), navigator.onSettings)
@@ -135,15 +138,27 @@ private fun HomeAppBar(navigator: HomeNavigator, account: com.cyberav3s.core.clo
 private fun HomeContent(state: HomeUiState.Success, navigator: HomeNavigator) {
     val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 80.dp
     LazyColumn(
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = bottom),
+        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = bottom),
         verticalArrangement = Arrangement.spacedBy(24.dp),
     ) {
-        item { Section(stringResource(R.string.home_categories)) { CategoryGrid(navigator) } }
+        item { Section(stringResource(R.string.home_categories)) { CategoryGrid(state.categorySizes, state.installedAppsBytes, navigator) } }
         item {
             Section(stringResource(R.string.home_all_storage)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                    ChipTile(FilesIcons.PhoneStorage, stringResource(R.string.home_phone_storage), navigator.onPhoneStorage, Modifier.weight(1f))
-                    ChipTile(FilesIcons.OtherStorage, stringResource(R.string.home_other_storage), navigator.onOtherStorage, Modifier.weight(1f))
+                    ChipTile(
+                        FilesIcons.PhoneStorage,
+                        stringResource(R.string.home_phone_storage),
+                        navigator.onPhoneStorage,
+                        Modifier.weight(1f),
+                        subtitle = state.phone?.let { stringResource(R.string.home_storage_free, formatStorage(it.freeBytes)) },
+                    )
+                    ChipTile(
+                        FilesIcons.OtherStorage,
+                        stringResource(R.string.home_other_storage),
+                        navigator.onOtherStorage,
+                        Modifier.weight(1f),
+                        subtitle = stringResource(R.string.home_other_storage_subtitle),
+                    )
                 }
             }
         }
@@ -220,26 +235,31 @@ private fun Section(title: String, content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun CategoryGrid(navigator: HomeNavigator) {
+private fun CategoryGrid(
+    categorySizes: Map<FileCategory, Long>,
+    installedAppsBytes: Long?,
+    navigator: HomeNavigator,
+) {
     val androidLabel = stringResource(com.cyberav3s.core.ui.R.string.category_android)
     fun cat(c: FileCategory): () -> Unit = { navigator.onCategory(c) }
-    data class Tile(val icon: Int, val label: String, val tint: androidx.compose.ui.graphics.Color, val click: () -> Unit)
+    fun sizeOf(c: FileCategory): String? = categorySizes[c]?.let(::formatStorage)
+    data class Tile(val icon: Int, val label: String, val tint: androidx.compose.ui.graphics.Color, val size: String?, val click: () -> Unit)
     fun tint(k: com.cyberav3s.core.model.FileKind) = com.cyberav3s.core.ui.kindTint(k)
     val tiles = listOf(
-        Tile(FileCategory.Images.icon(), stringResource(FileCategory.Images.labelRes), tint(com.cyberav3s.core.model.FileKind.Image), cat(FileCategory.Images)),
-        Tile(FileCategory.Videos.icon(), stringResource(FileCategory.Videos.labelRes), tint(com.cyberav3s.core.model.FileKind.Video), cat(FileCategory.Videos)),
-        Tile(FileCategory.Audio.icon(), stringResource(FileCategory.Audio.labelRes), tint(com.cyberav3s.core.model.FileKind.Audio), cat(FileCategory.Audio)),
-        Tile(FileCategory.Documents.icon(), stringResource(FileCategory.Documents.labelRes), tint(com.cyberav3s.core.model.FileKind.Document), cat(FileCategory.Documents)),
-        Tile(FileCategory.Apps.icon(), stringResource(R.string.home_apps), androidx.compose.ui.graphics.Color(0xFF4F46E5), navigator.onApps),
-        Tile(FileCategory.Archives.icon(), stringResource(FileCategory.Archives.labelRes), tint(com.cyberav3s.core.model.FileKind.Archive), cat(FileCategory.Archives)),
-        Tile(FilesIcons.Android, androidLabel, tint(com.cyberav3s.core.model.FileKind.Apk), navigator.onAndroidFolder),
-        Tile(FileCategory.Code.icon(), stringResource(FileCategory.Code.labelRes), tint(com.cyberav3s.core.model.FileKind.Code), cat(FileCategory.Code)),
-        Tile(FileCategory.Contacts.icon(), stringResource(FileCategory.Contacts.labelRes), tint(com.cyberav3s.core.model.FileKind.Contact), cat(FileCategory.Contacts)),
+        Tile(FileCategory.Images.icon(), stringResource(FileCategory.Images.labelRes), tint(com.cyberav3s.core.model.FileKind.Image), sizeOf(FileCategory.Images), cat(FileCategory.Images)),
+        Tile(FileCategory.Videos.icon(), stringResource(FileCategory.Videos.labelRes), tint(com.cyberav3s.core.model.FileKind.Video), sizeOf(FileCategory.Videos), cat(FileCategory.Videos)),
+        Tile(FileCategory.Audio.icon(), stringResource(FileCategory.Audio.labelRes), tint(com.cyberav3s.core.model.FileKind.Audio), sizeOf(FileCategory.Audio), cat(FileCategory.Audio)),
+        Tile(FileCategory.Documents.icon(), stringResource(FileCategory.Documents.labelRes), tint(com.cyberav3s.core.model.FileKind.Document), sizeOf(FileCategory.Documents), cat(FileCategory.Documents)),
+        Tile(FileCategory.Apps.icon(), stringResource(R.string.home_apps), androidx.compose.ui.graphics.Color(0xFF4F46E5), installedAppsBytes?.let(::formatStorage), navigator.onApps),
+        Tile(FileCategory.Archives.icon(), stringResource(FileCategory.Archives.labelRes), tint(com.cyberav3s.core.model.FileKind.Archive), sizeOf(FileCategory.Archives), cat(FileCategory.Archives)),
+        Tile(FilesIcons.Android, androidLabel, tint(com.cyberav3s.core.model.FileKind.Apk), sizeOf(FileCategory.Apps), navigator.onAndroidFolder),
+        Tile(FileCategory.Code.icon(), stringResource(FileCategory.Code.labelRes), tint(com.cyberav3s.core.model.FileKind.Code), sizeOf(FileCategory.Code), cat(FileCategory.Code)),
+        Tile(FileCategory.Contacts.icon(), stringResource(FileCategory.Contacts.labelRes), tint(com.cyberav3s.core.model.FileKind.Contact), sizeOf(FileCategory.Contacts), cat(FileCategory.Contacts)),
     )
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         tiles.chunked(3).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                row.forEach { t -> CategoryTile(t.icon, t.label, t.click, Modifier.weight(1f), tint = t.tint) }
+                row.forEach { t -> CategoryTile(t.icon, t.label, t.click, Modifier.weight(1f), tint = t.tint, subtitle = t.size) }
                 repeat(3 - row.size) { Box(Modifier.weight(1f)) }
             }
         }
@@ -249,7 +269,7 @@ private fun CategoryGrid(navigator: HomeNavigator) {
 @Composable
 private fun HomeSkeleton() {
     Column(
-        Modifier.padding(start = 20.dp, end = 20.dp),
+        Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp),
         verticalArrangement = Arrangement.spacedBy(24.dp),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -269,7 +289,7 @@ private fun HomeSkeleton() {
             }
             repeat(3) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                    SkeletonBlock(Modifier.size(52.dp))
+                    SkeletonBlock(Modifier.size(56.dp))
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         SkeletonBlock(Modifier.fillMaxWidth(0.7f).height(14.dp))
                         SkeletonBlock(Modifier.fillMaxWidth(0.4f).height(12.dp))

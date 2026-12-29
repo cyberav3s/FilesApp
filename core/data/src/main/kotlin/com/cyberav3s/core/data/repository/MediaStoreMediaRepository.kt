@@ -50,6 +50,20 @@ internal class MediaStoreMediaRepository @Inject constructor(
             query(sel, args, "$DATE_MODIFIED DESC", limit = null)
         }.flowOn(io)
 
+    override fun observeCategorySizes(): Flow<Map<FileCategory, Long>> =
+        changes().map {
+            val sums = java.util.EnumMap<FileCategory, Long>(FileCategory::class.java)
+            FileCategory.entries.forEach { sums[it] = 0L }
+            resolver.query(filesUri, arrayOf(NAME, SIZE), BASE_SELECTION, null, null)?.use { c ->
+                while (c.moveToNext()) {
+                    val kind = FileTypes.kindOf(c.getString(0).orEmpty(), false)
+                    val category = categoryByKind[kind] ?: continue
+                    sums[category] = (sums[category] ?: 0L) + c.getLong(1)
+                }
+            }
+            sums.toMap()
+        }.flowOn(io)
+
     override suspend fun search(query: String, kinds: Set<FileKind>, limit: Int): List<FileItem> {
         val needle = query.trim()
         if (needle.isEmpty()) return emptyList()
@@ -123,5 +137,9 @@ internal class MediaStoreMediaRepository @Inject constructor(
         const val BASE_SELECTION =
             "format != 12289 AND $SIZE > 0 AND $DATA NOT LIKE '%/Android/%' " +
                 "AND $DATA NOT LIKE '%/.%' AND $NAME NOT LIKE '.%'"
+
+        val categoryByKind: Map<FileKind, FileCategory> = FileCategory.entries
+            .flatMap { cat -> cat.kinds.map { kind -> kind to cat } }
+            .toMap()
     }
 }

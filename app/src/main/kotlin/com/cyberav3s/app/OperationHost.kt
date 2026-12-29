@@ -126,7 +126,7 @@ fun OperationHost(
     }
     snack?.let { sn ->
         LaunchedEffect(sn) { delay(5000); snack = null }
-        FilesSnackbar(sn.message, if (sn.folder != null) stringResource(R.string.op_open) else null, { sn.folder?.let(onOpenFolder); snack = null }, modifier.padding(horizontal = 20.dp))
+        FilesSnackbar(sn.message, if (sn.folder != null) stringResource(R.string.op_open) else null, { sn.folder?.let(onOpenFolder); snack = null }, modifier.padding(horizontal = 20.dp), onDismiss = { snack = null })
     }
 }
 

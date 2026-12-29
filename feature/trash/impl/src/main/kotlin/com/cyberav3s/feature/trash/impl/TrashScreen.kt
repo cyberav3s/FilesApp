@@ -28,6 +28,7 @@ import com.cyberav3s.core.designsystem.component.DialogButton
 import com.cyberav3s.core.designsystem.component.DialogButtonStyle
 import com.cyberav3s.core.designsystem.component.FilesActionBar
 import com.cyberav3s.core.designsystem.component.FilesBanner
+import com.cyberav3s.core.designsystem.component.FilesDeleteProgressDialog
 import com.cyberav3s.core.designsystem.component.FilesDialog
 import com.cyberav3s.core.designsystem.component.FilesHero
 import com.cyberav3s.core.designsystem.component.FilesIconButton
@@ -69,7 +70,7 @@ internal fun TrashScreen(state: TrashUiState, onAction: (TrashAction) -> Unit, o
                     FilesHero(FilesIcons.Delete, stringResource(R.string.trash_empty_title), stringResource(R.string.trash_empty_body))
                 }
             } else {
-                LazyColumn(contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 120.dp)) {
+                LazyColumn(contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 120.dp)) {
                     items(state.entries, key = { it.id }) { e ->
                         val item = FileItem(e.id.toString(), e.name, e.isDirectory, e.sizeBytes, e.deletedAtMillis)
                         FileRow(item, onClick = { onAction(TrashAction.Toggle(e.id)) }, selected = e.id in state.selection, onLongClick = { onAction(TrashAction.Toggle(e.id)) })
@@ -79,7 +80,7 @@ internal fun TrashScreen(state: TrashUiState, onAction: (TrashAction) -> Unit, o
         }
         if (state.entries.isNotEmpty()) {
             FilesActionBar(
-                modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 24.dp),
+                modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 12.dp),
                 items = listOf(
                     ActionBarItem(FilesIcons.Restore, stringResource(R.string.trash_restore), { onAction(TrashAction.Restore) }),
                     ActionBarItem(
@@ -89,6 +90,9 @@ internal fun TrashScreen(state: TrashUiState, onAction: (TrashAction) -> Unit, o
                     ),
                 ),
             )
+        }
+        state.deleteProgress?.let { p ->
+            FilesDeleteProgressDialog(stringResource(R.string.trash_deleting), p.done, p.total, p.name)
         }
         if (state.confirmDelete) {
             FilesDialog(

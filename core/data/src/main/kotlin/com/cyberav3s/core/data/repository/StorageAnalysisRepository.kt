@@ -6,6 +6,7 @@ import android.os.StatFs
 import android.provider.MediaStore
 import com.cyberav3s.core.common.Dispatcher
 import com.cyberav3s.core.common.FilesDispatchers
+import com.cyberav3s.core.database.dao.SafeItemDao
 import com.cyberav3s.core.model.BreakdownCategory
 import com.cyberav3s.core.model.CleanCategory
 import com.cyberav3s.core.model.CleanKind
@@ -31,6 +32,7 @@ import kotlin.coroutines.coroutineContext
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -45,6 +47,8 @@ interface StorageAnalysisRepository {
 
     val scanProgress: StateFlow<ScanProgress?>
 
+    fun observeSafeItemCount(): Flow<Int>
+
     fun freeBytes(): Long
 
     fun forget(paths: Collection<String>)
@@ -53,6 +57,7 @@ interface StorageAnalysisRepository {
 @Singleton
 internal class DefaultStorageAnalysisRepository @Inject constructor(
     @ApplicationContext private val context: Context,
+    private val safeItemDao: SafeItemDao,
     @Dispatcher(FilesDispatchers.IO) private val io: CoroutineDispatcher,
 ) : StorageAnalysisRepository {
 
@@ -60,6 +65,8 @@ internal class DefaultStorageAnalysisRepository @Inject constructor(
     override val lastScan: StateFlow<CleanScan?> = _lastScan.asStateFlow()
     private val _progress = MutableStateFlow<ScanProgress?>(null)
     override val scanProgress: StateFlow<ScanProgress?> = _progress.asStateFlow()
+
+    override fun observeSafeItemCount(): Flow<Int> = safeItemDao.observeCount()
 
     override fun freeBytes(): Long = runCatching { StatFs(Environment.getExternalStorageDirectory().absolutePath).availableBytes }.getOrDefault(0L)
 

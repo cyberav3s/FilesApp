@@ -107,4 +107,10 @@
     </plurals>
     <string name="op_eta_minute">Noch etwa eine Minute · du kannst Files weiter verwenden</string>
     <string name="op_eta_minutes">Noch etwa %1$d Min. · du kannst Files weiter verwenden</string>
+    <string name="drawer_clean_title">Bereinigen</string>
+    <string name="drawer_clean_body">Datenmüll, Duplikate und große Dateien finden</string>
+    <string name="drawer_trash_title">Papierkorb</string>
+    <string name="drawer_trash_body">Gelöschte Dateien wiederherstellen oder endgültig löschen</string>
+    <string name="external_opening_file">Datei wird geöffnet…</string>
+    <string name="external_open_failed">Diese Datei konnte nicht geöffnet werden</string>
 </resources>

@@ -6,6 +6,7 @@ import com.cyberav3s.core.designsystem.R
 
 object FilesIcons {
     @DrawableRes val Back: Int = R.drawable.ic_back
+    @DrawableRes val Menu: Int = R.drawable.ic_menu
     @DrawableRes val Close: Int = R.drawable.ic_close
     @DrawableRes val More: Int = R.drawable.ic_more
     @DrawableRes val Search: Int = R.drawable.ic_search

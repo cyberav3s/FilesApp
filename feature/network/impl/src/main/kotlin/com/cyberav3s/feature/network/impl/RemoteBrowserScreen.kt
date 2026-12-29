@@ -51,6 +51,7 @@ import com.cyberav3s.core.designsystem.component.bottomAction
 import com.cyberav3s.core.designsystem.component.FilesHero
 import com.cyberav3s.core.designsystem.component.FilesIconButton
 import com.cyberav3s.core.designsystem.component.FilesPrimaryButton
+import com.cyberav3s.core.designsystem.component.FilesSecondaryButton
 import com.cyberav3s.core.designsystem.component.FilesProgressBar
 import com.cyberav3s.core.designsystem.component.FilesTextButton
 import com.cyberav3s.core.designsystem.component.FilesTopBar
@@ -164,14 +165,14 @@ internal fun RemoteBrowserScreen(state: RemoteUiState, vm: RemoteActions, onBack
         val bottom = Modifier.align(Alignment.BottomCenter).navigationBarsPadding()
         when {
             selecting -> FilesActionBar(
-                modifier = bottom.padding(bottom = 24.dp),
+                modifier = bottom.padding(bottom = 12.dp),
                 items = listOf(
                     ActionBarItem(FilesIcons.Download, stringResource(R.string.net_download), { vm.download(state.selected) }),
                     ActionBarItem(FilesIcons.Rename, stringResource(R.string.net_rename), { state.selected.singleOrNull()?.let { vm.show(RemoteOverlay.Rename(it)) } }, enabled = state.selection.size == 1),
                     ActionBarItem(FilesIcons.Delete, stringResource(R.string.net_delete), { vm.show(RemoteOverlay.ConfirmDelete(state.selected)) }),
                 ),
             )
-            state.clip != null && state.status == RemoteStatus.Content -> RemotePasteBar(state, vm, bottom.padding(start = 20.dp, end = 20.dp, bottom = 32.dp).bottomAction())
+            state.clip != null && state.status == RemoteStatus.Content -> RemotePasteBar(state, vm, bottom.padding(start = 20.dp, end = 20.dp, bottom = 12.dp).bottomAction())
         }
         Overlays(state, vm)
     }
@@ -179,22 +180,22 @@ internal fun RemoteBrowserScreen(state: RemoteUiState, vm: RemoteActions, onBack
 
 @Composable
 private fun RemotePasteBar(state: RemoteUiState, vm: RemoteActions, modifier: Modifier) {
-    val colors = FilesTheme.colors
-    val clip = state.clip ?: return
+    if (state.clip == null) return
     Row(
-        modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(16.dp)).background(colors.surface).padding(start = 17.dp, end = 8.dp),
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            pluralStringResource(if (clip.kind == ClipKind.Move) R.plurals.net_ready_move else R.plurals.net_ready_copy, clip.paths.size, clip.paths.size),
-            Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, color = colors.textPrimary, maxLines = 1,
+        FilesSecondaryButton(
+            text = stringResource(R.string.net_clear_clip),
+            onClick = vm::clearClip,
+            modifier = Modifier.weight(1f),
         )
-        Box(
-            Modifier.heightIn(min = 38.dp).clip(CircleShape).background(colors.brand).clickable(role = Role.Button, onClick = vm::paste)
-                .padding(horizontal = 16.dp, vertical = 10.dp),
-            contentAlignment = Alignment.Center,
-        ) { Text(stringResource(R.string.net_paste_here), style = MaterialTheme.typography.bodyLarge, color = colors.onBrand) }
-        FilesIconButton(FilesIcons.Close, stringResource(R.string.net_clear_clip), vm::clearClip, iconSize = 20.dp, tint = colors.textSecondary)
+        FilesPrimaryButton(
+            text = stringResource(R.string.net_paste_here),
+            onClick = vm::paste,
+            modifier = Modifier.weight(1f),
+        )
     }
 }
 

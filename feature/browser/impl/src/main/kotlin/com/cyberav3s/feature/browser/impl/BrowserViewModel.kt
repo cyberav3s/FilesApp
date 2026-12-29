@@ -58,6 +58,8 @@ sealed interface BrowserTitle {
     data object Starred : BrowserTitle
 }
 
+data class BrowserDeleteProgress(val done: Int, val total: Int, val name: String = "")
+
 sealed interface BrowserOverlay {
     data object SortView : BrowserOverlay
     data class Options(val item: FileItem, val starred: Boolean) : BrowserOverlay
@@ -65,6 +67,7 @@ sealed interface BrowserOverlay {
     data class NewFolder(val conflict: Boolean = false) : BrowserOverlay
     data class Compress(val paths: List<String>, val defaultName: String) : BrowserOverlay
     data class Delete(val paths: List<String>, val retentionDays: Int) : BrowserOverlay
+    data class Deleting(val progress: BrowserDeleteProgress) : BrowserOverlay
     data class Details(val item: FileItem, val sizeBytes: Long?) : BrowserOverlay
     data class ConfirmSafe(val paths: List<String>) : BrowserOverlay
 }
@@ -362,11 +365,18 @@ class BrowserViewModel @Inject constructor(
     }
 
     private fun delete(paths: List<String>) {
-        overlay.value = null
+        if (paths.isEmpty()) { overlay.value = null; return }
         selection.value = emptySet()
+        overlay.value = BrowserOverlay.Deleting(BrowserDeleteProgress(0, paths.size))
         viewModelScope.launch {
-            val ids = trash.trashWithIds(paths)
-            send(if (ids.isNotEmpty()) BrowserEvent.Trashed(ids) else BrowserEvent.Message(R.string.msg_failed))
+            try {
+                val ids = trash.trashWithIds(paths) { done, total, name ->
+                    overlay.value = BrowserOverlay.Deleting(BrowserDeleteProgress(done, total, name))
+                }
+                send(if (ids.isNotEmpty()) BrowserEvent.Trashed(ids) else BrowserEvent.Message(R.string.msg_failed))
+            } finally {
+                overlay.value = null
+            }
         }
     }
 

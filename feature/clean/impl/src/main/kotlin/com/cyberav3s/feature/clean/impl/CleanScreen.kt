@@ -252,6 +252,9 @@ internal fun ReviewScreen(
             text = stringResource(R.string.clean_delete_size, formatStorage(state.selectedBytes)), onClick = onDelete, enabled = state.selection.isNotEmpty(),
             modifier = Modifier.align(Alignment.BottomCenter).padding(horizontal = 20.dp).padding(bottom = 24.dp).navigationBarsPadding(),
         )
+        state.deleteProgress?.let { p ->
+            com.cyberav3s.core.designsystem.component.FilesDeleteProgressDialog(stringResource(R.string.clean_deleting), p.done, p.total, p.name)
+        }
         if (state.confirm) {
             FilesDialog(
                 onDismissRequest = onDismiss,

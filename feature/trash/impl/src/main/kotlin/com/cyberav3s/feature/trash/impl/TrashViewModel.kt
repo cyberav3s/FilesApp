@@ -20,12 +20,15 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+data class TrashDeleteProgress(val done: Int, val total: Int, val name: String = "")
+
 data class TrashUiState(
     val loading: Boolean = true,
     val entries: List<TrashEntry> = emptyList(),
     val selection: Set<Long> = emptySet(),
     val retentionDays: Int = 30,
     val confirmDelete: Boolean = false,
+    val deleteProgress: TrashDeleteProgress? = null,
 ) {
     val targets: List<Long> get() = if (selection.isEmpty()) entries.map { it.id } else selection.toList()
 }
@@ -50,13 +53,14 @@ class TrashViewModel @Inject constructor(
 
     private val selection = MutableStateFlow<Set<Long>>(emptySet())
     private val confirm = MutableStateFlow(false)
+    private val deleteProgress = MutableStateFlow<TrashDeleteProgress?>(null)
     private val _events = Channel<TrashEvent>(Channel.BUFFERED)
     val events: Flow<TrashEvent> = _events.receiveAsFlow()
 
     val uiState: StateFlow<TrashUiState> = combine(
-        trash.observe(), selection, userData.userData.map { it.trashRetentionDays }, confirm,
-    ) { entries, sel, days, conf ->
-        TrashUiState(false, entries, sel.intersect(entries.map { it.id }.toSet()), days, conf)
+        trash.observe(), selection, userData.userData.map { it.trashRetentionDays }, confirm, deleteProgress,
+    ) { entries, sel, days, conf, progress ->
+        TrashUiState(false, entries, sel.intersect(entries.map { it.id }.toSet()), days, conf, progress)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), TrashUiState())
 
     init {
@@ -78,10 +82,21 @@ class TrashViewModel @Inject constructor(
             }
             TrashAction.RequestDelete -> confirm.value = true
             TrashAction.Dismiss -> confirm.value = false
-            TrashAction.ConfirmDelete -> viewModelScope.launch {
-                trash.deleteForever(uiState.value.targets)
-                selection.value = emptySet()
+            TrashAction.ConfirmDelete -> {
+                val targets = uiState.value.targets
                 confirm.value = false
+                if (targets.isEmpty()) return
+                deleteProgress.value = TrashDeleteProgress(0, targets.size)
+                viewModelScope.launch {
+                    try {
+                        trash.deleteForever(targets) { done, total, name ->
+                            deleteProgress.value = TrashDeleteProgress(done, total, name)
+                        }
+                    } finally {
+                        deleteProgress.value = null
+                        selection.value = emptySet()
+                    }
+                }
             }
         }
     }

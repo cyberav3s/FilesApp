@@ -5,7 +5,6 @@ plugins {
 
 android {
     namespace = "com.cyberav3s.core.database"
-    sourceSets.getByName("androidTest").assets.srcDir("$projectDir/schemas")
 }
 
 ksp { arg("room.schemaLocation", "$projectDir/schemas") }

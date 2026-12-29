@@ -64,6 +64,7 @@ fun FilesMessageHost(modifier: Modifier = Modifier) {
             m.text, m.actionLabel,
             { m.action?.invoke(); FilesMessages.dismiss(m.id) },
             Modifier.padding(horizontal = 20.dp),
+            onDismiss = { FilesMessages.dismiss(m.id) },
         )
     }
 }

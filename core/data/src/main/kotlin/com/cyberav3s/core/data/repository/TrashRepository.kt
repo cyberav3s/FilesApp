@@ -22,9 +22,9 @@ import kotlinx.coroutines.withContext
 interface TrashRepository {
     fun observe(): Flow<List<TrashEntry>>
     suspend fun trash(paths: List<String>): Int = trashWithIds(paths).size
-    suspend fun trashWithIds(paths: List<String>): List<Long>
+    suspend fun trashWithIds(paths: List<String>, onProgress: (done: Int, total: Int, name: String) -> Unit = { _, _, _ -> }): List<Long>
     suspend fun restore(ids: List<Long>): Int
-    suspend fun deleteForever(ids: List<Long>): Long
+    suspend fun deleteForever(ids: List<Long>, onProgress: (done: Int, total: Int, name: String) -> Unit = { _, _, _ -> }): Long
     suspend fun emptyTrash(): Long
     suspend fun purgeExpired(retentionDays: Int): Int
 }
@@ -40,15 +40,22 @@ internal class DefaultTrashRepository @Inject constructor(
         rows.map { TrashEntry(it.id, it.name, it.originalPath, it.sizeBytes, it.deletedAtMillis, it.isDirectory) }
     }
 
-    override suspend fun trashWithIds(paths: List<String>): List<Long> = withContext(io) {
+    override suspend fun trashWithIds(paths: List<String>, onProgress: (done: Int, total: Int, name: String) -> Unit): List<Long> = withContext(io) {
         val ids = ArrayList<Long>()
-        paths.forEach { p ->
+        val total = paths.size
+        paths.forEachIndexed { index, p ->
+            val src = Paths.get(p)
+            val displayName = src.fileName?.toString().orEmpty()
+            onProgress(index, total, displayName)
             if (com.cyberav3s.core.data.storage.RestrictedStorage.isRestricted(p)) {
                 runCatching { com.cyberav3s.core.data.storage.RestrictedStorage.delete(p) }
-                return@forEach
+                onProgress(index + 1, total, displayName)
+                return@forEachIndexed
             }
-            val src = Paths.get(p)
-            if (!Files.exists(src, LinkOption.NOFOLLOW_LINKS)) return@forEach
+            if (!Files.exists(src, LinkOption.NOFOLLOW_LINKS)) {
+                onProgress(index + 1, total, displayName)
+                return@forEachIndexed
+            }
             val dir = volumes.trashDirFor(p)
             Files.createDirectories(dir)
             runCatching { Files.createFile(dir.resolve(".nomedia")) }
@@ -59,10 +66,12 @@ internal class DefaultTrashRepository @Inject constructor(
             try {
                 Files.move(src, target)
             } catch (_: IOException) {
-                return@forEach
+                onProgress(index + 1, total, displayName)
+                return@forEachIndexed
             }
             ids += dao.insert(TrashEntity(originalPath = p, trashPath = target.toString(), name = name, sizeBytes = size, deletedAtMillis = System.currentTimeMillis(), isDirectory = isDir))
             starred.delete(p)
+            onProgress(index + 1, total, displayName)
         }
         com.cyberav3s.core.data.operation.LocalChanges.parentsOf(paths)
         com.cyberav3s.core.common.FileRemovals.notify(paths.filterNot { java.io.File(it).exists() })
@@ -87,12 +96,16 @@ internal class DefaultTrashRepository @Inject constructor(
         restored
     }
 
-    override suspend fun deleteForever(ids: List<Long>): Long = withContext(io) {
+    override suspend fun deleteForever(ids: List<Long>, onProgress: (done: Int, total: Int, name: String) -> Unit): Long = withContext(io) {
         var freed = 0L
-        dao.getByIds(ids).forEach { row ->
+        val rows = dao.getByIds(ids)
+        val total = rows.size
+        rows.forEachIndexed { index, row ->
+            onProgress(index, total, row.name)
             val p = Paths.get(row.trashPath)
             freed += runCatching { p.treeSize() }.getOrDefault(0L)
             p.deleteTree()
+            onProgress(index + 1, total, row.name)
         }
         dao.deleteByIds(ids)
         freed

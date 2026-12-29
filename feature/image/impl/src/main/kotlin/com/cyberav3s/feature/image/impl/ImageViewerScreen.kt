@@ -72,8 +72,12 @@ import com.cyberav3s.core.designsystem.component.FilesDialog
 import com.cyberav3s.core.designsystem.component.FilesIconButton
 import com.cyberav3s.core.designsystem.component.SheetRow
 import com.cyberav3s.core.designsystem.component.SheetTitle
+import com.cyberav3s.core.designsystem.component.liquidGlass
 import com.cyberav3s.core.designsystem.icon.FilesIcon
 import com.cyberav3s.core.designsystem.icon.FilesIcons
+import io.github.itshedimisawi.vitro.Glass
+import io.github.itshedimisawi.vitro.glassBackdrop
+import io.github.itshedimisawi.vitro.rememberGlassBackdrop
 import com.cyberav3s.core.ui.formatFileSize
 import com.cyberav3s.core.ui.openWithChooser
 import com.cyberav3s.core.ui.shareFiles
@@ -125,7 +129,8 @@ internal fun ImageViewerDestination(onBack: () -> Unit, onEdit: (String) -> Unit
             if (slideshow && !paused) { delay(3000); pager.animateScrollToPage((pager.currentPage + 1) % images.size) }
         }
 
-        HorizontalPager(pager, Modifier.fillMaxSize(), userScrollEnabled = !zoomed, key = { images.getOrNull(it)?.path ?: it }) { page ->
+        val glassBackdrop = rememberGlassBackdrop()
+        HorizontalPager(pager, Modifier.fillMaxSize().glassBackdrop(glassBackdrop), userScrollEnabled = !zoomed, key = { images.getOrNull(it)?.path ?: it }) { page ->
             ZoomableImage(
                 item = images[page], active = page == pager.currentPage,
                 onZoom = { if (page == pager.currentPage) zoom = it },
@@ -147,13 +152,26 @@ internal fun ImageViewerDestination(onBack: () -> Unit, onEdit: (String) -> Unit
                 Text(current.name, Modifier.weight(1f).padding(horizontal = 4.dp), color = Color.White, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                 FilesIconButton(FilesIcons.More, stringResource(R.string.image_more), { sheet = ViewerSheet.More }, tint = Color.White)
             }
-            Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(Color.Black.copy(0.55f)).navigationBarsPadding().padding(bottom = 2.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(stringResource(R.string.image_counter, pager.currentPage + 1, images.size), color = Color.White, style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(top = 8.dp, bottom = 8.dp))
+            Column(
+                Modifier.align(Alignment.BottomCenter).fillMaxWidth()
+                    .background(
+                        androidx.compose.ui.graphics.Brush.verticalGradient(
+                            listOf(Color.Transparent, Color.Black.copy(alpha = 0.42f), Color.Black.copy(alpha = 0.60f)),
+                        ),
+                    )
+                    .navigationBarsPadding()
+                    .padding(top = 12.dp, bottom = 14.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Text(stringResource(R.string.image_counter, pager.currentPage + 1, images.size), color = Color.White, style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(bottom = 8.dp))
                 Filmstrip(images, pager.currentPage) { scope.launch { pager.scrollToPage(it) } }
+                Spacer(Modifier.height(14.dp))
                 Row(
-                    Modifier.fillMaxWidth().padding(horizontal = 56.dp).offset(y = (-6).dp).height(44.dp),
-                    horizontalArrangement = Arrangement.SpaceEvenly,
-                    verticalAlignment = Alignment.CenterVertically
+                    Modifier
+                        .liquidGlass(shape = CircleShape, backdrop = glassBackdrop, glass = Glass.Clear.dimmed().interactive())
+                        .padding(horizontal = 10.dp, vertical = 2.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     FilesIconButton(
                         FilesIcons.Share,

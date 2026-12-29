@@ -176,7 +176,7 @@ internal fun ArchiveDestination(
         }
 
         if (selecting) FilesActionBar(
-            modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 24.dp),
+            modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 12.dp),
             items = buildList {
                 add(ActionBarItem(FilesIcons.Extract, stringResource(R.string.arc_extract), vm::openExtract))
                 add(ActionBarItem(FilesIcons.Share, stringResource(R.string.arc_share), vm::shareSelected, enabled = state.children.filter { it.path in state.selection }.none { it.isDirectory }))

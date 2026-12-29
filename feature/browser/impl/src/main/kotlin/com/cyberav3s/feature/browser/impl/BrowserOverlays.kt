@@ -85,6 +85,12 @@ internal fun BrowserOverlays(state: BrowserUiState.Content, onAction: (BrowserAc
                 DialogButton(stringResource(R.string.action_delete), { onAction(BrowserAction.ConfirmDelete(ov.paths)) }, style = DialogButtonStyle.Danger)
             },
         )
+        is BrowserOverlay.Deleting -> com.cyberav3s.core.designsystem.component.FilesDeleteProgressDialog(
+            title = stringResource(R.string.deleting_title),
+            done = ov.progress.done,
+            total = ov.progress.total,
+            currentName = ov.progress.name,
+        )
         is BrowserOverlay.Details -> DetailsSheet(ov, dismiss)
         is BrowserOverlay.ConfirmSafe -> {
             val first = java.io.File(ov.paths.first())

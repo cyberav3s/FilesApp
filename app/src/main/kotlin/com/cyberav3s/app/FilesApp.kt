@@ -19,11 +19,30 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.DrawerValue
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalDrawerSheet
+import androidx.compose.material3.ModalNavigationDrawer
+import androidx.compose.material3.Text
+import androidx.compose.material3.rememberDrawerState
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -134,6 +153,8 @@ import com.cyberav3s.feature.safe.api.navigateToSafe
 import com.cyberav3s.feature.safe.impl.safeScreen
 import androidx.navigation.toRoute
 import dev.chrisbanes.haze.hazeSource
+import io.github.itshedimisawi.vitro.glassBackdrop
+import io.github.itshedimisawi.vitro.rememberGlassBackdrop
 import com.cyberav3s.feature.apk.api.navigateToInstalledApps
 import com.cyberav3s.feature.apk.api.navigateToAppDetails
 import com.cyberav3s.feature.apk.impl.installedAppsScreen
@@ -161,7 +182,11 @@ private fun resolveType(ext: String, sniffed: String?): String = when {
 }
 
 @Composable
-fun FilesApp(startDestination: Any) {
+fun FilesApp(
+    startDestination: Any,
+    externalFile: Pair<android.net.Uri, String?>? = null,
+    onExternalFileHandled: () -> Unit = {},
+) {
     val context = LocalContext.current
     val navController = rememberNavController()
     val destination = navController.currentBackStackEntryAsState().value?.destination
@@ -170,10 +195,13 @@ fun FilesApp(startDestination: Any) {
     val openFileVm: OpenFileViewModel = hiltViewModel()
     val music by openFileVm.musicState.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
+    val drawerState = rememberDrawerState(DrawerValue.Closed)
+    val isHomeTab = destination?.hasRoute(HomeRoute::class) == true
 
     var missingFile by remember { mutableStateOf<FileItem?>(null) }
     var noTorrentApp by remember { mutableStateOf(false) }
     var openWith by remember { mutableStateOf<FileItem?>(null) }
+    var openingExternal by remember { mutableStateOf(false) }
 
     fun runOpenWith(item: FileItem, choice: OpenWithChoice) {
         when (choice) {
@@ -219,6 +247,16 @@ fun FilesApp(startDestination: Any) {
         } else openAs(item, ext)
     }
 
+    androidx.compose.runtime.LaunchedEffect(externalFile) {
+        val (uri, mime) = externalFile ?: return@LaunchedEffect
+        openingExternal = true
+        val resolved = resolveExternalFile(context, uri, mime)
+        openingExternal = false
+        onExternalFileHandled()
+        if (resolved != null) openFile(resolved)
+        else com.cyberav3s.core.designsystem.component.FilesMessages.show(context, R.string.external_open_failed)
+    }
+
     fun switchTab(target: TopLevel) {
         navController.navigate(target.route) {
             popUpTo(navController.graph.findStartDestination().id) { saveState = true }
@@ -249,7 +287,8 @@ fun FilesApp(startDestination: Any) {
             onScan = { navController.navigateToScanner() },
             onFreeUpSpace = { freeUpSpace() },
             onApps = { navController.navigateToInstalledApps() },
-            onTrash = navController::navigateToTrash,
+            onTrash = { navController.navigateToTrash() },
+            onMenu = { scope.launch { drawerState.open() } },
         )
     }
 
@@ -266,8 +305,45 @@ fun FilesApp(startDestination: Any) {
         else Modifier.navigationBarsPadding()
             .padding(bottom = (if (selectedTab >= 0) com.cyberav3s.core.designsystem.component.BottomBarHeight + 12.dp else 16.dp) + (if (showMini) MiniPlayerHeight + 12.dp else 0.dp))
     val hazeState = remember { dev.chrisbanes.haze.HazeState() }
+    val glassBackdrop = rememberGlassBackdrop()
 
     val fullBleed = destination?.hasRoute(VideoRoute::class) == true || destination?.hasRoute(ImageViewerRoute::class) == true
+    ModalNavigationDrawer(
+        drawerState = drawerState,
+        gesturesEnabled = isHomeTab,
+        drawerContent = {
+            ModalDrawerSheet(
+                drawerContainerColor = FilesTheme.colors.surface,
+                drawerContentColor = FilesTheme.colors.textPrimary,
+                modifier = Modifier.width(300.dp),
+            ) {
+                Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 16.dp)) {
+                    Text(
+                        stringResource(R.string.app_name),
+                        Modifier.padding(horizontal = 8.dp, vertical = 12.dp),
+                        style = MaterialTheme.typography.titleLarge,
+                        color = FilesTheme.colors.textPrimary,
+                    )
+                    Spacer(Modifier.size(8.dp))
+                    DrawerActionRow(
+                        icon = FilesIcons.Cleaning,
+                        tint = FilesTheme.colors.brand,
+                        title = stringResource(R.string.drawer_clean_title),
+                        subtitle = stringResource(R.string.drawer_clean_body),
+                        onClick = { scope.launch { drawerState.close(); freeUpSpace() } },
+                    )
+                    Spacer(Modifier.size(4.dp))
+                    DrawerActionRow(
+                        icon = FilesIcons.Delete,
+                        tint = FilesTheme.colors.danger,
+                        title = stringResource(R.string.drawer_trash_title),
+                        subtitle = stringResource(R.string.drawer_trash_body),
+                        onClick = { scope.launch { drawerState.close(); navController.navigateToTrash() } },
+                    )
+                }
+            }
+        },
+    ) {
     Box(
         Modifier.fillMaxSize().background(FilesTheme.colors.bgApp)
             .then(
@@ -291,11 +367,13 @@ fun FilesApp(startDestination: Any) {
         }
         androidx.compose.runtime.CompositionLocalProvider(
             com.cyberav3s.core.ui.LocalBottomOverlayPadding provides if (showMini) MiniPlayerHeight + 12.dp else 0.dp,
+            com.cyberav3s.core.designsystem.component.LocalHazeState provides hazeState,
+            com.cyberav3s.core.designsystem.component.LocalGlassBackdrop provides glassBackdrop,
         ) {
         NavHost(
             navController = navController,
             startDestination = startDestination,
-            modifier = Modifier.fillMaxSize().hazeSource(state = hazeState),
+            modifier = Modifier.fillMaxSize().hazeSource(state = hazeState).glassBackdrop(glassBackdrop),
             enterTransition = { androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(navMillis)) },
             exitTransition = { androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(navMillis)) },
         ) {
@@ -327,7 +405,6 @@ fun FilesApp(startDestination: Any) {
                 onBack = { navController.popBackStack() },
                 onFreeUpSpace = { navController.navigate(CleanRoute) { launchSingleTop = true } },
                 onBrowseAll = { navController.navigateToFolder(phoneRoot()) },
-                onOpenTrash = navController::navigateToTrash,
                 onOpenCategory = navController::navigateToCategory,
             )
             otherStorageScreen(
@@ -446,6 +523,23 @@ fun FilesApp(startDestination: Any) {
                 },
             )
         }
+        if (openingExternal) {
+            FilesDialog(
+                onDismissRequest = {},
+                dismissible = false,
+                title = stringResource(R.string.external_opening_file),
+                content = {
+                    Row(
+                        Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        com.cyberav3s.core.designsystem.component.FilesLoadingIndicator(size = 24.dp)
+                    }
+                },
+                actions = {},
+            )
+        }
 
         OperationHost(
             onOpenFolder = navController::navigateToFolder,
@@ -471,6 +565,31 @@ fun FilesApp(startDestination: Any) {
                 onSelect = { index -> switchTab(TopLevel.entries[index]) },
                 hazeState = hazeState,
             )
+        }
+    }
+    }
+}
+
+@Composable
+private fun DrawerActionRow(
+    icon: Int,
+    tint: androidx.compose.ui.graphics.Color,
+    title: String,
+    subtitle: String,
+    onClick: () -> Unit,
+) {
+    val colors = FilesTheme.colors
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 60.dp).clip(RoundedCornerShape(12.dp))
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 8.dp, vertical = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        com.cyberav3s.core.designsystem.component.FileTile(icon, size = 40.dp, iconSize = 20.dp, tint = tint)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, style = MaterialTheme.typography.bodyLarge, color = colors.textPrimary)
+            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = colors.textTertiary, maxLines = 2)
         }
     }
 }

@@ -1,6 +1,9 @@
 package com.cyberav3s.core.data.repository
 
 import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Environment
 import android.os.StatFs
 import android.os.storage.StorageManager
@@ -15,6 +18,7 @@ import kotlinx.coroutines.withContext
 
 interface StorageRepository {
     suspend fun volumes(): List<StorageVolumeInfo>
+    suspend fun installedAppsBytes(): Long
 }
 
 internal class DefaultStorageRepository @Inject constructor(
@@ -34,6 +38,26 @@ internal class DefaultStorageRepository @Inject constructor(
             removable.forEachIndexed { i, dir ->
                 add(dir.toVolume(id = dir.absolutePath, label = describe(dir) ?: dir.name.ifBlank { "SD card ${i + 1}" }, isPrimary = false))
             }
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    override suspend fun installedAppsBytes(): Long = withContext(io) {
+        val pm = context.packageManager
+        val launcher = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+        val packages = (if (Build.VERSION.SDK_INT >= 33) pm.queryIntentActivities(launcher, PackageManager.ResolveInfoFlags.of(0))
+        else pm.queryIntentActivities(launcher, 0))
+            .map { it.activityInfo.packageName }
+            .distinct()
+            .filter { it != context.packageName }
+        packages.sumOf { pkg ->
+            runCatching {
+                val pi = if (Build.VERSION.SDK_INT >= 33) pm.getPackageInfo(pkg, PackageManager.PackageInfoFlags.of(0))
+                else pm.getPackageInfo(pkg, 0)
+                val app = pi.applicationInfo ?: return@runCatching 0L
+                val apks = listOfNotNull(app.sourceDir) + app.splitSourceDirs.orEmpty()
+                apks.sumOf { File(it).length() }
+            }.getOrDefault(0L)
         }
     }
 

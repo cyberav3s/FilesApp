@@ -111,4 +111,10 @@
     <string name="torrent_no_app_title">No torrent app installed</string>
     <string name="torrent_no_app_body">Torrent files open in a torrent client. Install one to download what this file points to.</string>
     <string name="torrent_find_app">Find an app</string>
+    <string name="drawer_clean_title">Clean up</string>
+    <string name="drawer_clean_body">Find junk, duplicates and large files</string>
+    <string name="drawer_trash_title">Trash</string>
+    <string name="drawer_trash_body">Restore or permanently delete removed files</string>
+    <string name="external_opening_file">Opening file…</string>
+    <string name="external_open_failed">Couldn’t open this file</string>
 </resources>
