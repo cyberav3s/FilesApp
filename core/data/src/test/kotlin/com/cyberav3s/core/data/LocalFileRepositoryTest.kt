@@ -15,8 +15,8 @@ class LocalFileRepositoryTest {
     @Test fun listsFoldersFirstAndHidesDotFiles() = runTest {
         val dir = Files.createTempDirectory("files-test")
         Files.createDirectory(dir.resolve("zeta"))
-        Files.writeString(dir.resolve("alpha.txt"), "hi")
-        Files.writeString(dir.resolve(".hidden"), "x")
+        dir.resolve("alpha.txt").toFile().writeText("hi")
+        dir.resolve(".hidden").toFile().writeText("x")
 
         val names = repo.listDirectory(dir.toString(), SortOrder(SortField.Name)).map { it.name }
         assertEquals(listOf("zeta", "alpha.txt"), names)
@@ -28,7 +28,7 @@ class LocalFileRepositoryTest {
     @Test fun foldersCarryChildCount() = runTest {
         val dir = Files.createTempDirectory("files-test")
         val sub = Files.createDirectory(dir.resolve("sub"))
-        Files.writeString(sub.resolve("a"), "x"); Files.writeString(sub.resolve("b"), "y"); Files.writeString(sub.resolve(".h"), "z")
+        sub.resolve("a").toFile().writeText("x"); sub.resolve("b").toFile().writeText("y"); sub.resolve(".h").toFile().writeText("z")
         val item = repo.listDirectory(dir.toString(), SortOrder()).single()
         assertEquals(2, item.childCount)
     }
